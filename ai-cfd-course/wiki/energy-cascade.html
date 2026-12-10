@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy cascade · Wikipedia 镜像 · AI 驱动的计算流体力学</title>
+<style>
+:root{--navy:#3A0073;--blue:#4D0099}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#22303f;font:16px/1.8 "LXGW WenKai","Noto Sans SC","Microsoft YaHei",Georgia,serif}
+a{color:var(--blue)}
+.topbar{background:var(--navy);color:#fff;font-size:.85rem;padding:8px 16px;text-align:center}
+.topbar a{color:#d9c8f0}
+.wrap{max-width:920px;margin:0 auto;padding:22px 22px 40px}
+.banner{background:#fff8e1;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:.9rem;color:#5c4a1e;margin-bottom:22px;line-height:1.7}
+.banner .en{color:#8a7a4a;font-style:italic;font-size:.85em}
+.content{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:28px 34px;box-shadow:0 2px 8px rgba(58,0,115,.06);overflow-wrap:break-word}
+.content h1{font-size:1.7rem;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:.4rem;margin-bottom:1rem}
+.content h2{font-size:1.3rem;color:var(--navy);margin-top:1.6rem;border-bottom:1px solid #dde;padding-bottom:.2rem}
+.content h3{font-size:1.1rem;color:#33475e;margin-top:1.3rem}
+.content p{margin:.8rem 0}
+.content img{max-width:100%;height:auto}
+.content table{border-collapse:collapse;margin:1rem 0;max-width:100%}
+.content table td,.content table th{border:1px solid #cdd5e0;padding:6px 10px;vertical-align:top}
+.content .infobox{float:right;clear:right;margin:0 0 16px 18px;border:1px solid #cdd5e0;background:#f8f9fa;font-size:.85rem;max-width:320px}
+.content .infobox img{max-width:240px;height:auto}
+.content .thumb{float:right;clear:right;margin:6px 0 12px 18px;background:#f8f9fa;border:1px solid #cdd5e0;padding:4px}
+.content .thumb img{display:block;max-width:280px}
+.content .thumbcaption,.content .gallerytext{font-size:.8rem;color:#666;padding:3px 2px}
+.content .hatnote,.content .rellink,.content .dablink{font-style:italic;color:#666;font-size:.92em}
+.content .toc,.content #toc{background:#f8f9fa;border:1px solid #d8dde5;border-radius:8px;padding:10px 18px;display:table;font-size:.9rem}
+.content blockquote{border-left:3px solid #dde;padding-left:12px;color:#444;margin:.8rem 0}
+.content sup.reference{font-size:.72rem}
+.content .navbox{font-size:.82rem}
+.footbanner{margin-top:24px;font-size:.82rem;color:#666;text-align:center;line-height:1.7}
+@media (max-width:640px){.wrap{padding:12px}.content{padding:18px 16px}.content .infobox,.content .thumb{float:none;margin:12px auto;display:table}}
+</style>
+</head>
+<body>
+<div class="topbar">AI 驱动的计算流体力学 · 课程资料镜像&nbsp;&nbsp;<a href="../index.html">课程首页</a> · <a href="https://en.wikipedia.org/wiki/Energy%20cascade" target="_blank" rel="noopener">Wikipedia 原始條目</a></div>
+<div class="wrap">
+<div class="banner" lang="zh-CN">
+<strong>本页内容取自英文 Wikipedia《Energy cascade》条目</strong>（快照日期 2026-09-04），原作者为 Wikipedia 贡献者，
+内容以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授权分享，
+作者名单见<a href="https://en.wikipedia.org/w/index.php?title=Energy%20cascade&action=history" target="_blank" rel="noopener">条目修订历史</a>。本镜像页仅供本课程教学使用，同样以 CC BY-SA 4.0 提供。
+如需引用，请遵循授权条款并优先核对<a href="https://en.wikipedia.org/wiki/Energy%20cascade" target="_blank" rel="noopener">原始条目</a>的最新版本。<br>
+<span class="en">Content mirrored from English Wikipedia (“Energy cascade”), © its contributors, licensed under CC BY-SA 4.0. See the original article and its history for authorship.</span>
+</div>
+<div class="content" id="mw-content-text">
+<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha21" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="shortdescription nomobile noexcerpt noprint searchaux" style="display:none" about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw='{"parts":[{"template":{"target":{"wt":"Short description","href":"./Template:Short_description"},"params":{"1":{"wt":"Energy transfer between scales of motion"}},"i":0}}]}'>Energy transfer between scales of motion</div><span class="mw-empty-elt" about="#mwt1"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_with_short_description"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Short_description_is_different_from_Wikidata"/></span>
+<figure class="mw-default-size mw-halign-right" typeof="mw:File/Thumb" id="mwAw"><a href="https://en.wikipedia.org/wiki/File:False_color_image_of_the_far_field_of_a_submerged_turbulent_jet.jpg" class="mw-file-description" id="mwBA"></a><figcaption id="mwBg"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Flow_visualization" title="Flow visualization" id="mwBw">Flow visualization</a> of a turbulent jet, made by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Planar_laser-induced_fluorescence" title="Planar laser-induced fluorescence" id="mwCA">laser-induced fluorescence</a>.  The jet exhibits a wide range of length scales, a prerequisite for the appearance of an energy cascade in the turbulence modelling.</figcaption></figure>
+
+<p id="mwCQ">In <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Continuum_mechanics" title="Continuum mechanics" id="mwCg">continuum mechanics</a>, an <b id="mwCw">energy cascade</b> involves the transfer of energy from large scales of motion to the small scales (called a <b id="mwDA">direct energy cascade</b>) or a transfer of energy from the small scales to the large scales (called an <b id="mwDQ">inverse energy cascade</b>). This transfer of energy between different scales requires that the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dynamics_(mechanics)" title="Dynamics (mechanics)" id="mwDg">dynamics</a> of the system is <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Nonlinear_system" title="Nonlinear system" id="mwDw">nonlinear</a>. Strictly speaking, a cascade requires the energy transfer to be local in scale (only between fluctuations of nearly the same size), evoking a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Cascading_Waterfall" title="Cascading Waterfall" id="mwEA">cascading waterfall</a> from pool to pool without long-range transfers across the scale domain.</p>
+
+<span class="mw-empty-elt" about="#mwt2" typeof="mw:Transclusion" id="mwEQ" data-mw='{"parts":[{"template":{"target":{"wt":"Quote box ","href":"./Template:Quote_box"},"params":{"quote":{"wt":"Big whirls have little whirls&lt;br>that feed on their velocity, &lt;br>And little whirls have lesser whirls&lt;br> and so on to viscosity"},"source":{"wt":"—[[Lewis F. Richardson]], 1922&lt;ref>{{cite book |last1=Richardson |first1=Lewis Fry |title=Weather Prediction by Numerical Processes |date=1922 |publisher=Cambridge University Press |location=Boston |isbn=9780511618291 |page=[https://archive.org/details/weatherpredictio00richrich/page/66 66] |url=https://archive.org/details/weatherpredictio00richrich |access-date=2019-02-23}}&lt;/ref>"},"align":{"wt":"left"},"width":{"wt":"30%"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1224211176" typeof="mw:Extension/templatestyles" about="#mwt3" data-mw='{"name":"templatestyles","attrs":{"src":"Template:Quote_box/styles.css"}}'>.mw-parser-output .quotebox{background-color:#F9F9F9;border:1px solid #aaa;box-sizing:border-box;padding:10px;font-size:88%;max-width:100%}.mw-parser-output .quotebox.floatleft{margin:.5em 1.4em .8em 0}.mw-parser-output .quotebox.floatright{margin:.5em 0 .8em 1.4em}.mw-parser-output .quotebox.centered{overflow:hidden;position:relative;margin:.5em auto .8em auto}.mw-parser-output .quotebox.floatleft span,.mw-parser-output .quotebox.floatright span{font-style:inherit}.mw-parser-output .quotebox>blockquote{margin:0;padding:0;border-left:0;font-family:inherit;font-size:inherit}.mw-parser-output .quotebox-title{text-align:center;font-size:110%;font-weight:bold}.mw-parser-output .quotebox-quote>:first-child{margin-top:0}.mw-parser-output .quotebox-quote:last-child>:last-child{margin-bottom:0}.mw-parser-output .quotebox-quote.quoted:before{font-family:"Times New Roman",serif;font-weight:bold;font-size:large;color:gray;content:" “ ";vertical-align:-45%;line-height:0}.mw-parser-output .quotebox-quote.quoted:after{font-family:"Times New Roman",serif;font-weight:bold;font-size:large;color:gray;content:" ” ";line-height:0}.mw-parser-output .quotebox .left-aligned{text-align:left}.mw-parser-output .quotebox .right-aligned{text-align:right}.mw-parser-output .quotebox .center-aligned{text-align:center}.mw-parser-output .quotebox .quote-title,.mw-parser-output .quotebox .quotebox-quote{display:block}.mw-parser-output .quotebox cite{display:block;font-style:normal}@media screen and (max-width:640px){.mw-parser-output .quotebox{width:100%!important;margin:0 0 .8em!important;float:none!important}}</style></span><div class="quotebox pullquote floatleft " style="
+    width:30%; 
+    
+;
+     
+    
+    " about="#mwt2" id="mwEg">
+
+<blockquote class="quotebox-quote  left-aligned " style="
+    ">
+<p>Big whirls have little whirls<br/>that feed on their velocity, <br/>And little whirls have lesser whirls<br/> and so on to viscosity</p>
+</blockquote>
+<div style="padding-bottom: 0; padding-top: 0.5em"><cite class="left-aligned" style="">—<span typeof="mw:Entity"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lewis_F._Richardson" title="Lewis F. Richardson" class="mw-redirect">Lewis F. Richardson</a>, 1922<sup about="#mwt7" class="mw-ref reference" id="cite_ref-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-1"}}'><a href="#cite_note-1" id="mwEw"><span class="mw-reflink-text" id="mwFA"><span class="cite-bracket" id="mwFQ">[</span>1<span class="cite-bracket" id="mwFg">]</span></span></a></sup></cite></div>
+</div>
+<p id="mwFw">This concept plays an important role in the study of well-developed <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Turbulence" title="Turbulence" id="mwGA">turbulence</a>. It was first expressed by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lewis_F._Richardson" title="Lewis F. Richardson" class="mw-redirect" id="mwGQ">Lewis F. Richardson</a> in the 1920s. Energy cascades are also important for <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wind_wave" title="Wind wave" id="mwGg">wind waves</a> in the theory of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wave_turbulence" title="Wave turbulence" id="mwGw">wave turbulence</a>.</p>
+
+<p id="mwHA">Consider for instance turbulence generated by the air flow around a tall building: the energy-containing eddies generated by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Flow_separation" title="Flow separation" id="mwHQ">flow separation</a> have sizes of the order of tens of meters. Somewhere downstream, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dissipation" title="Dissipation" id="mwHg">dissipation</a> by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Viscosity" title="Viscosity" id="mwHw">viscosity</a> takes place, for the most part, in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Eddy_(fluid_dynamics)" title="Eddy (fluid dynamics)" id="mwIA">eddies</a> at the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Kolmogorov_microscales" title="Kolmogorov microscales" id="mwIQ">Kolmogorov microscales</a>: of the order of a millimetre for the present case. At these intermediate scales, there is neither a direct forcing of the flow nor a significant amount of viscous dissipation, but there is a net nonlinear transfer of energy from the large scales to the small scales.</p>
+
+<p id="mwIg">This intermediate range of scales, if present, is called the <b id="mwIw">inertial subrange</b>. The dynamics at these scales is described by use of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Self-similarity" title="Self-similarity" id="mwJA">self-similarity</a>, or by assumptions – for turbulence closure – on the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Statistical" title="Statistical" class="mw-redirect" id="mwJQ">statistical</a> properties of the flow in the inertial subrange. A pioneering work was the deduction by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Andrey_Kolmogorov" title="Andrey Kolmogorov" id="mwJg">Andrey Kolmogorov</a> in the 1940s of the expected <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wavenumber" title="Wavenumber" id="mwJw">wavenumber</a> spectrum in the turbulence inertial subrange.</p>
+
+<meta property="mw:PageProp/toc" id="mwKA" data-mw='{"autoGenerated":true}'/></section><section data-mw-section-id="1" id="mwKQ" aria-labelledby="Spectra_in_the_inertial_subrange_of_turbulent_flow"><div class="mw-heading mw-heading2"><h2 id="Spectra_in_the_inertial_subrange_of_turbulent_flow">Spectra in the inertial subrange of turbulent flow</h2></div>
+
+<figure class="mw-default-size mw-halign-right" typeof="mw:File/Thumb" id="mwKg"><a href="https://en.wikipedia.org/wiki/File:Schematic-illustration-of-the-energy-spectrum-of-turbulent-velocity-cascade.png" class="mw-file-description" id="mwKw"></a><figcaption id="mwLQ">Schematic illustration of production, energy cascade and dissipation in the energy spectrum of turbulence.</figcaption></figure>
+<p id="mwLg">The largest motions, or eddies, of turbulence contain most of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Kinetic_energy" title="Kinetic energy" id="mwLw">kinetic energy</a>, whereas the smallest eddies are responsible for the viscous dissipation of turbulence kinetic energy.  Kolmogorov hypothesized that when these scales are well separated, the intermediate range of length scales would be statistically isotropic, and that its characteristics in equilibrium would depend only on the rate at which kinetic energy is dissipated at the small scales. Dissipation is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Friction" title="Friction" id="mwMA">frictional</a> conversion of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Mechanical_energy" title="Mechanical energy" id="mwMQ">mechanical energy</a> to <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Thermal_energy" title="Thermal energy" id="mwMg">thermal energy</a>. The dissipation rate, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt11" id="mwMw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\varepsilon"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \varepsilon }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ε<!-- ε --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \varepsilon }</annotation>
+  </semantics>
+</math></span><img src="img/c2720b018af15ee5.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.083ex; height:1.676ex;" alt="{\displaystyle \varepsilon }"/></span>, may be written down in terms of the fluctuating <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Rate_of_strain" title="Rate of strain" class="mw-redirect" id="mwNA">rates of strain</a> in the turbulent flow and the fluid's kinematic viscosity, <span class="texhtml mvar" style="font-style:italic;" about="#mwt10" typeof="mw:Transclusion" id="mwNQ" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"v"}},"i":0}}]}'>v</span>. It has dimensions of energy per unit mass per second.  In equilibrium, the production of turbulence kinetic energy at the large scales of motion is equal to the dissipation of this energy at the small scales.</p>
+
+<section data-mw-section-id="2" id="mwNg" aria-labelledby="Energy_spectrum_of_turbulence"><div class="mw-heading mw-heading3"><h3 id="Energy_spectrum_of_turbulence">Energy spectrum of turbulence</h3></div>
+
+<p id="mwNw">The <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Energy_spectrum" title="Energy spectrum" class="mw-redirect" id="mwOA">energy spectrum</a> of turbulence, <span class="texhtml " about="#mwt12" typeof="mw:Transclusion" id="mwOQ" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;E&apos;&apos;(&apos;&apos;k&apos;&apos;)"}},"i":0}}]}'><i>E</i>(<i>k</i>)</span>, is related to the mean turbulence kinetic energy per unit mass as<sup about="#mwt15" class="mw-ref reference" id="cite_ref-Pope_2-0" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"Pope"},"body":{"id":"mw-reference-text-cite_note-Pope-2"}}'><a href="#cite_note-Pope-2" id="mwOg"><span class="mw-reflink-text" id="mwOw"><span class="cite-bracket" id="mwPA">[</span>2<span class="cite-bracket" id="mwPQ">]</span></span></a></sup></p>
+
+<p id="mwPg"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt16" id="mwPw" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\\frac{1}{2} \\left( \\overline{u_i u_i} \\right) =  \\int_0^\\infty E(k)\\; dk, "}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\frac {1}{2}}\left({\overline {u_{i}u_{i}}}\right)=\int _{0}^{\infty }E(k)\;dk,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mn>1</mn>
+            <mn>2</mn>
+          </mfrac>
+        </mrow>
+        <mrow>
+          <mo>(</mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mover>
+              <mrow>
+                <msub>
+                  <mi>u</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                  </mrow>
+                </msub>
+                <msub>
+                  <mi>u</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                  </mrow>
+                </msub>
+              </mrow>
+              <mo accent="false">¯<!-- ¯ --></mo>
+            </mover>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+        <mo>=</mo>
+        <msubsup>
+          <mo>∫<!-- ∫ --></mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>0</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="normal">∞<!-- ∞ --></mi>
+          </mrow>
+        </msubsup>
+        <mi>E</mi>
+        <mo stretchy="false">(</mo>
+        <mi>k</mi>
+        <mo stretchy="false">)</mo>
+        <mspace width="thickmathspace"></mspace>
+        <mi>d</mi>
+        <mi>k</mi>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {1}{2}}\left({\overline {u_{i}u_{i}}}\right)=\int _{0}^{\infty }E(k)\;dk,}</annotation>
+  </semantics>
+</math></span><img src="img/061a89a73292205a.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; width:24.909ex; height:5.843ex;" alt="{\displaystyle {\frac {1}{2}}\left({\overline {u_{i}u_{i}}}\right)=\int _{0}^{\infty }E(k)\;dk,}"/></span></p>
+
+<p id="mwQA">where <span class="texhtml " about="#mwt17" typeof="mw:Transclusion" id="mwQQ" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;u&apos;&apos;&lt;sub>&apos;&apos;i&apos;&apos;&lt;/sub>"}},"i":0}}]}'><i>u</i><sub><i>i</i></sub></span> are the components of the fluctuating velocity, the overbar denotes an ensemble average, summation over <span class="texhtml mvar" style="font-style:italic;" about="#mwt18" typeof="mw:Transclusion" id="mwQg" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"i"}},"i":0}}]}'>i</span> is implied, and <span class="texhtml mvar" style="font-style:italic;" about="#mwt19" typeof="mw:Transclusion" id="mwQw" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"k"}},"i":0}}]}'>k</span> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wavenumber" title="Wavenumber" id="mwRA">wavenumber</a>. The energy spectrum, <span class="texhtml " about="#mwt20" typeof="mw:Transclusion" id="mwRQ" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;E&apos;&apos;(&apos;&apos;k&apos;&apos;)"}},"i":0}}]}'><i>E</i>(<i>k</i>)</span>, thus represents the contribution to turbulence kinetic energy by wavenumbers from <span class="texhtml mvar" style="font-style:italic;" about="#mwt21" typeof="mw:Transclusion" id="mwRg" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"k"}},"i":0}}]}'>k</span> to <span class="texhtml " about="#mwt22" typeof="mw:Transclusion" id="mwRw" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;k&apos;&apos; + &apos;&apos;dk&apos;&apos;"}},"i":0}}]}'><i>k</i> + <i>dk</i></span>.  The largest eddies have low wavenumber, and the small eddies have high wavenumbers.</p>
+
+<p id="mwSA">Since diffusion goes as the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Laplace_operator" title="Laplace operator" id="mwSQ">Laplacian</a> of velocity, the dissipation rate may be written in terms of the energy spectrum as:</p>
+
+<p id="mwSg"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt23" id="mwSw" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\\varepsilon = 2\\nu \\int_0^\\infty k^2E(k)\\; dk, "}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \varepsilon =2\nu \int _{0}^{\infty }k^{2}E(k)\;dk,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ε<!-- ε --></mi>
+        <mo>=</mo>
+        <mn>2</mn>
+        <mi>ν<!-- ν --></mi>
+        <msubsup>
+          <mo>∫<!-- ∫ --></mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>0</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="normal">∞<!-- ∞ --></mi>
+          </mrow>
+        </msubsup>
+        <msup>
+          <mi>k</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mi>E</mi>
+        <mo stretchy="false">(</mo>
+        <mi>k</mi>
+        <mo stretchy="false">)</mo>
+        <mspace width="thickmathspace"></mspace>
+        <mi>d</mi>
+        <mi>k</mi>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \varepsilon =2\nu \int _{0}^{\infty }k^{2}E(k)\;dk,}</annotation>
+  </semantics>
+</math></span><img src="img/f38021205080584a.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; width:22.471ex; height:5.843ex;" alt="{\displaystyle \varepsilon =2\nu \int _{0}^{\infty }k^{2}E(k)\;dk,}"/></span></p>
+
+<p id="mwTA">with ν the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Kinematic_viscosity" title="Kinematic viscosity" class="mw-redirect" id="mwTQ">kinematic viscosity</a> of the fluid. From this equation, it may again be observed that dissipation is mainly associated with high wavenumbers (small eddies) even though kinetic energy is associated mainly with lower wavenumbers (large eddies).</p>
+
+</section><section data-mw-section-id="3" id="mwTg" aria-labelledby="Energy_spectrum_in_the_inertial_subrange"><div class="mw-heading mw-heading3"><h3 id="Energy_spectrum_in_the_inertial_subrange">Energy spectrum in the inertial subrange</h3></div>
+
+<p id="mwTw">The transfer of energy from the low wavenumbers to the high wavenumbers is the energy cascade. This transfer brings turbulence kinetic energy from the large scales to the small scales, at which viscous friction dissipates it.  In the intermediate range of scales, the so-called inertial subrange, Kolmogorov's hypotheses lead to the following universal form for the energy spectrum:</p>
+
+<p id="mwUA"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt24" id="mwUQ" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"E(k) = C \\varepsilon^{2/3} k^{-5/3}. "}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle E(k)=C\varepsilon ^{2/3}k^{-5/3}.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>E</mi>
+        <mo stretchy="false">(</mo>
+        <mi>k</mi>
+        <mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <mi>C</mi>
+        <msup>
+          <mi>ε<!-- ε --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>3</mn>
+          </mrow>
+        </msup>
+        <msup>
+          <mi>k</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>−<!-- − --></mo>
+            <mn>5</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>3</mn>
+          </mrow>
+        </msup>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle E(k)=C\varepsilon ^{2/3}k^{-5/3}.}</annotation>
+  </semantics>
+</math></span><img src="img/126f4e0673f9da29.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:19.277ex; height:3.343ex;" alt="{\displaystyle E(k)=C\varepsilon ^{2/3}k^{-5/3}.}"/></span></p>
+
+<p id="mwUg">An extensive body of experimental evidence supports this result, over a vast range of conditions.  Experimentally, the value <span class="texhtml " about="#mwt25" typeof="mw:Transclusion" id="mwUw" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;C&apos;&apos; = 1.5"}},"i":0}}]}'><i>C</i> = 1.5</span> is observed.<sup about="#mwt26" class="mw-ref reference" id="cite_ref-Pope_2-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"Pope"}}'><a href="#cite_note-Pope-2" id="mwVA"><span class="mw-reflink-text" id="mwVQ"><span class="cite-bracket" id="mwVg">[</span>2<span class="cite-bracket" id="mwVw">]</span></span></a></sup></p> 
+
+<p id="mwWA">The result <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt27" id="mwWQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"E(k) \\sim k^{-5/3}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle E(k)\sim k^{-5/3}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>E</mi>
+        <mo stretchy="false">(</mo>
+        <mi>k</mi>
+        <mo stretchy="false">)</mo>
+        <mo>∼<!-- ∼ --></mo>
+        <msup>
+          <mi>k</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>−<!-- − --></mo>
+            <mn>5</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>3</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle E(k)\sim k^{-5/3}}</annotation>
+  </semantics>
+</math></span><img src="img/1b0597531d96e8e8.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:13.083ex; height:3.343ex;" alt="{\displaystyle E(k)\sim k^{-5/3}}"/></span> was first stated independently by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Alexander_Obukhov" title="Alexander Obukhov" id="mwWg">Alexander Obukhov</a> in 1941.<sup about="#mwt30" class="mw-ref reference" id="cite_ref-3" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-3"}}'><a href="#cite_note-3" id="mwWw"><span class="mw-reflink-text" id="mwXA"><span class="cite-bracket" id="mwXQ">[</span>3<span class="cite-bracket" id="mwXg">]</span></span></a></sup> Obukhov's result is equivalent to a Fourier transform of Kolmogorov's 1941 result<sup about="#mwt33" class="mw-ref reference" id="cite_ref-4" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-4"}}'><a href="#cite_note-4" id="mwXw"><span class="mw-reflink-text" id="mwYA"><span class="cite-bracket" id="mwYQ">[</span>4<span class="cite-bracket" id="mwYg">]</span></span></a></sup> for the turbulent structure function.<sup about="#mwt36" class="mw-ref reference" id="cite_ref-5" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-5"}}'><a href="#cite_note-5" id="mwYw"><span class="mw-reflink-text" id="mwZA"><span class="cite-bracket" id="mwZQ">[</span>5<span class="cite-bracket" id="mwZg">]</span></span></a></sup></p>
+
+</section><section data-mw-section-id="4" id="mwZw" aria-labelledby="Spectrum_of_pressure_fluctuations"><div class="mw-heading mw-heading3"><h3 id="Spectrum_of_pressure_fluctuations">Spectrum of pressure fluctuations</h3></div>
+
+<p id="mwaA">The pressure fluctuations in a turbulent flow may be similarly characterized.  The mean-square pressure fluctuation in a turbulent flow may be represented by a pressure spectrum, <span class="texhtml " about="#mwt37" typeof="mw:Transclusion" id="mwaQ" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;π&apos;&apos;(&apos;&apos;k&apos;&apos;)"}},"i":0}}]}'><i>π</i>(<i>k</i>)</span>:</p>
+
+<p id="mwag"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt38" id="mwaw" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" \\overline{p^2} =  \\int_0^\\infty \\pi(k)\\; dk. "}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\overline {p^{2}}}=\int _{0}^{\infty }\pi (k)\;dk.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <msup>
+              <mi>p</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mn>2</mn>
+              </mrow>
+            </msup>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+        <mo>=</mo>
+        <msubsup>
+          <mo>∫<!-- ∫ --></mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>0</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="normal">∞<!-- ∞ --></mi>
+          </mrow>
+        </msubsup>
+        <mi>π<!-- π --></mi>
+        <mo stretchy="false">(</mo>
+        <mi>k</mi>
+        <mo stretchy="false">)</mo>
+        <mspace width="thickmathspace"></mspace>
+        <mi>d</mi>
+        <mi>k</mi>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\overline {p^{2}}}=\int _{0}^{\infty }\pi (k)\;dk.}</annotation>
+  </semantics>
+</math></span><img src="img/ea2d508f1531523c.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; margin-left: -0.032ex; width:18.267ex; height:5.843ex;" alt="{\displaystyle {\overline {p^{2}}}=\int _{0}^{\infty }\pi (k)\;dk.}"/></span></p>
+
+<p id="mwbA">For the case of turbulence with no mean velocity gradient (isotropic turbulence), the spectrum in the inertial subrange is given by</p>
+
+<p id="mwbQ"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt39" id="mwbg" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\\pi(k) = \\alpha \\rho^2\\varepsilon^{4/3} k^{-7/3}, "}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \pi (k)=\alpha \rho ^{2}\varepsilon ^{4/3}k^{-7/3},}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>π<!-- π --></mi>
+        <mo stretchy="false">(</mo>
+        <mi>k</mi>
+        <mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <mi>α<!-- α --></mi>
+        <msup>
+          <mi>ρ<!-- ρ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <msup>
+          <mi>ε<!-- ε --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>4</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>3</mn>
+          </mrow>
+        </msup>
+        <msup>
+          <mi>k</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>−<!-- − --></mo>
+            <mn>7</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>3</mn>
+          </mrow>
+        </msup>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \pi (k)=\alpha \rho ^{2}\varepsilon ^{4/3}k^{-7/3},}</annotation>
+  </semantics>
+</math></span><img src="img/a838f01fd2d3ec5f.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:20.811ex; height:3.343ex;" alt="{\displaystyle \pi (k)=\alpha \rho ^{2}\varepsilon ^{4/3}k^{-7/3},}"/></span></p>
+
+<p id="mwbw">where <span class="texhtml mvar" style="font-style:italic;" about="#mwt40" typeof="mw:Transclusion" id="mwcA" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"ρ"}},"i":0}}]}'>ρ</span> is the fluid density, and <span class="texhtml " about="#mwt41" typeof="mw:Transclusion" id="mwcQ" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;α&apos;&apos; = 1.32 &apos;&apos;C&apos;&apos;&lt;sup>2&lt;/sup> = 2.97"}},"i":0}}]}'><i>α</i> = 1.32 <i>C</i><sup>2</sup> = 2.97</span>.<sup about="#mwt46" class="mw-ref reference" id="cite_ref-George_6-0" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"George"},"body":{"id":"mw-reference-text-cite_note-George-6"}}'><a href="#cite_note-George-6" id="mwcg"><span class="mw-reflink-text" id="mwcw"><span class="cite-bracket" id="mwdA">[</span>6<span class="cite-bracket" id="mwdQ">]</span></span></a></sup>  A mean-flow velocity gradient (<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Shear_flow" title="Shear flow" id="mwdg">shear flow</a>) creates an additional, additive contribution to the inertial subrange pressure spectrum which varies as <span class="texhtml " about="#mwt42" typeof="mw:Transclusion" id="mwdw" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;k&apos;&apos;&lt;sup>−11/3&lt;/sup>"}},"i":0}}]}'><i>k</i><sup>−11/3</sup></span>; but the <span class="texhtml " about="#mwt43" typeof="mw:Transclusion" id="mweA" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;k&apos;&apos;&lt;sup>−7/3&lt;/sup>"}},"i":0}}]}'><i>k</i><sup>−7/3</sup></span> behavior is dominant at higher wavenumbers.<sup about="#mwt49" class="mw-ref reference" id="cite_ref-7" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-7"}}'><a href="#cite_note-7" id="mweQ"><span class="mw-reflink-text" id="mweg"><span class="cite-bracket" id="mwew">[</span>7<span class="cite-bracket" id="mwfA">]</span></span></a></sup></p>
+
+</section><section data-mw-section-id="5" id="mwfQ" aria-labelledby="Spectrum_of_turbulence-driven_disturbances_at_a_free_liquid_surface"><div class="mw-heading mw-heading3"><h3 id="Spectrum_of_turbulence-driven_disturbances_at_a_free_liquid_surface">Spectrum of turbulence-driven disturbances at a free liquid surface</h3></div>
+
+<p id="mwfg">Pressure fluctuations below the free surface of a liquid can drive fluctuating displacements of the liquid surface, which at small wavelengths are modulated by surface tension. This free-surface–turbulence interaction may also be characterized by a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wavenumber" title="Wavenumber" id="mwfw">wavenumber</a> spectrum.  If <span class="texhtml mvar" style="font-style:italic;" about="#mwt50" typeof="mw:Transclusion" id="mwgA" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"δ"}},"i":0}}]}'>δ</span> is the instantaneous displacement of the surface from its average position, the mean squared displacement may be represented with a displacement spectrum <span class="texhtml " about="#mwt51" typeof="mw:Transclusion" id="mwgQ" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;G&apos;&apos;(&apos;&apos;k&apos;&apos;)"}},"i":0}}]}'><i>G</i>(<i>k</i>)</span> as:</p>
+
+<p id="mwgg"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt52" id="mwgw" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" \\overline{\\delta^2} =  \\int_0^\\infty G(k)\\; dk. "}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\overline {\delta ^{2}}}=\int _{0}^{\infty }G(k)\;dk.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <msup>
+              <mi>δ<!-- δ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mn>2</mn>
+              </mrow>
+            </msup>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+        <mo>=</mo>
+        <msubsup>
+          <mo>∫<!-- ∫ --></mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>0</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="normal">∞<!-- ∞ --></mi>
+          </mrow>
+        </msubsup>
+        <mi>G</mi>
+        <mo stretchy="false">(</mo>
+        <mi>k</mi>
+        <mo stretchy="false">)</mo>
+        <mspace width="thickmathspace"></mspace>
+        <mi>d</mi>
+        <mi>k</mi>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\overline {\delta ^{2}}}=\int _{0}^{\infty }G(k)\;dk.}</annotation>
+  </semantics>
+</math></span><img src="img/24f5a324f8576271.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; width:18.614ex; height:5.843ex;" alt="{\displaystyle {\overline {\delta ^{2}}}=\int _{0}^{\infty }G(k)\;dk.}"/></span></p>
+
+<p id="mwhA">A three dimensional form of the pressure spectrum may be combined with the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Young–Laplace_equation" title="Young–Laplace equation" id="mwhQ">Young–Laplace equation</a> to show that:<sup about="#mwt56" class="mw-ref reference" id="cite_ref-Bhunia_8-0" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"Bhunia"},"body":{"id":"mw-reference-text-cite_note-Bhunia-8"}}'><a href="#cite_note-Bhunia-8" id="mwhg"><span class="mw-reflink-text" id="mwhw"><span class="cite-bracket" id="mwiA">[</span>8<span class="cite-bracket" id="mwiQ">]</span></span></a></sup></p>
+
+<p id="mwig"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt57" id="mwiw" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"G(k) \\propto k^{-19/3}. "}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle G(k)\propto k^{-19/3}.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>G</mi>
+        <mo stretchy="false">(</mo>
+        <mi>k</mi>
+        <mo stretchy="false">)</mo>
+        <mo>∝<!-- ∝ --></mo>
+        <msup>
+          <mi>k</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>−<!-- − --></mo>
+            <mn>19</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>3</mn>
+          </mrow>
+        </msup>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle G(k)\propto k^{-19/3}.}</annotation>
+  </semantics>
+</math></span><img src="img/8a87f814d3e5aab9.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:14.603ex; height:3.343ex;" alt="{\displaystyle G(k)\propto k^{-19/3}.}"/></span></p>
+
+<p id="mwjA">Experimental observation of this <span class="texhtml " about="#mwt58" typeof="mw:Transclusion" id="mwjQ" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;k&apos;&apos;&lt;sup>−19/3&lt;/sup>"}},"i":0}}]}'><i>k</i><sup>−19/3</sup></span> law has been obtained by optical measurements of the surface of turbulent free liquid jets.<sup about="#mwt59" class="mw-ref reference" id="cite_ref-Bhunia_8-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"Bhunia"}}'><a href="#cite_note-Bhunia-8" id="mwjg"><span class="mw-reflink-text" id="mwjw"><span class="cite-bracket" id="mwkA">[</span>8<span class="cite-bracket" id="mwkQ">]</span></span></a></sup></p>
+
+</section></section><section data-mw-section-id="6" id="mwkg" aria-labelledby="Notes"><div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<span class="mw-empty-elt" about="#mwt60" typeof="mw:Transclusion" id="mwkw" data-mw='{"parts":[{"template":{"target":{"wt":"Reflist","href":"./Template:Reflist"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1327269900" typeof="mw:Extension/templatestyles" about="#mwt61" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt60" id="mwlA">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt62" id="mwlQ" data-mw='{"name":"references","attrs":{"group":"","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" id="mwlg"><li about="#cite_note-1" id="cite_note-1" data-mw-footnote-number="1"><span class="mw-cite-backlink" id="mwlw"><a href="#cite_ref-1" rel="mw:referencedBy" id="mwmA"><span class="mw-linkback-text" id="mwmQ">↑</span></a></span> <span id="mw-reference-text-cite_note-1" class="mw-reference-text reference-text"><style data-mw-deduplicate="TemplateStyles:r1333433106" typeof="mw:Extension/templatestyles" about="#mwt5" id="mwmg" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output cite.citation{font-style:inherit;word-wrap:break-word}.mw-parser-output .citation q{quotes:"\"""\"""'""'"}.mw-parser-output .citation:target{background-color:rgba(0,127,255,0.133)}.mw-parser-output .id-lock-free.id-lock-free a{background:url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-limited.id-lock-limited a,.mw-parser-output .id-lock-registration.id-lock-registration a{background:url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-subscription.id-lock-subscription a{background:url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .cs1-ws-icon a{background:url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")right 0.1em center/12px no-repeat}body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-free a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-limited a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-registration a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-subscription a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .cs1-ws-icon a{background-size:contain;padding:0 1em 0 0}.mw-parser-output .cs1-code{color:inherit;background:inherit;border:none;padding:inherit}.mw-parser-output .cs1-hidden-error{display:none;color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-visible-error{color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-maint{display:none;color:#085;margin-left:0.3em}.mw-parser-output .cs1-kern-left{padding-left:0.2em}.mw-parser-output .cs1-kern-right{padding-right:0.2em}.mw-parser-output .citation .mw-selflink{font-weight:inherit}@media screen{.mw-parser-output .cs1-format{font-size:95%}html.skin-theme-clientpref-night .mw-parser-output .cs1-maint{color:#18911f}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .cs1-maint{color:#18911f}}</style><cite id="CITEREFRichardson1922" class="citation book cs1">Richardson, Lewis Fry (1922). <a rel="mw:ExtLink nofollow" href="https://archive.org/details/weatherpredictio00richrich" class="external text" id="mwmw"><i id="mwnA">Weather Prediction by Numerical Processes</i></a>. Boston: Cambridge University Press. p.<span typeof="mw:Entity" id="mwnQ"> </span><a rel="mw:ExtLink nofollow" href="https://archive.org/details/weatherpredictio00richrich/page/66" class="external text" id="mwng">66</a>. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect" id="mwnw">ISBN</a><span typeof="mw:Entity" id="mwoA"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/9780511618291" title="Special:BookSources/9780511618291" id="mwoQ"><bdi id="mwog">9780511618291</bdi></a><span class="reference-accessdate" id="mwow">. Retrieved <span class="nowrap" id="mwpA">2019-02-23</span></span>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Weather+Prediction+by+Numerical+Processes&amp;rft.place=Boston&amp;rft.pages=66&amp;rft.pub=Cambridge+University+Press&amp;rft.date=1922&amp;rft.isbn=9780511618291&amp;rft.aulast=Richardson&amp;rft.aufirst=Lewis+Fry&amp;rft_id=https%3A%2F%2Farchive.org%2Fdetails%2Fweatherpredictio00richrich&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988" id="mwpQ"></span> <span class="cs1-hidden-error citation-comment" id="mwpg"><code class="cs1-code" id="mwpw">{{<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Template:Cite_book" title="Template:Cite book" id="mwqA">cite book</a>}}</code>: </span><span class="cs1-hidden-error citation-comment" id="mwqQ">ISBN / Date incompatibility (<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:CS1_errors#invalid_isbn_date" title="Help:CS1 errors" id="mwqg">help</a>)</span><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:CS1_errors:_ISBN_date" id="mwqw"/></span></li>
+<li about="#cite_note-Pope-2" id="cite_note-Pope-2" data-mw-footnote-number="2"><span rel="mw:referencedBy" class="mw-cite-backlink" id="mwrA"><a href="#cite_ref-Pope_2-0" id="mwrQ"><span class="mw-linkback-text" id="mwrg">1</span></a> <a href="#cite_ref-Pope_2-1" id="mwrw"><span class="mw-linkback-text" id="mwsA">2</span></a></span> <span id="mw-reference-text-cite_note-Pope-2" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt13" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwsQ" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite book","href":"./Template:Cite_book"},"params":{"last":{"wt":"Pope"},"first":{"wt":"S.B."},"title":{"wt":"Turbulent Flows"},"date":{"wt":"2000"},"publisher":{"wt":"Cambridge University Press"}},"i":0}}]}'/><cite id="CITEREFPope2000" class="citation book cs1" about="#mwt13">Pope, S.B. (2000). <i id="mwsg">Turbulent Flows</i>. Cambridge University Press.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Turbulent+Flows&amp;rft.pub=Cambridge+University+Press&amp;rft.date=2000&amp;rft.aulast=Pope&amp;rft.aufirst=S.B.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988" about="#mwt13" id="mwsw"></span></span></li>
+<li about="#cite_note-3" id="cite_note-3" data-mw-footnote-number="3"><span class="mw-cite-backlink" id="mwtA"><a href="#cite_ref-3" rel="mw:referencedBy" id="mwtQ"><span class="mw-linkback-text" id="mwtg">↑</span></a></span> <span id="mw-reference-text-cite_note-3" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt28" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwtw" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal ","href":"./Template:Cite_journal"},"params":{"last1":{"wt":"Obukhov"},"first1":{"wt":"A. M."},"title":{"wt":"Spectral energy distribution in a turbulent flow"},"journal":{"wt":"Dokl. Akad. Nauk SSSR"},"date":{"wt":"1941"},"volume":{"wt":"32"},"pages":{"wt":"22–24"}},"i":0}}]}'/><cite id="CITEREFObukhov1941" class="citation journal cs1" about="#mwt28">Obukhov, A. M. (1941). "Spectral energy distribution in a turbulent flow". <i id="mwuA">Dokl. Akad. Nauk SSSR</i>. <b id="mwuQ">32</b>: <span class="nowrap" id="mwug">22–</span>24.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Dokl.+Akad.+Nauk+SSSR&amp;rft.atitle=Spectral+energy+distribution+in+a+turbulent+flow&amp;rft.volume=32&amp;rft.pages=22-24&amp;rft.date=1941&amp;rft.aulast=Obukhov&amp;rft.aufirst=A.+M.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988" about="#mwt28" id="mwuw"></span></span></li>
+<li about="#cite_note-4" id="cite_note-4" data-mw-footnote-number="4"><span class="mw-cite-backlink" id="mwvA"><a href="#cite_ref-4" rel="mw:referencedBy" id="mwvQ"><span class="mw-linkback-text" id="mwvg">↑</span></a></span> <span id="mw-reference-text-cite_note-4" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt31" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwvw" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal ","href":"./Template:Cite_journal"},"params":{"last1":{"wt":"Kolmogorov"},"first1":{"wt":"A. N."},"title":{"wt":"Local structure of turbulence in an incompressible fluid at very high Reynolds numbers"},"journal":{"wt":"Dokl. Akad. Nauk SSSR"},"date":{"wt":"1941"},"volume":{"wt":"31"},"pages":{"wt":"99–101"}},"i":0}}]}'/><cite id="CITEREFKolmogorov1941" class="citation journal cs1" about="#mwt31">Kolmogorov, A. N. (1941). "Local structure of turbulence in an incompressible fluid at very high Reynolds numbers". <i id="mwwA">Dokl. Akad. Nauk SSSR</i>. <b id="mwwQ">31</b>: <span class="nowrap" id="mwwg">99–</span>101.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Dokl.+Akad.+Nauk+SSSR&amp;rft.atitle=Local+structure+of+turbulence+in+an+incompressible+fluid+at+very+high+Reynolds+numbers&amp;rft.volume=31&amp;rft.pages=99-101&amp;rft.date=1941&amp;rft.aulast=Kolmogorov&amp;rft.aufirst=A.+N.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988" about="#mwt31" id="mwww"></span></span></li>
+<li about="#cite_note-5" id="cite_note-5" data-mw-footnote-number="5"><span class="mw-cite-backlink" id="mwxA"><a href="#cite_ref-5" rel="mw:referencedBy" id="mwxQ"><span class="mw-linkback-text" id="mwxg">↑</span></a></span> <span id="mw-reference-text-cite_note-5" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt34" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwxw" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal ","href":"./Template:Cite_journal"},"params":{"last1":{"wt":"Yaglom"},"first1":{"wt":"A. M."},"title":{"wt":"A.N. Kolmogorov as a fluid mechanician and founder of a school in turbulence research"},"journal":{"wt":"Annual Review of Fluid Mechanics"},"date":{"wt":"1994"},"volume":{"wt":"26"},"pages":{"wt":"1–23"},"doi":{"wt":"10.1146/annurev.fl.26.010194.000245"},"doi-access":{"wt":"free"}},"i":0}}]}'/><cite id="CITEREFYaglom1994" class="citation journal cs1" about="#mwt34">Yaglom, A. M. (1994). <a rel="mw:ExtLink nofollow" href="https://doi.org/10.1146%2Fannurev.fl.26.010194.000245" class="external text" id="mwyA">"A.N. Kolmogorov as a fluid mechanician and founder of a school in turbulence research"</a>. <i id="mwyQ">Annual Review of Fluid Mechanics</i>. <b id="mwyg">26</b>: <span class="nowrap" id="mwyw">1–</span>23. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mwzA">doi</a>:<span class="id-lock-free" title="Freely accessible" id="mwzQ"><a rel="mw:ExtLink nofollow" href="https://doi.org/10.1146%2Fannurev.fl.26.010194.000245" class="external text" id="mwzg">10.1146/annurev.fl.26.010194.000245</a></span>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Annual+Review+of+Fluid+Mechanics&amp;rft.atitle=A.N.+Kolmogorov+as+a+fluid+mechanician+and+founder+of+a+school+in+turbulence+research&amp;rft.volume=26&amp;rft.pages=1-23&amp;rft.date=1994&amp;rft_id=info%3Adoi%2F10.1146%2Fannurev.fl.26.010194.000245&amp;rft.aulast=Yaglom&amp;rft.aufirst=A.+M.&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1146%252Fannurev.fl.26.010194.000245&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988" about="#mwt34" id="mwzw"></span></span></li>
+<li about="#cite_note-George-6" id="cite_note-George-6" data-mw-footnote-number="6"><span class="mw-cite-backlink" id="mw0A"><a href="#cite_ref-George_6-0" rel="mw:referencedBy" id="mw0Q"><span class="mw-linkback-text" id="mw0g">↑</span></a></span> <span id="mw-reference-text-cite_note-George-6" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt44" typeof="mw:Extension/templatestyles mw:Transclusion" id="mw0w" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal","href":"./Template:Cite_journal"},"params":{"doi":{"wt":"10.1017/S0022112084002299"},"journal":{"wt":"Journal of Fluid Mechanics"},"title":{"wt":"Pressure spectra in turbulent free shear flows"},"last1":{"wt":"George"},"first1":{"wt":"W.K."},"last2":{"wt":"Beuther"},"first2":{"wt":"P.D."},"last3":{"wt":"Arndt"},"first3":{"wt":"R.E.A."},"name-list-style":{"wt":"amp"},"date":{"wt":"November 1984"},"volume":{"wt":"148"},"pages":{"wt":"155–191"},"bibcode":{"wt":"1984JFM...148..155G"},"s2cid":{"wt":"119938972"}},"i":0}}]}'/><cite id="CITEREFGeorgeBeutherArndt1984" class="citation journal cs1" about="#mwt44">George, W.K.; Beuther, P.D. &amp; Arndt, R.E.A. (November 1984). "Pressure spectra in turbulent free shear flows". <i id="mw1A">Journal of Fluid Mechanics</i>. <b id="mw1Q">148</b>: <span class="nowrap" id="mw1g">155–</span>191. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bibcode_(identifier)" title="Bibcode (identifier)" class="mw-redirect" id="mw1w">Bibcode</a>:<a rel="mw:ExtLink nofollow" href="https://ui.adsabs.harvard.edu/abs/1984JFM...148..155G" class="external text" id="mw2A">1984JFM...148..155G</a>. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mw2Q">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1017%2FS0022112084002299" class="external text" id="mw2g">10.1017/S0022112084002299</a>. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/S2CID_(identifier)" title="S2CID (identifier)" class="mw-redirect" id="mw2w">S2CID</a><span typeof="mw:Entity" id="mw3A"> </span><a rel="mw:ExtLink nofollow" href="https://api.semanticscholar.org/CorpusID:119938972" class="external text" id="mw3Q">119938972</a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Journal+of+Fluid+Mechanics&amp;rft.atitle=Pressure+spectra+in+turbulent+free+shear+flows&amp;rft.volume=148&amp;rft.pages=155-191&amp;rft.date=1984-11&amp;rft_id=https%3A%2F%2Fapi.semanticscholar.org%2FCorpusID%3A119938972%23id-name%3DS2CID&amp;rft_id=info%3Adoi%2F10.1017%2FS0022112084002299&amp;rft_id=info%3Abibcode%2F1984JFM...148..155G&amp;rft.aulast=George&amp;rft.aufirst=W.K.&amp;rft.au=Beuther%2C+P.D.&amp;rft.au=Arndt%2C+R.E.A.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988" about="#mwt44" id="mw3g"></span></span></li>
+<li about="#cite_note-7" id="cite_note-7" data-mw-footnote-number="7"><span class="mw-cite-backlink" id="mw3w"><a href="#cite_ref-7" rel="mw:referencedBy" id="mw4A"><span class="mw-linkback-text" id="mw4Q">↑</span></a></span> <span id="mw-reference-text-cite_note-7" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt47" typeof="mw:Extension/templatestyles mw:Transclusion" id="mw4g" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal ","href":"./Template:Cite_journal"},"params":{"last1":{"wt":"Hoque"},"first1":{"wt":"Mohammad Mainul"},"last2":{"wt":"Mitra"},"first2":{"wt":"Subhasish"},"last3":{"wt":"Evans"},"first3":{"wt":"Geoffrey M."},"last4":{"wt":"Pareek"},"first4":{"wt":"Vishnu"},"last5":{"wt":"Joshi"},"first5":{"wt":"Jyeshtharaj B."},"title":{"wt":"Effect of bubble on the pressure spectra of oscillating grid turbulent flow at low Taylor-Reynolds number"},"journal":{"wt":"Chemical Engineering Science"},"date":{"wt":"November 2018"},"volume":{"wt":"190"},"pages":{"wt":"28–39"},"doi":{"wt":"10.1016/j.ces.2018.05.048"},"hdl":{"wt":"1959.13/1409056"},"hdl-access":{"wt":"free"}},"i":0}}]}'/><cite id="CITEREFHoqueMitraEvansPareek2018" class="citation journal cs1" about="#mwt47">Hoque, Mohammad Mainul; Mitra, Subhasish; Evans, Geoffrey M.; Pareek, Vishnu; Joshi, Jyeshtharaj B. (November 2018). "Effect of bubble on the pressure spectra of oscillating grid turbulent flow at low Taylor-Reynolds number". <i id="mw4w">Chemical Engineering Science</i>. <b id="mw5A">190</b>: <span class="nowrap" id="mw5Q">28–</span>39. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mw5g">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1016%2Fj.ces.2018.05.048" class="external text" id="mw5w">10.1016/j.ces.2018.05.048</a>. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hdl_(identifier)" title="Hdl (identifier)" class="mw-redirect" id="mw6A">hdl</a>:<span class="id-lock-free" title="Freely accessible" id="mw6Q"><a rel="mw:ExtLink nofollow" href="https://hdl.handle.net/1959.13%2F1409056" class="external text" id="mw6g">1959.13/1409056</a></span>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Chemical+Engineering+Science&amp;rft.atitle=Effect+of+bubble+on+the+pressure+spectra+of+oscillating+grid+turbulent+flow+at+low+Taylor-Reynolds+number&amp;rft.volume=190&amp;rft.pages=28-39&amp;rft.date=2018-11&amp;rft_id=info%3Ahdl%2F1959.13%2F1409056&amp;rft_id=info%3Adoi%2F10.1016%2Fj.ces.2018.05.048&amp;rft.aulast=Hoque&amp;rft.aufirst=Mohammad+Mainul&amp;rft.au=Mitra%2C+Subhasish&amp;rft.au=Evans%2C+Geoffrey+M.&amp;rft.au=Pareek%2C+Vishnu&amp;rft.au=Joshi%2C+Jyeshtharaj+B.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988" about="#mwt47" id="mw6w"></span></span></li>
+<li about="#cite_note-Bhunia-8" id="cite_note-Bhunia-8" data-mw-footnote-number="8"><span rel="mw:referencedBy" class="mw-cite-backlink" id="mw7A"><a href="#cite_ref-Bhunia_8-0" id="mw7Q"><span class="mw-linkback-text" id="mw7g">1</span></a> <a href="#cite_ref-Bhunia_8-1" id="mw7w"><span class="mw-linkback-text" id="mw8A">2</span></a></span> <span id="mw-reference-text-cite_note-Bhunia-8" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt53" typeof="mw:Extension/templatestyles mw:Transclusion" id="mw8Q" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal","href":"./Template:Cite_journal"},"params":{"title":{"wt":"Surface Disturbance Evolution and the Splattering of Turbulent Liquid Jets"},"journal":{"wt":"Journal of Fluids Engineering"},"last1":{"wt":"Bhunia"},"first1":{"wt":"S.K."},"last2":{"wt":"Lienhard"},"first2":{"wt":"J.H., V"},"date":{"wt":"December 1994"},"volume":{"wt":"116"},"issue":{"wt":"4"},"pages":{"wt":"721–727"},"doi":{"wt":"10.1115/1.2911841"}},"i":0}}]}'/><cite id="CITEREFBhuniaLienhard1994" class="citation journal cs1" about="#mwt53">Bhunia, S.K.; Lienhard, J.H., V (December 1994). "Surface Disturbance Evolution and the Splattering of Turbulent Liquid Jets". <i id="mw8g">Journal of Fluids Engineering</i>. <b id="mw8w">116</b> (4): <span class="nowrap" id="mw9A">721–</span>727. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mw9Q">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1115%2F1.2911841" class="external text" id="mw9g">10.1115/1.2911841</a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Journal+of+Fluids+Engineering&amp;rft.atitle=Surface+Disturbance+Evolution+and+the+Splattering+of+Turbulent+Liquid+Jets&amp;rft.volume=116&amp;rft.issue=4&amp;rft.pages=721-727&amp;rft.date=1994-12&amp;rft_id=info%3Adoi%2F10.1115%2F1.2911841&amp;rft.aulast=Bhunia&amp;rft.aufirst=S.K.&amp;rft.au=Lienhard%2C+J.H.%2C+V&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988" about="#mwt53" id="mw9w"></span><span class="cs1-maint citation-comment" about="#mwt53" id="mw-A"><code class="cs1-code" id="mw-Q">{{<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Template:Cite_journal" title="Template:Cite journal" id="mw-g">cite journal</a>}}</code>:  CS1 maint: multiple names: authors list (<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Category:CS1_maint:_multiple_names:_authors_list" title="Category:CS1 maint: multiple names: authors list" id="mw-w">link</a>)</span><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:CS1_maint:_multiple_names:_authors_list" about="#mwt53" id="mw_A"/></span></li>
+</ol></div></div>
+
+</section><section data-mw-section-id="7" id="mw_Q" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<span class="mw-empty-elt" about="#mwt63" typeof="mw:Transclusion" id="mw_g" data-mw='{"parts":[{"template":{"target":{"wt":"refbegin","href":"./Template:Refbegin"},"params":{},"i":0}},"\n* ",{"template":{"target":{"wt":"citation\n","href":"./Template:Citation"},"params":{"title":{"wt":"Vorticity and turbulence"},"last":{"wt":"Chorin"},"first":{"wt":"A.J."},"author-link":{"wt":"Alexander Chorin"},"volume":{"wt":"103"},"isbn":{"wt":"978-0-387-94197-4"},"series":{"wt":"Applied Mathematical Sciences"},"year":{"wt":"1994"},"publisher":{"wt":"Springer"}},"i":1}},"\n* ",{"template":{"target":{"wt":"citation\n","href":"./Template:Citation"},"params":{"title":{"wt":"Lessons from hydrodynamic turbulence"},"first1":{"wt":"G."},"last1":{"wt":"Falkovich"},"first2":{"wt":"K.R."},"last2":{"wt":"Sreenivasan"},"author2-link":{"wt":"K. R. Sreenivasan"},"journal":{"wt":"Physics Today"},"year":{"wt":"2006"},"volume":{"wt":"59"},"issue":{"wt":"4"},"pages":{"wt":"43–49"},"doi":{"wt":"10.1063/1.2207037"},"bibcode":{"wt":"2006PhT....59d..43F"}},"i":2}},"\n* ",{"template":{"target":{"wt":"citation\n","href":"./Template:Citation"},"params":{"title":{"wt":"Turbulence: The Legacy of A.N. Kolmogorov"},"first":{"wt":"U."},"author-link":{"wt":"Uriel Frisch"},"last":{"wt":"Frisch"},"isbn":{"wt":"978-0-521-45713-2"},"year":{"wt":"1995"},"publisher":{"wt":"Cambridge University Press"}},"i":3}},"\n* ",{"template":{"target":{"wt":"citation\n","href":"./Template:Citation"},"params":{"first1":{"wt":"A.C."},"last1":{"wt":"Newell"},"author1-link":{"wt":"Alan C. Newell"},"first2":{"wt":"B."},"last2":{"wt":"Rumpf"},"title":{"wt":"Wave turbulence"},"journal":{"wt":"Annual Review of Fluid Mechanics"},"volume":{"wt":"43"},"pages":{"wt":"59–78"},"year":{"wt":"2011"},"issue":{"wt":"1"},"doi":{"wt":"10.1146/annurev-fluid-122109-160807"},"bibcode":{"wt":"2011AnRFM..43...59N"}},"i":4}},"\n* ",{"template":{"target":{"wt":"citation\n","href":"./Template:Citation"},"params":{"title":{"wt":"Weather prediction by numerical process"},"first":{"wt":"L.F."},"last":{"wt":"Richardson"},"author-link":{"wt":"Lewis Fry Richardson"},"year":{"wt":"1922"},"publisher":{"wt":"Cambridge University Press"},"oclc":{"wt":"3494280"}},"i":5}},"\n",{"template":{"target":{"wt":"refend","href":"./Template:Refend"},"params":{},"i":6}}]}'><style data-mw-deduplicate="TemplateStyles:r1365158831" typeof="mw:Extension/templatestyles" about="#mwt64" data-mw='{"name":"templatestyles","attrs":{"src":"Refbegin/styles.css"}}'>.mw-parser-output .refbegin{margin-bottom:0.5em}.mw-parser-output .refbegin-hanging-indents>ul,.mw-parser-output .refbegin-hanging-indents section>ul{margin-left:0}.mw-parser-output .refbegin-hanging-indents>ul>li,.mw-parser-output .refbegin-hanging-indents section>ul>li{margin-left:0;padding-left:3.2em;text-indent:-3.2em}.mw-parser-output .refbegin-hanging-indents ul,.mw-parser-output .refbegin-hanging-indents ul li{list-style:none}@media(max-width:720px){.mw-parser-output .refbegin-hanging-indents>ul>li,.mw-parser-output .refbegin-hanging-indents section>ul>li{padding-left:1.6em;text-indent:-1.6em}}.mw-parser-output .refbegin-columns{margin-top:0.3em}.mw-parser-output .refbegin-columns ul{margin-top:0}.mw-parser-output .refbegin-columns li{page-break-inside:avoid;break-inside:avoid-column}@media screen{.mw-parser-output .refbegin{font-size:90%}}</style></span><div class="refbegin  
+    " style="" about="#mwt63" id="mw_w">
+<ul><li><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt66" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""}}'/><cite id="CITEREFChorin1994" class="citation cs2"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Alexander_Chorin" title="Alexander Chorin" class="mw-redirect">Chorin, A.J.</a> (1994), <i>Vorticity and turbulence</i>, Applied Mathematical Sciences, vol.<span typeof="mw:Entity"> </span>103, Springer, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect">ISBN</a><span typeof="mw:Entity"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/978-0-387-94197-4" title="Special:BookSources/978-0-387-94197-4"><bdi>978-0-387-94197-4</bdi></a></cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Vorticity+and+turbulence&amp;rft.series=Applied+Mathematical+Sciences&amp;rft.pub=Springer&amp;rft.date=1994&amp;rft.isbn=978-0-387-94197-4&amp;rft.aulast=Chorin&amp;rft.aufirst=A.J.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988"></span></li>
+<li><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt68" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""}}'/><cite id="CITEREFFalkovichSreenivasan2006" class="citation cs2">Falkovich, G.; <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/K._R._Sreenivasan" title="K. R. Sreenivasan">Sreenivasan, K.R.</a> (2006), "Lessons from hydrodynamic turbulence", <i>Physics Today</i>, <b>59</b> (4): <span class="nowrap">43–</span>49, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bibcode_(identifier)" title="Bibcode (identifier)" class="mw-redirect">Bibcode</a>:<a rel="mw:ExtLink nofollow" href="https://ui.adsabs.harvard.edu/abs/2006PhT....59d..43F" class="external text">2006PhT....59d..43F</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1063%2F1.2207037" class="external text">10.1063/1.2207037</a></cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Physics+Today&amp;rft.atitle=Lessons+from+hydrodynamic+turbulence&amp;rft.volume=59&amp;rft.issue=4&amp;rft.pages=43-49&amp;rft.date=2006&amp;rft_id=info%3Adoi%2F10.1063%2F1.2207037&amp;rft_id=info%3Abibcode%2F2006PhT....59d..43F&amp;rft.aulast=Falkovich&amp;rft.aufirst=G.&amp;rft.au=Sreenivasan%2C+K.R.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988"></span></li>
+<li><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt70" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""}}'/><cite id="CITEREFFrisch1995" class="citation cs2"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Uriel_Frisch" title="Uriel Frisch">Frisch, U.</a> (1995), <i>Turbulence: The Legacy of A.N. Kolmogorov</i>, Cambridge University Press, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect">ISBN</a><span typeof="mw:Entity"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/978-0-521-45713-2" title="Special:BookSources/978-0-521-45713-2"><bdi>978-0-521-45713-2</bdi></a></cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Turbulence%3A+The+Legacy+of+A.N.+Kolmogorov&amp;rft.pub=Cambridge+University+Press&amp;rft.date=1995&amp;rft.isbn=978-0-521-45713-2&amp;rft.aulast=Frisch&amp;rft.aufirst=U.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988"></span></li>
+<li><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt72" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""}}'/><cite id="CITEREFNewellRumpf2011" class="citation cs2"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Alan_C._Newell" title="Alan C. Newell">Newell, A.C.</a>; Rumpf, B. (2011), "Wave turbulence", <i>Annual Review of Fluid Mechanics</i>, <b>43</b> (1): <span class="nowrap">59–</span>78, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bibcode_(identifier)" title="Bibcode (identifier)" class="mw-redirect">Bibcode</a>:<a rel="mw:ExtLink nofollow" href="https://ui.adsabs.harvard.edu/abs/2011AnRFM..43...59N" class="external text">2011AnRFM..43...59N</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1146%2Fannurev-fluid-122109-160807" class="external text">10.1146/annurev-fluid-122109-160807</a></cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Annual+Review+of+Fluid+Mechanics&amp;rft.atitle=Wave+turbulence&amp;rft.volume=43&amp;rft.issue=1&amp;rft.pages=59-78&amp;rft.date=2011&amp;rft_id=info%3Adoi%2F10.1146%2Fannurev-fluid-122109-160807&amp;rft_id=info%3Abibcode%2F2011AnRFM..43...59N&amp;rft.aulast=Newell&amp;rft.aufirst=A.C.&amp;rft.au=Rumpf%2C+B.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988"></span></li>
+<li><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt74" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""}}'/><cite id="mwAA" class="citation cs2" data-x-id="CITEREFRichardson1922"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lewis_Fry_Richardson" title="Lewis Fry Richardson">Richardson, L.F.</a> (1922), <i>Weather prediction by numerical process</i>, Cambridge University Press, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/OCLC_(identifier)" title="OCLC (identifier)" class="mw-redirect">OCLC</a><span typeof="mw:Entity"> </span><a rel="mw:ExtLink nofollow" href="https://search.worldcat.org/oclc/3494280" class="external text">3494280</a></cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Weather+prediction+by+numerical+process&amp;rft.pub=Cambridge+University+Press&amp;rft.date=1922&amp;rft_id=info%3Aoclcnum%2F3494280&amp;rft.aulast=Richardson&amp;rft.aufirst=L.F.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988"></span></li></ul>
+</div>
+
+</section><section data-mw-section-id="8" id="mwAQA" aria-labelledby="External_links"><div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul id="mwAQE"><li id="mwAQI"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt76" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwAQM" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"scholarpedia \n","href":"./Template:Scholarpedia"},"params":{"title":{"wt":"Cascade and scaling"},"curator":{"wt":"G. Falkovich"},"urlname":{"wt":"Cascade_and_scaling"}},"i":0}}]}'/><cite id="CITEREFG._Falkovich" class="citation web cs1" about="#mwt76">G. Falkovich (ed.). <a rel="mw:ExtLink nofollow" href="http://www.scholarpedia.org/article/Cascade_and_scaling" class="external text">"Cascade and scaling"</a>. <i><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Scholarpedia" title="Scholarpedia">Scholarpedia</a></i>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=unknown&amp;rft.jtitle=Scholarpedia&amp;rft.atitle=Cascade+and+scaling&amp;rft_id=http%3A%2F%2Fwww.scholarpedia.org%2Farticle%2FCascade_and_scaling&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AEnergy+cascade" class="Z3988" about="#mwt76" id="mwAQQ"></span></li></ul>
+
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Turbulence" id="mwAQU"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Water_waves" id="mwAQY"/></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐jobrunner.eqiad.main‐8b797d9f5‐7fksx
+Cached time: 20260902190804
+Cache expiry: 2592000
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: false
+Complications: [vary‐revision‐sha1, show‐toc, use‐parsoid]
+CPU time usage: 0.476 seconds
+Real time usage: 0.834 seconds
+Preprocessor visited node count: 1466/1000000
+Revision size: 12022/2097152 bytes
+Post‐expand include size: 29999/2097152 bytes
+Template argument size: 1819/2097152 bytes
+Highest expansion depth: 8/100
+Expensive parser function count: 1/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 36668/5000000 bytes
+Lua time usage: 0.108/10.000 seconds
+Lua memory usage: 5422334/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%  694.270      1 -total
+  9.25%   64.191      1 Template:Short_description
+  7.24%   50.267      2 Template:Cite_book
+  4.74%   32.914      2 Template:Pagetype
+  3.98%   27.640      6 Template:Cite_journal
+  3.35%   23.236     16 Template:Main_other
+  3.00%   20.842      5 Template:Citation
+  2.77%   19.247      1 Template:SDcat
+  1.63%   11.283      1 Template:Quote_box
+  1.57%   10.930     11 Template:Math
+-->
+
+<!-- Render ID 9f9f0f6c-a701-11f1-9260-ab08298cc7e4 -->
+
+<!-- Saved in parser cache with key enwiki:parsoid-pcache:46767247:|#|:idhash:useParsoid=1 and timestamp 20260902190804 and revision id 1363901715. Rendering was triggered because: view
+ -->
+
+<!-- Parsoid 0.24.0.0-alpha21 -->
+</div><!--
+Post‐processing cache key enwiki:postproc‐parsoid‐pcache:46767247:|#|:idhash:enableSectionEditLinks=0!injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1!visibleLinks=wtsingle, generated at 20260904070457
+-->
+</div>
+<div class="footbanner">内容来源：英文 Wikipedia《Energy cascade》（CC BY-SA 4.0）· 镜像生成日期 2026-09-04 · <a href="../index.html">返回课程网页</a></div>
+</div>
+</body>
+</html>

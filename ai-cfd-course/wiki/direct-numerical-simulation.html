@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direct numerical simulation · Wikipedia 镜像 · AI 驱动的计算流体力学</title>
+<style>
+:root{--navy:#3A0073;--blue:#4D0099}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#22303f;font:16px/1.8 "LXGW WenKai","Noto Sans SC","Microsoft YaHei",Georgia,serif}
+a{color:var(--blue)}
+.topbar{background:var(--navy);color:#fff;font-size:.85rem;padding:8px 16px;text-align:center}
+.topbar a{color:#d9c8f0}
+.wrap{max-width:920px;margin:0 auto;padding:22px 22px 40px}
+.banner{background:#fff8e1;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:.9rem;color:#5c4a1e;margin-bottom:22px;line-height:1.7}
+.banner .en{color:#8a7a4a;font-style:italic;font-size:.85em}
+.content{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:28px 34px;box-shadow:0 2px 8px rgba(58,0,115,.06);overflow-wrap:break-word}
+.content h1{font-size:1.7rem;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:.4rem;margin-bottom:1rem}
+.content h2{font-size:1.3rem;color:var(--navy);margin-top:1.6rem;border-bottom:1px solid #dde;padding-bottom:.2rem}
+.content h3{font-size:1.1rem;color:#33475e;margin-top:1.3rem}
+.content p{margin:.8rem 0}
+.content img{max-width:100%;height:auto}
+.content table{border-collapse:collapse;margin:1rem 0;max-width:100%}
+.content table td,.content table th{border:1px solid #cdd5e0;padding:6px 10px;vertical-align:top}
+.content .infobox{float:right;clear:right;margin:0 0 16px 18px;border:1px solid #cdd5e0;background:#f8f9fa;font-size:.85rem;max-width:320px}
+.content .infobox img{max-width:240px;height:auto}
+.content .thumb{float:right;clear:right;margin:6px 0 12px 18px;background:#f8f9fa;border:1px solid #cdd5e0;padding:4px}
+.content .thumb img{display:block;max-width:280px}
+.content .thumbcaption,.content .gallerytext{font-size:.8rem;color:#666;padding:3px 2px}
+.content .hatnote,.content .rellink,.content .dablink{font-style:italic;color:#666;font-size:.92em}
+.content .toc,.content #toc{background:#f8f9fa;border:1px solid #d8dde5;border-radius:8px;padding:10px 18px;display:table;font-size:.9rem}
+.content blockquote{border-left:3px solid #dde;padding-left:12px;color:#444;margin:.8rem 0}
+.content sup.reference{font-size:.72rem}
+.content .navbox{font-size:.82rem}
+.footbanner{margin-top:24px;font-size:.82rem;color:#666;text-align:center;line-height:1.7}
+@media (max-width:640px){.wrap{padding:12px}.content{padding:18px 16px}.content .infobox,.content .thumb{float:none;margin:12px auto;display:table}}
+</style>
+</head>
+<body>
+<div class="topbar">AI 驱动的计算流体力学 · 课程资料镜像&nbsp;&nbsp;<a href="../index.html">课程首页</a> · <a href="https://en.wikipedia.org/wiki/Direct%20numerical%20simulation" target="_blank" rel="noopener">Wikipedia 原始條目</a></div>
+<div class="wrap">
+<div class="banner" lang="zh-CN">
+<strong>本页内容取自英文 Wikipedia《Direct numerical simulation》条目</strong>（快照日期 2026-09-04），原作者为 Wikipedia 贡献者，
+内容以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授权分享，
+作者名单见<a href="https://en.wikipedia.org/w/index.php?title=Direct%20numerical%20simulation&action=history" target="_blank" rel="noopener">条目修订历史</a>。本镜像页仅供本课程教学使用，同样以 CC BY-SA 4.0 提供。
+如需引用，请遵循授权条款并优先核对<a href="https://en.wikipedia.org/wiki/Direct%20numerical%20simulation" target="_blank" rel="noopener">原始条目</a>的最新版本。<br>
+<span class="en">Content mirrored from English Wikipedia (“Direct numerical simulation”), © its contributors, licensed under CC BY-SA 4.0. See the original article and its history for authorship.</span>
+</div>
+<div class="content" id="mw-content-text">
+<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha21" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="shortdescription nomobile noexcerpt noprint searchaux" style="display:none" about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw='{"parts":[{"template":{"target":{"wt":"Short description","href":"./Template:Short_description"},"params":{"1":{"wt":"Simulation in computational fluid dynamics"}},"i":0}}]}'>Simulation in computational fluid dynamics</div><span class="mw-empty-elt" about="#mwt1"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_with_short_description"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Short_description_matches_Wikidata"/></span>
+<span class="mw-empty-elt" about="#mwt2" typeof="mw:Transclusion" id="mwAw" data-mw='{"parts":[{"template":{"target":{"wt":"More citations needed","href":"./Template:More_citations_needed"},"params":{"date":{"wt":"March 2020"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1364180890" typeof="mw:Extension/templatestyles" about="#mwt3" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Message box/ambox.css"},"body":{"extsrc":""}}'>.mw-parser-output .ambox{border:1px solid #a2a9b1;border-left:10px solid #36c;background-color:#fbfbfb;box-sizing:border-box}.mw-parser-output .ambox+.mw-empty-elt+.ambox,.mw-parser-output .ambox+.mw-empty-elt+.mw-empty-elt+.ambox,.mw-parser-output .ambox+.mw-empty-elt+.mw-empty-elt+.mw-empty-elt+.ambox{margin-top:-1px}html body.mediawiki .mw-parser-output .ambox.mbox-small-left{margin:4px 1em 4px 0;overflow:hidden;width:238px;border-collapse:collapse;font-size:88%;line-height:1.25em}.mw-parser-output .ambox-speedy{border-left:10px solid #b32424;background-color:#fee7e6}.mw-parser-output .ambox-delete{border-left:10px solid #b32424}.mw-parser-output .ambox-content{border-left:10px solid #f28500}.mw-parser-output .ambox-style{border-left:10px solid #fc3}.mw-parser-output .ambox-move{border-left:10px solid #9932cc}.mw-parser-output .ambox-protection{border-left:10px solid #a2a9b1}.mw-parser-output .ambox .mbox-text{border:none;padding:0.25em 0.5em;width:100%}.mw-parser-output .ambox .mbox-image{border:none;padding:2px 0 2px 0.5em;text-align:center}.mw-parser-output .ambox .mbox-imageright{border:none;padding:2px 0.5em 2px 0;text-align:center}.mw-parser-output .ambox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ambox .mbox-image-div{width:52px}@media(min-width:720px){.mw-parser-output .ambox{margin:0 10%}}@media print{body.ns-0 .mw-parser-output .ambox{display:none!important}}</style></span><table class="box-More_citations_needed plainlinks metadata ambox ambox-content ambox-Refimprove" role="presentation" about="#mwt2"><tbody><tr><td class="mbox-image"><div class="mbox-image-div"><span typeof="mw:File"><a href="https://en.wikipedia.org/wiki/File:Question_book-new.svg" class="mw-file-description"></a></span></div></td><td class="mbox-text"><div class="mbox-text-span">This article <b>needs <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Verifiability" title="Wikipedia:Verifiability">more citations</a></b>.<span class="hide-when-compact"> Please help <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:EditPage/Direct_numerical_simulation" title="Special:EditPage/Direct numerical simulation">improve this article</a> by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Referencing_for_beginners" title="Help:Referencing for beginners">adding citations to reliable sources</a>. Unsourced material may be challenged and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Verifiability#Burden_of_evidence" title="Wikipedia:Verifiability">removed</a>.<br/><small><span class="plainlinks"><i>Find sources:</i><span typeof="mw:Entity"> </span><a rel="mw:ExtLink nofollow" href="https://www.google.com/search?as_eq=wikipedia&amp;q=%22Direct+numerical+simulation%22" class="external text">"Direct numerical simulation"</a><span typeof="mw:Entity"> </span>–<span typeof="mw:Entity"> </span><a rel="mw:ExtLink nofollow" href="https://www.google.com/search?tbm=nws&amp;q=%22Direct+numerical+simulation%22+-wikipedia&amp;tbs=ar:1" class="external text">news</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.google.com/search?&amp;q=%22Direct+numerical+simulation%22&amp;tbs=bkt:s&amp;tbm=bks" class="external text">newspapers</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.google.com/search?tbs=bks:1&amp;q=%22Direct+numerical+simulation%22+-wikipedia" class="external text">books</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://scholar.google.com/scholar?q=%22Direct+numerical+simulation%22" class="external text">scholar</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.jstor.org/action/doBasicSearch?Query=%22Direct+numerical+simulation%22&amp;acc=on&amp;wc=on" class="external text">JSTOR</a></span></small></span>  <span class="date-container"><i>(<span class="date">March 2020</span>)</i></span><span class="hide-when-compact"><i> (<small><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Maintenance_template_removal" title="Help:Maintenance template removal">Learn how and when to remove this message</a></small>)</i></span></div></td></tr></tbody></table><span class="mw-empty-elt" about="#mwt2"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_needing_additional_references_from_March_2020"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:All_articles_needing_additional_references"/></span>
+<p id="mwBA">A <b id="mwBQ">direct numerical simulation</b> (<b id="mwBg">DNS</b>)<sup about="#mwt6" class="mw-ref reference" id="cite_ref-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-1"}}'><a href="#cite_note-1" id="mwBw"><span class="mw-reflink-text" id="mwCA"><span class="cite-bracket" id="mwCQ">[</span>1<span class="cite-bracket" id="mwCg">]</span></span></a></sup><sup about="#mwt7" class="mw-ref reference" id="cite_ref-2" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-2"}}'><a href="#cite_note-2" id="mwCw"><span class="mw-reflink-text" id="mwDA"><span class="cite-bracket" id="mwDQ">[</span>2<span class="cite-bracket" id="mwDg">]</span></span></a></sup> is a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Simulation" title="Simulation" id="mwDw">simulation</a> in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Computational_fluid_dynamics" title="Computational fluid dynamics" id="mwEA">computational fluid dynamics</a> (CFD) in which the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Navier–Stokes_equations" title="Navier–Stokes equations" id="mwEQ">Navier–Stokes equations</a> are numerically solved without any <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Turbulence_model" title="Turbulence model" class="mw-redirect" id="mwEg">turbulence model</a>. This means that the whole range of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Three-dimensional_space" title="Three-dimensional space" id="mwEw">spatial</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Time" title="Time" id="mwFA">temporal</a> scales of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Turbulence" title="Turbulence" id="mwFQ">turbulence</a> must be resolved. All the spatial scales of the turbulence must be resolved in the computational mesh, from the smallest dissipative scales (<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Kolmogorov_microscales" title="Kolmogorov microscales" id="mwFg">Kolmogorov microscales</a>), up to the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Integral_length_scale" title="Integral length scale" id="mwFw">integral scale</a> <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt8" id="mwGA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"L"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle L}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>L</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle L}</annotation>
+  </semantics>
+</math></span><img src="img/3c0174d92ba8e532.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.583ex; height:2.176ex;" alt="{\displaystyle L}"/></span>, associated with the motions containing most of the kinetic energy. The Kolmogorov scale, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt9" id="mwGQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\eta"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \eta }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>η<!-- η --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \eta }</annotation>
+  </semantics>
+</math></span><img src="img/a073ecfb93b055ae.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:1.169ex; height:2.176ex;" alt="{\displaystyle \eta }"/></span>, is given by</p>
+<dl id="mwGg"><dd id="mwGw"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt10" id="mwHA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\eta=(\\nu^{3}/\\varepsilon)^{1/4}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \eta =(\nu ^{3}/\varepsilon )^{1/4}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>η<!-- η --></mi>
+        <mo>=</mo>
+        <mo stretchy="false">(</mo>
+        <msup>
+          <mi>ν<!-- ν --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>3</mn>
+          </mrow>
+        </msup>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mo>/</mo>
+        </mrow>
+        <mi>ε<!-- ε --></mi>
+        <msup>
+          <mo stretchy="false">)</mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>1</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>4</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \eta =(\nu ^{3}/\varepsilon )^{1/4}}</annotation>
+  </semantics>
+</math></span><img src="img/83ac8c775a2f68f2.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:13.333ex; height:3.343ex;" alt="{\displaystyle \eta =(\nu ^{3}/\varepsilon )^{1/4}}"/></span></dd></dl>
+<p id="mwHQ">where <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt11" id="mwHg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\nu"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \nu }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ν<!-- ν --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nu }</annotation>
+  </semantics>
+</math></span><img src="img/981c4a46dc4b3745.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.232ex; height:1.676ex;" alt="{\displaystyle \nu }"/></span> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Kinematic_viscosity" title="Kinematic viscosity" class="mw-redirect" id="mwHw">kinematic viscosity</a> and <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt12" id="mwIA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\varepsilon"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \varepsilon }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ε<!-- ε --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \varepsilon }</annotation>
+  </semantics>
+</math></span><img src="img/c2720b018af15ee5.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.083ex; height:1.676ex;" alt="{\displaystyle \varepsilon }"/></span> is the rate of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Kinetic_energy" title="Kinetic energy" id="mwIQ">kinetic energy</a> dissipation. On the other hand, the integral scale depends usually on the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Spatial_scale" title="Spatial scale" id="mwIg">spatial scale</a> of the boundary conditions. </p>
+
+<p id="mwIw">To satisfy these resolution requirements, the number of points <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt13" id="mwJA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"N"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle N}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>N</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle N}</annotation>
+  </semantics>
+</math></span><img src="img/712aab3bddc6905e.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.064ex; height:2.176ex;" alt="{\displaystyle N}"/></span> along a given mesh direction with increments <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt14" id="mwJQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"h"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle h}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>h</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle h}</annotation>
+  </semantics>
+</math></span><img src="img/fba74a41aac9f93e.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.339ex; height:2.176ex;" alt="{\displaystyle h}"/></span>, must be</p>
+<dl id="mwJg"><dd id="mwJw"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt15" id="mwKA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"Nh > L,\\,"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle Nh>L,\,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>N</mi>
+        <mi>h</mi>
+        <mo>></mo>
+        <mi>L</mi>
+        <mo>,</mo>
+        <mspace width="thinmathspace"></mspace>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle Nh>L,\,}</annotation>
+  </semantics>
+</math></span><img src="img/01f006a1349f8558.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:9.118ex; height:2.509ex;" alt="{\displaystyle Nh>L,\,}"/></span></dd></dl>
+<p id="mwKQ">so that the integral scale is contained within the computational domain, and also</p>
+<dl id="mwKg"><dd id="mwKw"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt16" id="mwLA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"h \\leq \\eta,\\,"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle h\leq \eta ,\,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>h</mi>
+        <mo>≤<!-- ≤ --></mo>
+        <mi>η<!-- η --></mi>
+        <mo>,</mo>
+        <mspace width="thinmathspace"></mspace>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle h\leq \eta ,\,}</annotation>
+  </semantics>
+</math></span><img src="img/b3225cce0e85ffb7.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:6.641ex; height:2.676ex;" alt="{\displaystyle h\leq \eta ,\,}"/></span></dd></dl>
+<p id="mwLQ">so that the Kolmogorov scale can be resolved.</p>
+
+<p id="mwLg">Since</p>
+<dl id="mwLw"><dd id="mwMA"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt17" id="mwMQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\varepsilon \\approx {u&apos;}^3/L,"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \varepsilon \approx {u'}^{3}/L,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ε<!-- ε --></mi>
+        <mo>≈<!-- ≈ --></mo>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <msup>
+              <mi>u</mi>
+              <mo>′</mo>
+            </msup>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>3</mn>
+          </mrow>
+        </msup>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mo>/</mo>
+        </mrow>
+        <mi>L</mi>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \varepsilon \approx {u'}^{3}/L,}</annotation>
+  </semantics>
+</math></span><img src="img/de7bd6c103afdb83.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:10.643ex; height:3.509ex;" alt="{\displaystyle \varepsilon \approx {u'}^{3}/L,}"/></span></dd></dl>
+<p id="mwMg">where <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt18" id="mwMw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"u&apos;"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u'}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mi>u</mi>
+          <mo>′</mo>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u'}</annotation>
+  </semantics>
+</math></span><img src="img/949eb088251b0cc8.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.014ex; height:2.509ex;" alt="{\displaystyle u'}"/></span> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Root_mean_square" title="Root mean square" id="mwNA">root mean square</a> (RMS) of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Velocity" title="Velocity" id="mwNQ">velocity</a>, the previous relations imply that a three-dimensional DNS requires a number of mesh points <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt19" id="mwNg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"N^{3}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle N^{3}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mi>N</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>3</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle N^{3}}</annotation>
+  </semantics>
+</math></span><img src="img/b9d175b6e451b075.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:3.177ex; height:2.676ex;" alt="{\displaystyle N^{3}}"/></span> satisfying</p>
+
+<dl id="mwNw"><dd id="mwOA"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt20" id="mwOQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"N^{3}\\ge \\mathrm{Re}^{9/4} = \\mathrm{Re}^{2.25}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle N^{3}\geq \mathrm {Re} ^{9/4}=\mathrm {Re} ^{2.25}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mi>N</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>3</mn>
+          </mrow>
+        </msup>
+        <mo>≥<!-- ≥ --></mo>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="normal">R</mi>
+            <mi mathvariant="normal">e</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>9</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>4</mn>
+          </mrow>
+        </msup>
+        <mo>=</mo>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="normal">R</mi>
+            <mi mathvariant="normal">e</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2.25</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle N^{3}\geq \mathrm {Re} ^{9/4}=\mathrm {Re} ^{2.25}}</annotation>
+  </semantics>
+</math></span><img src="img/c8463bac1ee50287.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.505ex; width:20.714ex; height:3.009ex;" alt="{\displaystyle N^{3}\geq \mathrm {Re} ^{9/4}=\mathrm {Re} ^{2.25}}"/></span></dd></dl>
+
+<p id="mwOg">where <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt21" id="mwOw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{Re}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathrm {Re} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="normal">R</mi>
+          <mi mathvariant="normal">e</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathrm {Re} }</annotation>
+  </semantics>
+</math></span><img src="img/d451e11847251482.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.743ex; height:2.176ex;" alt="{\displaystyle \mathrm {Re} }"/></span> is the turbulent <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Reynolds_number" title="Reynolds number" id="mwPA">Reynolds number</a>:</p>
+<dl id="mwPQ"><dd id="mwPg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt22" id="mwPw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{Re}=\\frac{u&apos;L}{\\nu}."}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathrm {Re} ={\frac {u'L}{\nu }}.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="normal">R</mi>
+          <mi mathvariant="normal">e</mi>
+        </mrow>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <msup>
+                <mi>u</mi>
+                <mo>′</mo>
+              </msup>
+              <mi>L</mi>
+            </mrow>
+            <mi>ν<!-- ν --></mi>
+          </mfrac>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathrm {Re} ={\frac {u'L}{\nu }}.}</annotation>
+  </semantics>
+</math></span><img src="img/5974dba8465d9b2a.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.838ex; width:10.922ex; height:5.509ex;" alt="{\displaystyle \mathrm {Re} ={\frac {u'L}{\nu }}.}"/></span></dd></dl>
+
+<p id="mwQA">Hence, the memory storage requirement in a DNS grows very fast with the Reynolds number. In addition, given the very large memory necessary, the integration of the solution in time must be done by an explicit method. This means that in order to be accurate, the integration, for most <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Discretization" title="Discretization" id="mwQQ">discretization</a> methods, must be done with a time step, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt23" id="mwQg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\Delta t"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \Delta t}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">Δ<!-- Δ --></mi>
+        <mi>t</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \Delta t}</annotation>
+  </semantics>
+</math></span><img src="img/dc56c661daa769c0.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.775ex; height:2.176ex;" alt="{\displaystyle \Delta t}"/></span>, small enough such that a fluid particle moves only a fraction of the mesh spacing <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt24" id="mwQw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"h"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle h}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>h</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle h}</annotation>
+  </semantics>
+</math></span><img src="img/fba74a41aac9f93e.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.339ex; height:2.176ex;" alt="{\displaystyle h}"/></span> in each step. That is,</p>
+<dl id="mwRA"><dd id="mwRQ"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt25" id="mwRg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"C = \\frac{u&apos;\\Delta t}{h} &lt; 1"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle C={\frac {u'\Delta t}{h}}&lt;1}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>C</mi>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <msup>
+                <mi>u</mi>
+                <mo>′</mo>
+              </msup>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mi>h</mi>
+          </mfrac>
+        </mrow>
+        <mo>&lt;</mo>
+        <mn>1</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle C={\frac {u'\Delta t}{h}}&lt;1}</annotation>
+  </semantics>
+</math></span><img src="img/9d1e91113b372400.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:14.752ex; height:5.676ex;" alt="{\displaystyle C={\frac {u'\Delta t}{h}}&lt;1}"/></span></dd></dl>
+<p id="mwRw">(<span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt26" id="mwSA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"C"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle C}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>C</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle C}</annotation>
+  </semantics>
+</math></span><img src="img/f7cf51de00557a51.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.766ex; height:2.176ex;" alt="{\displaystyle C}"/></span> is here the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Courant–Friedrichs–Lewy_condition" title="Courant–Friedrichs–Lewy condition" id="mwSQ">Courant number</a>). The total time interval simulated is generally proportional to the turbulence time scale <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt27" id="mwSg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\tau"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \tau }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>τ<!-- τ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \tau }</annotation>
+  </semantics>
+</math></span><img src="img/dc6ff465558c82dd.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.202ex; height:1.676ex;" alt="{\displaystyle \tau }"/></span> given by</p>
+<dl id="mwSw"><dd id="mwTA"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt28" id="mwTQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\tau=\\frac{L}{u&apos;}."}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \tau ={\frac {L}{u'}}.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>τ<!-- τ --></mi>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mi>L</mi>
+            <msup>
+              <mi>u</mi>
+              <mo>′</mo>
+            </msup>
+          </mfrac>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \tau ={\frac {L}{u'}}.}</annotation>
+  </semantics>
+</math></span><img src="img/980d4df86e617932.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.838ex; width:7.798ex; height:5.176ex;" alt="{\displaystyle \tau ={\frac {L}{u'}}.}"/></span></dd></dl>
+
+<p id="mwTg">Combining these relations, and the fact that <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt29" id="mwTw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"h"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle h}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>h</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle h}</annotation>
+  </semantics>
+</math></span><img src="img/fba74a41aac9f93e.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.339ex; height:2.176ex;" alt="{\displaystyle h}"/></span> must be of the order of <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt30" id="mwUA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\eta"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \eta }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>η<!-- η --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \eta }</annotation>
+  </semantics>
+</math></span><img src="img/a073ecfb93b055ae.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:1.169ex; height:2.176ex;" alt="{\displaystyle \eta }"/></span>, the number of time-integration steps must be proportional to <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt31" id="mwUQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"L/(C\\eta)"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle L/(C\eta )}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>L</mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mo>/</mo>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <mi>C</mi>
+        <mi>η<!-- η --></mi>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle L/(C\eta )}</annotation>
+  </semantics>
+</math></span><img src="img/dbe38b8e8370da20.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:7.49ex; height:2.843ex;" alt="{\displaystyle L/(C\eta )}"/></span>. On the other hand, from the definitions for <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt32" id="mwUg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{Re}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathrm {Re} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="normal">R</mi>
+          <mi mathvariant="normal">e</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathrm {Re} }</annotation>
+  </semantics>
+</math></span><img src="img/d451e11847251482.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.743ex; height:2.176ex;" alt="{\displaystyle \mathrm {Re} }"/></span>, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt33" id="mwUw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\eta"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \eta }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>η<!-- η --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \eta }</annotation>
+  </semantics>
+</math></span><img src="img/a073ecfb93b055ae.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:1.169ex; height:2.176ex;" alt="{\displaystyle \eta }"/></span> and <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt34" id="mwVA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"L"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle L}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>L</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle L}</annotation>
+  </semantics>
+</math></span><img src="img/3c0174d92ba8e532.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.583ex; height:2.176ex;" alt="{\displaystyle L}"/></span> given above, it follows that </p>
+
+<dl id="mwVQ"><dd id="mwVg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt35" id="mwVw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\frac{L}{\\eta} \\sim \\mathrm{Re}^{3/4},"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\frac {L}{\eta }}\sim \mathrm {Re} ^{3/4},}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mi>L</mi>
+            <mi>η<!-- η --></mi>
+          </mfrac>
+        </mrow>
+        <mo>∼<!-- ∼ --></mo>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="normal">R</mi>
+            <mi mathvariant="normal">e</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>3</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>4</mn>
+          </mrow>
+        </msup>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {L}{\eta }}\sim \mathrm {Re} ^{3/4},}</annotation>
+  </semantics>
+</math></span><img src="img/30d040251ed96a34.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; width:11.605ex; height:5.676ex;" alt="{\displaystyle {\frac {L}{\eta }}\sim \mathrm {Re} ^{3/4},}"/></span></dd></dl>
+
+<p id="mwWA">and consequently, the number of time steps grows also as a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Power_law" title="Power law" id="mwWQ">power law</a> of the Reynolds number.</p>
+
+<p id="mwWg">One can estimate that the number of floating-point operations required to complete the simulation is proportional to the number of mesh points and the number of time steps, and in conclusion, the number of operations grows as <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt36" id="mwWw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{Re}^3"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathrm {Re} ^{3}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="normal">R</mi>
+            <mi mathvariant="normal">e</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>3</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathrm {Re} ^{3}}</annotation>
+  </semantics>
+</math></span><img src="img/de44632eadfabf72.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:3.797ex; height:2.676ex;" alt="{\displaystyle \mathrm {Re} ^{3}}"/></span>.</p>
+
+<p id="mwXA">Therefore, the computational cost of DNS is very high, even at low Reynolds numbers. For the Reynolds numbers encountered in most industrial applications, the computational resources required by a DNS would exceed the capacity of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Supercomputer" title="Supercomputer" id="mwXQ">most powerful computers currently available</a>. However, direct numerical simulation is a useful tool in fundamental research in turbulence. Using DNS it is possible to perform "numerical experiments", and extract from them information difficult or impossible to obtain in the laboratory, allowing a better understanding of the physics of turbulence. Also, direct numerical simulations are useful in the development of turbulence models for practical applications, such as sub-grid scale models for <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Large_eddy_simulation" title="Large eddy simulation" id="mwXg">large eddy simulation</a> (LES) and models for methods that solve the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Reynolds-averaged_Navier–Stokes_equations" title="Reynolds-averaged Navier–Stokes equations" id="mwXw">Reynolds-averaged Navier–Stokes equations</a> (RANS). This is done by means of "a priori" tests, in which the input data for the model is taken from a DNS simulation, or by "a posteriori" tests, in which the results produced by the model are compared with those obtained by DNS.</p>
+
+</section><section data-mw-section-id="1" id="mwYA" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<span class="mw-empty-elt" about="#mwt37" typeof="mw:Transclusion" id="mwYQ" data-mw='{"parts":[{"template":{"target":{"wt":"Reflist","href":"./Template:Reflist"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1327269900" typeof="mw:Extension/templatestyles" about="#mwt38" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt37" id="mwYg">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt39" id="mwYw" data-mw='{"name":"references","attrs":{"group":"","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" id="mwZA"><li about="#cite_note-1" id="cite_note-1" data-mw-footnote-number="1"><span class="mw-cite-backlink" id="mwZQ"><a href="#cite_ref-1" rel="mw:referencedBy" id="mwZg"><span class="mw-linkback-text" id="mwZw">↑</span></a></span> <span id="mw-reference-text-cite_note-1" class="mw-reference-text reference-text">Here the origin of the term <i id="mwaA">direct numerical simulation</i> (see e.g. p.<span typeof="mw:Entity" id="mwaQ"> </span>385 in <style data-mw-deduplicate="TemplateStyles:r1333433106" typeof="mw:Extension/templatestyles mw:Transclusion" about="#mwt4" id="mwag" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal","href":"./Template:Cite_journal"},"params":{"last":{"wt":"Orszag"},"first":{"wt":"Steven A."},"authorlink":{"wt":"Steven A. Orszag"},"year":{"wt":"1970"},"title":{"wt":"Analytical Theories of Turbulence"},"journal":{"wt":"[[Journal of Fluid Mechanics]]"},"volume":{"wt":"41"},"issue":{"wt":"1970"},"pages":{"wt":"363–386"},"bibcode":{"wt":"1970JFM....41..363O"},"doi":{"wt":"10.1017/S0022112070000642"},"s2cid":{"wt":"122834319"}},"i":0}}]}'>.mw-parser-output cite.citation{font-style:inherit;word-wrap:break-word}.mw-parser-output .citation q{quotes:"\"""\"""'""'"}.mw-parser-output .citation:target{background-color:rgba(0,127,255,0.133)}.mw-parser-output .id-lock-free.id-lock-free a{background:url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-limited.id-lock-limited a,.mw-parser-output .id-lock-registration.id-lock-registration a{background:url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-subscription.id-lock-subscription a{background:url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .cs1-ws-icon a{background:url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")right 0.1em center/12px no-repeat}body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-free a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-limited a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-registration a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-subscription a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .cs1-ws-icon a{background-size:contain;padding:0 1em 0 0}.mw-parser-output .cs1-code{color:inherit;background:inherit;border:none;padding:inherit}.mw-parser-output .cs1-hidden-error{display:none;color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-visible-error{color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-maint{display:none;color:#085;margin-left:0.3em}.mw-parser-output .cs1-kern-left{padding-left:0.2em}.mw-parser-output .cs1-kern-right{padding-right:0.2em}.mw-parser-output .citation .mw-selflink{font-weight:inherit}@media screen{.mw-parser-output .cs1-format{font-size:95%}html.skin-theme-clientpref-night .mw-parser-output .cs1-maint{color:#18911f}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .cs1-maint{color:#18911f}}</style><cite id="CITEREFOrszag1970" class="citation journal cs1" about="#mwt4"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Steven_A._Orszag" title="Steven A. Orszag" class="mw-redirect" id="mwaw">Orszag, Steven A.</a> (1970). "Analytical Theories of Turbulence". <i id="mwbA"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Journal_of_Fluid_Mechanics" title="Journal of Fluid Mechanics" id="mwbQ">Journal of Fluid Mechanics</a></i>. <b id="mwbg">41</b> (1970): <span class="nowrap" id="mwbw">363–</span>386. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bibcode_(identifier)" title="Bibcode (identifier)" class="mw-redirect" id="mwcA">Bibcode</a>:<a rel="mw:ExtLink nofollow" href="https://ui.adsabs.harvard.edu/abs/1970JFM....41..363O" class="external text" id="mwcQ">1970JFM....41..363O</a>. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mwcg">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1017%2FS0022112070000642" class="external text" id="mwcw">10.1017/S0022112070000642</a>. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/S2CID_(identifier)" title="S2CID (identifier)" class="mw-redirect" id="mwdA">S2CID</a><span typeof="mw:Entity" id="mwdQ"> </span><a rel="mw:ExtLink nofollow" href="https://api.semanticscholar.org/CorpusID:122834319" class="external text" id="mwdg">122834319</a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Journal+of+Fluid+Mechanics&amp;rft.atitle=Analytical+Theories+of+Turbulence&amp;rft.volume=41&amp;rft.issue=1970&amp;rft.pages=363-386&amp;rft.date=1970&amp;rft_id=https%3A%2F%2Fapi.semanticscholar.org%2FCorpusID%3A122834319%23id-name%3DS2CID&amp;rft_id=info%3Adoi%2F10.1017%2FS0022112070000642&amp;rft_id=info%3Abibcode%2F1970JFM....41..363O&amp;rft.aulast=Orszag&amp;rft.aufirst=Steven+A.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ADirect+numerical+simulation" class="Z3988" about="#mwt4" id="mwdw"></span>) owes to the fact that, at that time, there were considered to be just two principal ways of getting <i id="mweA">theoretical</i> results regarding turbulence, namely via turbulence theories (like the direct interaction approximation) and <i id="mweQ">directly</i> from solution of the Navier–Stokes equations.</span></li>
+<li about="#cite_note-2" id="cite_note-2" data-mw-footnote-number="2"><span class="mw-cite-backlink" id="mweg"><a href="#cite_ref-2" rel="mw:referencedBy" id="mwew"><span class="mw-linkback-text" id="mwfA">↑</span></a></span> <span id="mw-reference-text-cite_note-2" class="mw-reference-text reference-text"><a rel="mw:ExtLink nofollow" href="https://eprints.soton.ac.uk/66182/1/A_primer_on_DNS.pdf" class="external free" id="mwfQ">https://eprints.soton.ac.uk/66182/1/A_primer_on_DNS.pdf</a> "A Primer on Direct Numerical Simulation of Turbulence –
+Methods, Procedures and Guidelines", Coleman and Sandberg, 2010</span></li>
+</ol></div></div>
+
+</section><section data-mw-section-id="2" id="mwfg" aria-labelledby="External_links"><div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul id="mwfw"><li id="mwgA"><a rel="mw:ExtLink nofollow" href="http://www.cfd-online.com/Wiki/Direct_numerical_simulation_(DNS)" class="external text" id="mwgQ">DNS page</a> at CFD-Wiki</li></ul>
+
+<span about="#mwt40" typeof="mw:Transclusion" id="mwgg" data-mw='{"parts":[{"template":{"target":{"wt":"DEFAULTSORT:Direct Numerical Simulation","function":"defaultsort"},"params":{},"i":0}}]}'></span>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Fluid_dynamics" id="mwgw"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Turbulence" id="mwhA"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Turbulence_models" id="mwhQ"/></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐web.eqiad.main‐579cc7f7f9‐596sv
+Cached time: 20260902165156
+Cache expiry: 2592000
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: false
+Complications: [vary‐revision‐sha1, use‐parsoid]
+CPU time usage: 0.460 seconds
+Real time usage: 1.360 seconds
+Preprocessor visited node count: 427/1000000
+Revision size: 5551/2097152 bytes
+Post‐expand include size: 13705/2097152 bytes
+Template argument size: 586/2097152 bytes
+Highest expansion depth: 9/100
+Expensive parser function count: 2/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 6262/5000000 bytes
+Lua time usage: 0.104/10.000 seconds
+Lua memory usage: 3963138/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00% 1248.000      1 -total
+  8.40%  104.806      1 Template:Short_description
+  5.59%   69.773      1 Template:More_citations_needed
+  5.50%   68.643      1 Template:Cite_journal
+  5.03%   62.753      1 Template:Ambox
+  4.25%   53.033      2 Template:Pagetype
+  2.72%   33.935      3 Template:Main_other
+  2.45%   30.635      1 Template:SDcat
+  1.51%   18.783      1 Template:Find_sources_mainspace
+  0.50%    6.182      1 Template:Reflist
+-->
+
+<!-- Render ID 9b1d2b88-a6ee-11f1-a6ab-d93401bfe013 -->
+
+<!-- Saved in parser cache with key enwiki:parsoid-pcache:3740698:|#|:idhash:useParsoid=1 and timestamp 20260902165156 and revision id 1312641899. Rendering was triggered because: page_view
+ -->
+
+<!-- Parsoid 0.24.0.0-alpha21 -->
+</div><!--
+Post‐processing cache key enwiki:postproc‐parsoid‐pcache:3740698:|#|:idhash:enableSectionEditLinks=0!injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1!visibleLinks=wtsingle, generated at 20260904070454
+-->
+</div>
+<div class="footbanner">内容来源：英文 Wikipedia《Direct numerical simulation》（CC BY-SA 4.0）· 镜像生成日期 2026-09-04 · <a href="../index.html">返回课程网页</a></div>
+</div>
+</body>
+</html>

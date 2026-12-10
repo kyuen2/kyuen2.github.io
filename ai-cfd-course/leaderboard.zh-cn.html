@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对比实验排行榜 · AI 驱动的计算流体力学 · 南京大学 2026 秋</title>
+<meta name="description" content="《AI 驱动的计算流体力学》对比实验排行榜：经典方法与 AI 方法同榜竞技，以运行时间、误差与资源用量对数计分排名。">
+<link rel="canonical" href="https://kyuen2.github.io/ai-cfd-course/leaderboard.zh-cn.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://kyuen2.github.io/ai-cfd-course/leaderboard.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://kyuen2.github.io/ai-cfd-course/leaderboard.zh-cn.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css">
+<style>
+:root{
+  --navy:#3A0073; --blue:#4D0099; --red:#9A1F1F;
+  --ink:#22303f; --gray:#666666; --rule:#8D8D8D;
+  --classic:#D9E5F1; --ai:#DDEEDC; --row:#F4F4F4;
+  --bg:#f6f8fb; --card:#ffffff; --maxw:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"LXGW WenKai","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{scroll-margin-top:84px}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(140deg,#3A0073 0%,#4D0099 55%,#6A24C4 100%);
+  color:#fff;padding:60px 0 52px;text-align:center;
+}
+.hero h1{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;margin:0 0 .35rem;letter-spacing:.06em}
+
+/* ---------- Nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid #e2e8f2;box-shadow:0 1px 8px rgba(58,0,115,.06);
+}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:52px}
+nav ul{display:flex;gap:4px;list-style:none;overflow-x:auto}
+nav a.navlink{color:#3a4a5c;font-size:.88rem;padding:6px 12px;border-radius:6px;white-space:nowrap}
+nav a.navlink:hover{background:#f0eaf8;color:var(--navy);text-decoration:none}
+.lang-switch{display:flex;align-items:center;border:1px solid #d5deec;border-radius:999px;overflow:hidden;flex:none;background:#fff;margin-left:8px}
+.lang-switch .opt{font-size:.82rem;padding:5px 13px;color:#3a4a5c;white-space:nowrap;letter-spacing:.02em}
+.lang-switch a.opt{text-decoration:none}
+.lang-switch a.opt:hover{background:#f0eaf8}
+.lang-switch .opt.active{background:var(--navy);color:#fff;font-weight:700}
+
+/* ---------- Sections ---------- */
+.section{padding:56px 0 8px}
+.sec-head h2{
+  color:var(--navy);font-size:1.55rem;font-weight:800;letter-spacing:.03em;
+  border-bottom:2px solid var(--navy);padding-bottom:.45rem;
+}
+.sec-body{margin-top:1.6rem}
+.prose p{margin:.85rem 0;color:#33404f}
+.prose strong{color:var(--navy)}
+.prose ul{margin:.6rem 0 .6rem 1.6em}
+.prose li{margin:.45rem 0}
+
+/* ---------- Formula box ---------- */
+.formula-box{background:#fff;border:1px solid #e3e9f2;border-left:4px solid var(--navy);border-radius:10px;padding:16px 22px;margin:16px 0;font-size:1.02rem;line-height:2}
+.formula-box .f{font-size:1.15rem;font-weight:700;color:var(--navy);margin:.3rem 0}
+
+/* ---------- Steps ---------- */
+.steps{list-style:none;display:grid;gap:12px;margin:1.2rem 0}
+.steps li{background:var(--card);border:1px solid #e3e9f2;border-left:4px solid var(--blue);border-radius:10px;padding:14px 18px;font-size:.92rem}
+.steps .n{display:inline-block;background:var(--blue);color:#fff;font-weight:800;width:24px;height:24px;border-radius:6px;text-align:center;line-height:24px;font-size:.82rem;margin-right:10px}
+pre.code{background:#22303f;color:#e8eef8;border-radius:10px;padding:16px 18px;overflow-x:auto;font:13px/1.65 Consolas,Menlo,monospace;margin:14px 0}
+
+/* ---------- Leaderboard ---------- */
+.demo-banner{background:#fff8e1;border:1px solid #f0dcb8;border-radius:10px;padding:12px 16px;font-size:.88rem;color:#8a6d1f;margin:16px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tab{border:1px solid #d5deec;background:#fff;border-radius:999px;padding:6px 16px;font-size:.86rem;cursor:pointer;color:#3a4a5c}
+.tab:hover{background:#f0eaf8}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid #e3e9f2;border-radius:12px;box-shadow:0 2px 8px rgba(58,0,115,.06)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:680px}
+th{background:var(--navy);color:#fff;padding:11px 12px;text-align:left;font-weight:700;letter-spacing:.05em;font-size:.83rem}
+td{padding:10px 12px;border-bottom:1px solid #eef1f6;vertical-align:top}
+tr:nth-child(even) td{background:var(--row)}
+tr:last-child td{border-bottom:none}
+td.rank{font-weight:800;color:var(--navy);white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:5px;padding:2px 9px;white-space:nowrap}
+.tag.classic{background:var(--classic);color:#1f4d7d}
+.tag.ai{background:var(--ai);color:#26602b}
+.tag.anchor{background:#eef1f5;color:#5b6b7d;border:1px dashed #b9c1cc}
+.empty{padding:26px;text-align:center;color:var(--gray);font-size:.92rem}
+.lb-updated{margin-top:12px;font-size:.82rem;color:var(--gray);font-style:italic}
+.lb-cta{margin-top:26px;background:#f0eaf8;border:1px solid #d5c4ec;border-radius:10px;padding:14px 18px;text-align:center;font-size:.92rem}
+
+/* ---------- Footer ---------- */
+footer{margin-top:64px;background:var(--navy);color:#dbe6f4;padding:30px 0;text-align:center;font-size:.9rem}
+footer a{color:#fff}
+
+@media (max-width:640px){
+  .hero{padding:46px 0 40px}
+  .section{padding:44px 0 4px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1>对比实验排行榜</h1>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <ul>
+      <li><a class="navlink" href="index.zh-cn.html">课程主页</a></li>
+      <li><a class="navlink" href="#rules">评分规则</a></li>
+      <li><a class="navlink" href="#submit">提交方式</a></li>
+      <li><a class="navlink" href="#board">排行榜</a></li>
+    </ul>
+    <div class="lang-switch" aria-label="切换简体／繁体中文">
+      <a class="opt" href="leaderboard.html" data-lang="zh-Hant">繁體</a>
+      <span class="opt active">简体</span>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ================= 评分规则 ================= -->
+<section id="rules" class="section">
+  <div class="sec-head">
+    <h2>一、评分规则</h2>
+  </div>
+  <div class="sec-body prose">
+    <p>每个核心问题各设一榜，经典方法与 AI 方法同榜竞技。三项指标均由<strong>教师统一实测</strong>，所有提交在同一台机器上测量，确保公平可比：</p>
+    <ul>
+      <li><strong>运行时间 T</strong>（秒）：实测求解总耗时；AI 方法的训练时间一并计入。</li>
+      <li><strong>误差 E</strong>：对照教师参考解自动计算（如相对 L2 误差）；超过该题上限者不予计分。</li>
+      <li><strong>资源用量 R</strong>：实测计量，以 GPU·秒 计，无 GPU 者按核·秒折算。</li>
+    </ul>
+    <div class="formula-box">
+      三项指标各以该题全体提交中的最佳值 T<sub>min</sub>、E<sub>min</sub>、R<sub>min</sub> 为基准，按<strong>数量级差距</strong>评分：
+      <div class="f">综合分 = 100 − 5D + 8·[ softplus(4 − 2.5D) − softplus(4) ]</div>
+      其中 D = log<sub>10</sub>(T / T<sub>min</sub>) + log<sub>10</sub>(E / E<sub>min</sub>) + log<sub>10</sub>(R / R<sub>min</sub>)，softplus(x) = ln(1 + e<sup>x</sup>)，下限 0 分。
+    </div>
+    <p><strong>评分曲线</strong>（softplus 拐点）：<strong>60 分以上陡峭</strong>——每落后一个数量级扣约 25 分，成绩差距迅速拉开，快、准、省的每一步改进都立竿见影；<strong>60 分以下平缓</strong>——扣分渐减至每数量级 5 分，落后者不会被拉开悬殊差距，但名次仍如实反映高低。</p>
+    <p><strong>排名规则</strong>：按综合分由高到低排列；同分时先比误差，再比运行时间。每队每题有两次提交机会，以较高的一次计分。</p>
+  </div>
+</section>
+
+<!-- ================= 提交方式 ================= -->
+<section id="submit" class="section">
+  <div class="sec-head">
+    <h2>二、提交方式</h2>
+  </div>
+  <div class="sec-body">
+    <ol class="steps">
+      <li><span class="n">1</span>完成该题经典方法与 AI 方法的求解，以 Jupyter notebook 提供<strong>固定接口</strong>：<code>SUBMISSION</code>（队伍信息）、<code>solve_classic(data)</code> 与 <code>solve_ai(data)</code>（模板见下）。模块层只放 import 与函数定义，全部计算放进函数内。</li>
+      <li><span class="n">2</span>notebook 须能从头执行；放上 GitHub（公开仓库或小组私有仓库均可），在课程群中提交链接。</li>
+      <li><span class="n">3</span>教师于<strong>统一机器</strong>上实测三项指标并自动入榜。排行榜上队伍名会连到你申报的仓库。</li>
+      <li><span class="n">4</span>每队每题可提交两次，以较高的一次计分；名次随新提交实时更新。</li>
+      <li><span class="n">5</span>提交窗口：自该题 AI 部分教学结束起开放两周；全部提交于第 18 周（12/23）汇报课前截止。</li>
+    </ol>
+    <pre class="code">import numpy as np
+
+# 队伍信息（排行榜显示；code_url 会让队伍名成为超链接）
+SUBMISSION = {
+    "team":     "第 1 组",
+    "code_url": "https://github.com/team1/repo",
+}
+
+def solve_classic(data):
+    """经典方法：data 由评分器提供，返回与参考解同网格的解 u。"""
+    x, dx, nu, t_end, u0 = (data[k] for k in ("x", "dx", "nu", "t_end", "u0"))
+    ...
+    return u
+
+def solve_ai(data):
+    """AI 方法：训练须在函数内完成（时间一并计入）。"""
+    ...
+    return u</pre>
+    <p style="font-size:.85rem;color:#666">题目数据（网格、黏度、终止时间等）与提交模板于课程群公布；<code>data</code> 字段以上方接口为准。</p>
+  </div>
+</section>
+
+<!-- ================= 排行榜 ================= -->
+<section id="board" class="section">
+  <div class="sec-head">
+    <h2>三、排行榜</h2>
+  </div>
+  <div class="sec-body">
+    <div class="demo-banner" id="demo-banner" hidden>以下为示例数据，正式提交开放后实时更新排名。</div>
+    <div class="tabs" id="tabs"></div>
+    <div class="table-wrap" id="board-table"></div>
+    <p class="lb-updated" id="lb-updated"></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div><a href="index.zh-cn.html">← 返回课程网页</a> · © 2026 南京大学</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='ai-cfd-lang';
+  var cur=document.documentElement.lang;
+  var pref=null;try{pref=localStorage.getItem(KEY)}catch(e){}
+  var links=document.querySelectorAll('.lang-switch a[data-lang]');
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click',function(e){
+      try{localStorage.setItem(KEY,e.currentTarget.getAttribute('data-lang'))}catch(e2){}
+    });
+  }
+  if((pref==='zh-Hant'||pref==='zh-CN')&&pref!==cur){
+    var target=(pref==='zh-Hant')?'leaderboard.html':'leaderboard.zh-cn.html';
+    var here=location.pathname.split('/').pop()||'leaderboard.html';
+    if(here!==target){location.replace(target+location.hash);}
+  }
+})();
+
+(function(){
+  var L={
+    rank:'名次',team:'队伍',method:'方法',runtime:'运行时间（秒）',err:'误差',res:'资源（GPU·秒）',
+    score:'综合分',code:'代码',classic:'经典',ai:'AI',ref:'参考',empty:'本题暂无提交。',loadfail:'无法加载排行榜数据（本地预览请使用 HTTP 服务器）。',
+    updated:'排行榜数据更新于'
+  };
+  var PROBLEMS=[
+    {id:'p1',name:'问题 1 · 标量输运'},
+    {id:'p2',name:'问题 2 · 不可压流动与边界层'},
+    {id:'p3',name:'问题 3 · 可压缩流动与激波'},
+    {id:'p4',name:'问题 4 · 湍流'},
+    {id:'p5',name:'问题 5 · 磁流体'},
+    {id:'p6',name:'问题 6 · 颗粒两相流'}
+  ];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
+  function fmtErr(e){return Number(e).toExponential(2)}
+  function render(pid,data){
+    var tabs=document.getElementById('tabs');tabs.innerHTML='';
+    PROBLEMS.forEach(function(p){
+      var b=document.createElement('button');
+      b.className='tab'+(p.id===pid?' active':'');
+      b.textContent=p.name;
+      b.onclick=function(){render(p.id,data);};
+      tabs.appendChild(b);
+    });
+    var entries=data.entries.filter(function(e){return e.problem===pid});
+    var el=document.getElementById('board-table');
+    if(!entries.length){
+      el.innerHTML='<div class="empty">'+L.empty+'</div>';
+      return;
+    }
+    var tmin=Math.min.apply(null,entries.map(function(e){return e.runtime_s}));
+    var emin=Math.min.apply(null,entries.map(function(e){return e.error}));
+    var rmin=Math.min.apply(null,entries.map(function(e){return e.resource}));
+    entries.forEach(function(e){
+      var dT=Math.log10(e.runtime_s/tmin), dE=Math.log10(e.error/emin), dR=Math.log10(e.resource/rmin);
+      var dS=dT+dE+dR;e._score=Math.max(0,100-5*dS+8*Math.log((1+Math.exp(4-2.5*dS))/(1+Math.exp(4))));
+    });
+    entries.sort(function(a,b){
+      if(b._score!==a._score) return b._score-a._score;
+      if(a.error!==b.error) return a.error-b.error;
+      return a.runtime_s-b.runtime_s;
+    });
+    var r=0;
+    var rows=entries.map(function(e){
+      var m=(e.method==='ai')?'<span class="tag ai">'+L.ai+'</span>':'<span class="tag classic">'+L.classic+'</span>';
+      var cu=e.code_url?'<a href="'+esc(e.code_url)+'" target="_blank" rel="noopener">'+L.code+'</a>':'—';
+      var note=e.note?' <span style="color:#8a93a0;font-size:.8em">'+esc(e.note)+'</span>':'';
+      var team=(e.code_url?'<a href="'+esc(e.code_url)+'" target="_blank" rel="noopener">'+esc(e.team)+'</a>':esc(e.team));
+      var rank=e.anchor?'<span class="tag anchor">'+L.ref+'</span>':String(++r);
+      return '<tr><td class="rank">'+rank+'</td><td>'+team+note+'</td><td>'+m+'</td>'
+        +'<td class="num">'+Number(e.runtime_s).toFixed(2)+'</td>'
+        +'<td class="num">'+fmtErr(e.error)+'</td>'
+        +'<td class="num">'+Number(e.resource).toFixed(1)+'</td>'
+        +'<td class="num"><strong>'+e._score.toFixed(1)+'</strong></td>'
+        +'<td>'+cu+'</td></tr>';
+    }).join('');
+    el.innerHTML='<table><thead><tr><th>'+L.rank+'</th><th>'+L.team+'</th><th>'+L.method+'</th><th>'+L.runtime
+      +'</th><th>'+L.err+'</th><th>'+L.res+'</th><th>'+L.score+'</th><th>'+L.code+'</th></tr></thead><tbody>'
+      +rows+'</tbody></table>';
+  }
+  fetch('leaderboard.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(data){
+    if(data.demo){document.getElementById('demo-banner').hidden=false}
+    if(data.updated){document.getElementById('lb-updated').textContent=L.updated+' '+data.updated}
+    var first=PROBLEMS[0].id;
+    for(var i=0;i<PROBLEMS.length;i++){
+      if(data.entries.some(function(e){return e.problem===PROBLEMS[i].id})){first=PROBLEMS[i].id;break}
+    }
+    render(first,data);
+  }).catch(function(){
+    document.getElementById('board-table').innerHTML='<div class="empty">'+L.loadfail+'</div>';
+  });
+})();
+</script>
+
+</body>
+</html>

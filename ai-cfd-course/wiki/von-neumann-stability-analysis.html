@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Von Neumann stability analysis · Wikipedia 镜像 · AI 驱动的计算流体力学</title>
+<style>
+:root{--navy:#3A0073;--blue:#4D0099}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#22303f;font:16px/1.8 "LXGW WenKai","Noto Sans SC","Microsoft YaHei",Georgia,serif}
+a{color:var(--blue)}
+.topbar{background:var(--navy);color:#fff;font-size:.85rem;padding:8px 16px;text-align:center}
+.topbar a{color:#d9c8f0}
+.wrap{max-width:920px;margin:0 auto;padding:22px 22px 40px}
+.banner{background:#fff8e1;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:.9rem;color:#5c4a1e;margin-bottom:22px;line-height:1.7}
+.banner .en{color:#8a7a4a;font-style:italic;font-size:.85em}
+.content{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:28px 34px;box-shadow:0 2px 8px rgba(58,0,115,.06);overflow-wrap:break-word}
+.content h1{font-size:1.7rem;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:.4rem;margin-bottom:1rem}
+.content h2{font-size:1.3rem;color:var(--navy);margin-top:1.6rem;border-bottom:1px solid #dde;padding-bottom:.2rem}
+.content h3{font-size:1.1rem;color:#33475e;margin-top:1.3rem}
+.content p{margin:.8rem 0}
+.content img{max-width:100%;height:auto}
+.content table{border-collapse:collapse;margin:1rem 0;max-width:100%}
+.content table td,.content table th{border:1px solid #cdd5e0;padding:6px 10px;vertical-align:top}
+.content .infobox{float:right;clear:right;margin:0 0 16px 18px;border:1px solid #cdd5e0;background:#f8f9fa;font-size:.85rem;max-width:320px}
+.content .infobox img{max-width:240px;height:auto}
+.content .thumb{float:right;clear:right;margin:6px 0 12px 18px;background:#f8f9fa;border:1px solid #cdd5e0;padding:4px}
+.content .thumb img{display:block;max-width:280px}
+.content .thumbcaption,.content .gallerytext{font-size:.8rem;color:#666;padding:3px 2px}
+.content .hatnote,.content .rellink,.content .dablink{font-style:italic;color:#666;font-size:.92em}
+.content .toc,.content #toc{background:#f8f9fa;border:1px solid #d8dde5;border-radius:8px;padding:10px 18px;display:table;font-size:.9rem}
+.content blockquote{border-left:3px solid #dde;padding-left:12px;color:#444;margin:.8rem 0}
+.content sup.reference{font-size:.72rem}
+.content .navbox{font-size:.82rem}
+.footbanner{margin-top:24px;font-size:.82rem;color:#666;text-align:center;line-height:1.7}
+@media (max-width:640px){.wrap{padding:12px}.content{padding:18px 16px}.content .infobox,.content .thumb{float:none;margin:12px auto;display:table}}
+</style>
+</head>
+<body>
+<div class="topbar">AI 驱动的计算流体力学 · 课程资料镜像&nbsp;&nbsp;<a href="../index.html">课程首页</a> · <a href="https://en.wikipedia.org/wiki/Von%20Neumann%20stability%20analysis" target="_blank" rel="noopener">Wikipedia 原始條目</a></div>
+<div class="wrap">
+<div class="banner" lang="zh-CN">
+<strong>本页内容取自英文 Wikipedia《Von Neumann stability analysis》条目</strong>（快照日期 2026-09-04），原作者为 Wikipedia 贡献者，
+内容以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授权分享，
+作者名单见<a href="https://en.wikipedia.org/w/index.php?title=Von%20Neumann%20stability%20analysis&action=history" target="_blank" rel="noopener">条目修订历史</a>。本镜像页仅供本课程教学使用，同样以 CC BY-SA 4.0 提供。
+如需引用，请遵循授权条款并优先核对<a href="https://en.wikipedia.org/wiki/Von%20Neumann%20stability%20analysis" target="_blank" rel="noopener">原始条目</a>的最新版本。<br>
+<span class="en">Content mirrored from English Wikipedia (“Von Neumann stability analysis”), © its contributors, licensed under CC BY-SA 4.0. See the original article and its history for authorship.</span>
+</div>
+<div class="content" id="mw-content-text">
+<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha21" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="shortdescription nomobile noexcerpt noprint searchaux" style="display:none" about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw='{"parts":[{"template":{"target":{"wt":"Short description","href":"./Template:Short_description"},"params":{"1":{"wt":"Numerical analysis procedure"}},"i":0}}]}'>Numerical analysis procedure</div><span class="mw-empty-elt" about="#mwt1"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_with_short_description"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Short_description_matches_Wikidata"/></span>
+<p id="mwAw">In <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Numerical_analysis" title="Numerical analysis" id="mwBA">numerical analysis</a>, <b id="mwBQ">von Neumann stability analysis</b> (also known as Fourier stability analysis) is a procedure used to check the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Numerical_stability" title="Numerical stability" id="mwBg">stability</a> of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Finite_difference_scheme" title="Finite difference scheme" class="mw-redirect" id="mwBw">finite difference schemes</a> as applied to linear <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Partial_differential_equation" title="Partial differential equation" id="mwCA">partial differential equations</a>.<sup about="#mwt2" class="mw-ref reference" id="cite_ref-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-1"}}'><a href="#cite_note-1" id="mwCQ"><span class="mw-reflink-text" id="mwCg"><span class="cite-bracket" id="mwCw">[</span>1<span class="cite-bracket" id="mwDA">]</span></span></a></sup> The analysis is based on the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Fourier_decomposition" title="Fourier decomposition" class="mw-redirect" id="mwDQ">Fourier decomposition</a> of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Numerical_error" title="Numerical error" id="mwDg">numerical error</a> and was developed at <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Los_Alamos_National_Laboratory" title="Los Alamos National Laboratory" id="mwDw">Los Alamos National Laboratory</a> after having been briefly described in a 1947 article by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/British_people" title="British people" id="mwEA">British</a> researchers <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/John_Crank" title="John Crank" id="mwEQ">John Crank</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Phyllis_Nicolson" title="Phyllis Nicolson" id="mwEg">Phyllis Nicolson</a>.<sup about="#mwt5" class="mw-ref reference" id="cite_ref-2" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-2"}}'><a href="#cite_note-2" id="mwEw"><span class="mw-reflink-text" id="mwFA"><span class="cite-bracket" id="mwFQ">[</span>2<span class="cite-bracket" id="mwFg">]</span></span></a></sup>
+This method is an example of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Temporal_discretization" title="Temporal discretization" id="mwFw">explicit time integration</a> where the function that defines governing equation is evaluated at the current time.
+Later, the method was given a more rigorous treatment in an article<sup about="#mwt8" class="mw-ref reference" id="cite_ref-3" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-3"}}'><a href="#cite_note-3" id="mwGA"><span class="mw-reflink-text" id="mwGQ"><span class="cite-bracket" id="mwGg">[</span>3<span class="cite-bracket" id="mwGw">]</span></span></a></sup> co-authored by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/John_von_Neumann" title="John von Neumann" id="mwHA">John von Neumann</a>, wherein it is described as a "heuristic procedure" patterned after the more rigorous <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Courant–Friedrichs–Lewy_condition" title="Courant–Friedrichs–Lewy condition" id="mwHQ">Courant–Friedrichs–Lewy condition</a>.</p>
+
+</section><section data-mw-section-id="1" id="mwHg" aria-labelledby="Numerical_stability"><div class="mw-heading mw-heading2"><h2 id="Numerical_stability">Numerical stability</h2></div>
+<p id="mwHw">The <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Numerical_stability" title="Numerical stability" id="mwIA">stability of numerical schemes</a> is closely associated with <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Numerical_error" title="Numerical error" id="mwIQ">numerical error</a>. A finite difference scheme is stable if the errors made at one time step of the calculation do not cause the errors to be magnified as the computations are continued. A <i id="mwIg">neutrally stable scheme</i> is one in which errors remain constant as the computations are carried forward. If the errors decay and eventually damp out, the numerical scheme is said to be stable. If, on the contrary, the errors grow with time the numerical scheme is said to be unstable. The stability of numerical schemes can be investigated by performing von Neumann stability analysis. For time-dependent problems, stability guarantees that the numerical method produces a bounded solution whenever the solution of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Exact_differential" title="Exact differential" id="mwIw">exact differential</a> equation is bounded. Stability, in general, can be difficult to investigate, especially when the equation under consideration is <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Nonlinear_partial_differential_equation" title="Nonlinear partial differential equation" id="mwJA">nonlinear</a>.</p>
+
+<p id="mwJQ">In certain cases, von Neumann stability is necessary and sufficient for stability in the sense of Lax–Richtmyer (as used in the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lax_equivalence_theorem" title="Lax equivalence theorem" id="mwJg">Lax equivalence theorem</a>): The PDE and the finite difference scheme models are linear; the PDE is constant-coefficient with <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Periodic_boundary_conditions" title="Periodic boundary conditions" id="mwJw">periodic boundary conditions</a> and has only two independent variables; and the scheme uses no more than two time levels.<sup about="#mwt11" class="mw-ref reference" id="cite_ref-4" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-4"}}'><a href="#cite_note-4" id="mwKA"><span class="mw-reflink-text" id="mwKQ"><span class="cite-bracket" id="mwKg">[</span>4<span class="cite-bracket" id="mwKw">]</span></span></a></sup> Von Neumann stability is necessary in a much wider variety of cases. It is often used in place of a more detailed stability analysis to provide a good guess at the restrictions (if any) on the step sizes used in the scheme because of its relative simplicity.</p>
+
+</section><section data-mw-section-id="2" id="mwLA" aria-labelledby="Illustration_of_the_method"><div class="mw-heading mw-heading2"><h2 id="Illustration_of_the_method">Illustration of the method</h2></div>
+<p id="mwLQ">The von Neumann method is based on the decomposition of the errors into <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Fourier_series" title="Fourier series" id="mwLg">Fourier series</a>. To illustrate the procedure, consider the one-dimensional <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Heat_equation" title="Heat equation" id="mwLw">heat equation</a> 
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt12" id="mwMA" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n \\frac{\\partial u}{\\partial t} = \\alpha \\frac{\\partial^2 u}{\\partial x^2}\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\frac {\partial u}{\partial t}}=\alpha {\frac {\partial ^{2}u}{\partial x^{2}}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>u</mi>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mi>α<!-- α --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <msup>
+                <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+              <mi>u</mi>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msup>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+            </mrow>
+          </mfrac>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial u}{\partial t}}=\alpha {\frac {\partial ^{2}u}{\partial x^{2}}}}</annotation>
+  </semantics>
+</math></span><img src="img/1750363abee53f3f.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.171ex; width:12.633ex; height:6.009ex;" alt="{\displaystyle {\frac {\partial u}{\partial t}}=\alpha {\frac {\partial ^{2}u}{\partial x^{2}}}}"/></span>
+defined on the spatial interval <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt13" id="mwMQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"L"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle L}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>L</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle L}</annotation>
+  </semantics>
+</math></span><img src="img/3c0174d92ba8e532.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.583ex; height:2.176ex;" alt="{\displaystyle L}"/></span>, with the notation
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt14" id="mwMg" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"u_j^n = u(x_j,t^n)"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle u_{j}^{n}=u(x_{j},t^{n})}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <mi>u</mi>
+        <mo stretchy="false">(</mo>
+        <msub>
+          <mi>x</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+        </msub>
+        <mo>,</mo>
+        <msup>
+          <mi>t</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msup>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{j}^{n}=u(x_{j},t^{n})}</annotation>
+  </semantics>
+</math></span><img src="img/ae2bb874957c4a9e.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:14.117ex; height:3.343ex;" alt="{\displaystyle u_{j}^{n}=u(x_{j},t^{n})}"/></span>
+where <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt15" id="mwMw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"x_j"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle x_{j}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>x</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle x_{j}}</annotation>
+  </semantics>
+</math></span><img src="img/3255037a0390950a.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.005ex; width:2.239ex; height:2.343ex;" alt="{\displaystyle x_{j}}"/></span> are the specific <i id="mwNA">x</i> values, and <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt16" id="mwNQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"t^n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle t^{n}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mi>t</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle t^{n}}</annotation>
+  </semantics>
+</math></span><img src="img/df720d7c91c5386b.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.058ex; height:2.343ex;" alt="{\displaystyle t^{n}}"/></span> are the sequence of <i id="mwNg">t</i> values.</p>
+
+<p id="mwNw">We can discretize the heat equation<sup about="#mwt17" class="mw-ref reference" id="cite_ref-5" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-5"}}'><a href="#cite_note-5" id="mwOA"><span class="mw-reflink-text" id="mwOQ"><span class="cite-bracket" id="mwOg">[</span>5<span class="cite-bracket" id="mwOw">]</span></span></a></sup> as</p>
+<span class="mw-empty-elt" about="#mwt18" typeof="mw:Transclusion" id="mwPA" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n u_j^{n + 1} = u_j^n + r \\left(u_{j + 1}^n - 2 u_j^n + u_{j - 1}^n \\right)\n&lt;/math>"},"3":{"wt":"{{EquationRef|1}}"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1266403038" typeof="mw:Extension/templatestyles" about="#mwt19" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'>.mw-parser-output table.numblk{border-collapse:collapse;border:none;margin-top:0;margin-right:0;margin-bottom:0}.mw-parser-output table.numblk>tbody>tr>td{vertical-align:middle;padding:0}.mw-parser-output table.numblk>tbody>tr>td:nth-child(2){width:99%}.mw-parser-output table.numblk>tbody>tr>td:nth-child(2)>table{border-collapse:collapse;margin:0;border:none;width:100%}.mw-parser-output table.numblk>tbody>tr>td:nth-child(2)>table>tbody>tr:first-child>td:first-child,.mw-parser-output table.numblk>tbody>tr>td:nth-child(2)>table>tbody>tr:first-child>td:last-child{padding:0 0.4ex}.mw-parser-output table.numblk>tbody>tr>td:nth-child(2)>table>tbody>tr:first-child>td:nth-child(2){width:100%;padding:0}.mw-parser-output table.numblk>tbody>tr>td:nth-child(2)>table>tbody>tr:last-child>td{padding:0}.mw-parser-output table.numblk>tbody>tr>td:last-child{font-weight:bold}.mw-parser-output table.numblk.numblk-raw-n>tbody>tr>td:last-child{font-weight:unset}.mw-parser-output table.numblk>tbody>tr>td:last-child::before{content:"("}.mw-parser-output table.numblk>tbody>tr>td:last-child::after{content:")"}.mw-parser-output table.numblk.numblk-raw-n>tbody>tr>td:last-child::before,.mw-parser-output table.numblk.numblk-raw-n>tbody>tr>td:last-child::after{content:none}.mw-parser-output table.numblk>tbody>tr>td{border:none}.mw-parser-output table.numblk.numblk-border>tbody>tr>td{border:thin solid}.mw-parser-output table.numblk>tbody>tr>td:nth-child(2)>table>tbody>tr:first-child>td{border:none}.mw-parser-output table.numblk.numblk-border>tbody>tr>td:nth-child(2)>table>tbody>tr:first-child>td{border:thin solid}.mw-parser-output table.numblk>tbody>tr>td:nth-child(2)>table>tbody>tr:last-child>td{border-left:none;border-right:none;border-bottom:none}.mw-parser-output table.numblk.numblk-border>tbody>tr>td:nth-child(2)>table>tbody>tr:last-child>td{border-left:thin solid;border-right:thin solid;border-bottom:thin solid}.mw-parser-output table.numblk:target{color:var(--color-base,#202122);background-color:#cfe8fd}@media screen{html.skin-theme-clientpref-night .mw-parser-output table.numblk:target{color:var(--color-base,#eaecf0);background-color:#301702}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output table.numblk:target{color:var(--color-base,#eaecf0);background-color:#301702}}</style></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt18" id="mwPQ"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt20" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n u_j^{n + 1} = u_j^n + r \\left(u_{j + 1}^n - 2 u_j^n + u_{j - 1}^n \\right)\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle u_{j}^{n+1}=u_{j}^{n}+r\left(u_{j+1}^{n}-2u_{j}^{n}+u_{j-1}^{n}\right)}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>+</mo>
+        <mi>r</mi>
+        <mrow>
+          <mo>(</mo>
+          <mrow>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>j</mi>
+                <mo>+</mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+            <mo>−<!-- − --></mo>
+            <mn>2</mn>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>j</mi>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+            <mo>+</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>j</mi>
+                <mo>−<!-- − --></mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{j}^{n+1}=u_{j}^{n}+r\left(u_{j+1}^{n}-2u_{j}^{n}+u_{j-1}^{n}\right)}</annotation>
+  </semantics>
+</math></span><img src="img/c1529bbfd7943b8c.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.838ex; width:35.418ex; height:4.843ex;" alt="{\displaystyle u_{j}^{n+1}=u_{j}^{n}+r\left(u_{j+1}^{n}-2u_{j}^{n}+u_{j-1}^{n}\right)}"/></span></td> <td></td> <td class="nowrap"><span id="math_1" class="reference nourlexpansion" style="font-weight:bold;">1</span></td></tr></tbody></table>
+<p id="mwPg">where
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt21" id="mwPw" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"r = \\frac{\\alpha\\, \\Delta t}{\\left( \\Delta x \\right)^2}"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle r={\frac {\alpha \,\Delta t}{\left(\Delta x\right)^{2}}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>r</mi>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi>α<!-- α --></mi>
+              <mspace width="thinmathspace"></mspace>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <msup>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mi mathvariant="normal">Δ<!-- Δ --></mi>
+                  <mi>x</mi>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mn>2</mn>
+              </mrow>
+            </msup>
+          </mfrac>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle r={\frac {\alpha \,\Delta t}{\left(\Delta x\right)^{2}}}}</annotation>
+  </semantics>
+</math></span><img src="img/c2a5494b029b1dc7.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -3.171ex; width:11.112ex; height:6.676ex;" alt="{\displaystyle r={\frac {\alpha \,\Delta t}{\left(\Delta x\right)^{2}}}}"/></span></p>
+
+<p id="mwQA">Then the solution <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt22" id="mwQQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"u_j^{n}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u_{j}^{n}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{j}^{n}}</annotation>
+  </semantics>
+</math></span><img src="img/02ab15e1c6ec2909.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:2.548ex; height:3.176ex;" alt="{\displaystyle u_{j}^{n}}"/></span> of the discrete equation approximates the analytical solution <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt23" id="mwQg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"u(x,t)"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u(x,t)}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>u</mi>
+        <mo stretchy="false">(</mo>
+        <mi>x</mi>
+        <mo>,</mo>
+        <mi>t</mi>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u(x,t)}</annotation>
+  </semantics>
+</math></span><img src="img/12a84312e825a698.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:6.342ex; height:2.843ex;" alt="{\displaystyle u(x,t)}"/></span> of the PDE on the grid.</p>
+
+<p id="mwQw">Define the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Round-off_error" title="Round-off error" id="mwRA">round-off error</a> <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt24" id="mwRQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\epsilon_j^n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \epsilon _{j}^{n}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>ϵ<!-- ϵ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \epsilon _{j}^{n}}</annotation>
+  </semantics>
+</math></span><img src="img/369c78d3f0859f46.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:2.163ex; height:3.176ex;" alt="{\displaystyle \epsilon _{j}^{n}}"/></span> as
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt25" id="mwRg" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n  \\epsilon_j^n = N_j^n - u_j^n\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \epsilon _{j}^{n}=N_{j}^{n}-u_{j}^{n}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>ϵ<!-- ϵ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <msubsup>
+          <mi>N</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>−<!-- − --></mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \epsilon _{j}^{n}=N_{j}^{n}-u_{j}^{n}}</annotation>
+  </semantics>
+</math></span><img src="img/fe0437a4d408212b.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:13.991ex; height:3.176ex;" alt="{\displaystyle \epsilon _{j}^{n}=N_{j}^{n}-u_{j}^{n}}"/></span>
+where <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt27" id="mwRw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"u_j^n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u_{j}^{n}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{j}^{n}}</annotation>
+  </semantics>
+</math></span><img src="img/02ab15e1c6ec2909.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:2.548ex; height:3.176ex;" alt="{\displaystyle u_{j}^{n}}"/></span> is the solution of the discretized equation (<b about="#mwt26" typeof="mw:Transclusion" id="mwSA" data-mw='{"parts":[{"template":{"target":{"wt":"EquationNote","href":"./Template:EquationNote"},"params":{"1":{"wt":"1"}},"i":0}}]}'><a rel="mw:WikiLink" href="#math_1" class="mw-selflink-fragment">1</a></b>) that would be computed in the absence of round-off error, and <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt28" id="mwSQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"N_j^n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle N_{j}^{n}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>N</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle N_{j}^{n}}</annotation>
+  </semantics>
+</math></span><img src="img/f2a317716f5791d4.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:3.341ex; height:3.176ex;" alt="{\displaystyle N_{j}^{n}}"/></span> is the numerical solution obtained in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Floating_point" title="Floating point" class="mw-redirect" id="mwSg">finite precision arithmetic</a>. Since the exact solution <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt29" id="mwSw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"u_j^n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u_{j}^{n}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{j}^{n}}</annotation>
+  </semantics>
+</math></span><img src="img/02ab15e1c6ec2909.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:2.548ex; height:3.176ex;" alt="{\displaystyle u_{j}^{n}}"/></span> must satisfy the discretized equation exactly, the error <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt30" id="mwTA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\epsilon_j^n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \epsilon _{j}^{n}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>ϵ<!-- ϵ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \epsilon _{j}^{n}}</annotation>
+  </semantics>
+</math></span><img src="img/369c78d3f0859f46.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:2.163ex; height:3.176ex;" alt="{\displaystyle \epsilon _{j}^{n}}"/></span> must also satisfy the discretized equation.<sup about="#mwt33" class="mw-ref reference" id="cite_ref-6" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-6"}}'><a href="#cite_note-6" id="mwTQ"><span class="mw-reflink-text" id="mwTg"><span class="cite-bracket" id="mwTw">[</span>6<span class="cite-bracket" id="mwUA">]</span></span></a></sup> Here we assumed that <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt34" id="mwUQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"N_j^n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle N_{j}^{n}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>N</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle N_{j}^{n}}</annotation>
+  </semantics>
+</math></span><img src="img/f2a317716f5791d4.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:3.341ex; height:3.176ex;" alt="{\displaystyle N_{j}^{n}}"/></span> satisfies the equation, too (this is only true in machine precision). Thus</p>
+<span class="mw-empty-elt" about="#mwt35" typeof="mw:Transclusion" id="mwUg" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n\\epsilon_j^{n + 1} = \\epsilon_j^n + r \\left(\\epsilon_{j + 1}^n - 2 \\epsilon_j^n + \\epsilon_{j - 1}^n \\right)\n&lt;/math>"},"3":{"wt":"{{EquationRef|2}}"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1266403038" about="#mwt36" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'/></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt35" id="mwUw"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt37" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n\\epsilon_j^{n + 1} = \\epsilon_j^n + r \\left(\\epsilon_{j + 1}^n - 2 \\epsilon_j^n + \\epsilon_{j - 1}^n \\right)\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \epsilon _{j}^{n+1}=\epsilon _{j}^{n}+r\left(\epsilon _{j+1}^{n}-2\epsilon _{j}^{n}+\epsilon _{j-1}^{n}\right)}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>ϵ<!-- ϵ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <msubsup>
+          <mi>ϵ<!-- ϵ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>+</mo>
+        <mi>r</mi>
+        <mrow>
+          <mo>(</mo>
+          <mrow>
+            <msubsup>
+              <mi>ϵ<!-- ϵ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>j</mi>
+                <mo>+</mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+            <mo>−<!-- − --></mo>
+            <mn>2</mn>
+            <msubsup>
+              <mi>ϵ<!-- ϵ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>j</mi>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+            <mo>+</mo>
+            <msubsup>
+              <mi>ϵ<!-- ϵ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>j</mi>
+                <mo>−<!-- − --></mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \epsilon _{j}^{n+1}=\epsilon _{j}^{n}+r\left(\epsilon _{j+1}^{n}-2\epsilon _{j}^{n}+\epsilon _{j-1}^{n}\right)}</annotation>
+  </semantics>
+</math></span><img src="img/3bc8a1cc6abb84c3.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.838ex; width:33.49ex; height:4.843ex;" alt="{\displaystyle \epsilon _{j}^{n+1}=\epsilon _{j}^{n}+r\left(\epsilon _{j+1}^{n}-2\epsilon _{j}^{n}+\epsilon _{j-1}^{n}\right)}"/></span></td> <td></td> <td class="nowrap"><span id="math_2" class="reference nourlexpansion" style="font-weight:bold;">2</span></td></tr></tbody></table>
+<p id="mwVA">is a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Recurrence_relation" title="Recurrence relation" id="mwVQ">recurrence relation</a> for the error. Equations (<b about="#mwt38" typeof="mw:Transclusion" id="mwVg" data-mw='{"parts":[{"template":{"target":{"wt":"EquationNote","href":"./Template:EquationNote"},"params":{"1":{"wt":"1"}},"i":0}}]}'><a rel="mw:WikiLink" href="#math_1" class="mw-selflink-fragment">1</a></b>) and (<b about="#mwt39" typeof="mw:Transclusion" id="mwVw" data-mw='{"parts":[{"template":{"target":{"wt":"EquationNote","href":"./Template:EquationNote"},"params":{"1":{"wt":"2"}},"i":0}}]}'><a rel="mw:WikiLink" href="#math_2" class="mw-selflink-fragment">2</a></b>) show that both the error and the numerical solution have the same growth or decay behavior with respect to time. For linear differential equations with periodic boundary condition, the spatial variation of error may be expanded in a finite Fourier series with respect to <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt40" id="mwWA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"x"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle x}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>x</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle x}</annotation>
+  </semantics>
+</math></span><img src="img/310f31110168b08d.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.33ex; height:1.676ex;" alt="{\displaystyle x}"/></span>, in the interval <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt41" id="mwWQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"L"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle L}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>L</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle L}</annotation>
+  </semantics>
+</math></span><img src="img/3c0174d92ba8e532.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.583ex; height:2.176ex;" alt="{\displaystyle L}"/></span>, as</p>
+<span class="mw-empty-elt" about="#mwt42" typeof="mw:Transclusion" id="mwWg" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n\\epsilon(x,t) = \\sum_{m=-M}^{M} E_m(t) e^{{ i}  k_m x}\n&lt;/math>"},"3":{"wt":"{{EquationRef|3}}"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1266403038" about="#mwt43" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'/></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt42" id="mwWw"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt44" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n\\epsilon(x,t) = \\sum_{m=-M}^{M} E_m(t) e^{{ i}  k_m x}\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \epsilon (x,t)=\sum _{m=-M}^{M}E_{m}(t)e^{{i}k_{m}x}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ϵ<!-- ϵ --></mi>
+        <mo stretchy="false">(</mo>
+        <mi>x</mi>
+        <mo>,</mo>
+        <mi>t</mi>
+        <mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <munderover>
+          <mo>∑<!-- ∑ --></mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>m</mi>
+            <mo>=</mo>
+            <mo>−<!-- − --></mo>
+            <mi>M</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>M</mi>
+          </mrow>
+        </munderover>
+        <msub>
+          <mi>E</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>m</mi>
+          </mrow>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mi>t</mi>
+        <mo stretchy="false">)</mo>
+        <msup>
+          <mi>e</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mrow class="MJX-TeXAtom-ORD">
+              <mi>i</mi>
+            </mrow>
+            <msub>
+              <mi>k</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>m</mi>
+              </mrow>
+            </msub>
+            <mi>x</mi>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \epsilon (x,t)=\sum _{m=-M}^{M}E_{m}(t)e^{{i}k_{m}x}}</annotation>
+  </semantics>
+</math></span><img src="img/c858cdf4484919d7.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -3.171ex; width:26.224ex; height:7.509ex;" alt="{\displaystyle \epsilon (x,t)=\sum _{m=-M}^{M}E_{m}(t)e^{{i}k_{m}x}}"/></span></td> <td></td> <td class="nowrap"><span id="math_3" class="reference nourlexpansion" style="font-weight:bold;">3</span></td></tr></tbody></table>
+<p id="mwXA">where the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wavenumber" title="Wavenumber" id="mwXQ">wavenumber</a> <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt45" id="mwXg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"k_m = \\frac{\\pi m}{L}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle k_{m}={\frac {\pi m}{L}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>k</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>m</mi>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi>π<!-- π --></mi>
+              <mi>m</mi>
+            </mrow>
+            <mi>L</mi>
+          </mfrac>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle k_{m}={\frac {\pi m}{L}}}</annotation>
+  </semantics>
+</math></span><img src="img/fe26b6d0861159a5.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.838ex; width:10.193ex; height:4.676ex;" alt="{\displaystyle k_{m}={\frac {\pi m}{L}}}"/></span> with <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt46" id="mwXw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"m = -M,\\dots,-2,-1,0,1,2,\\dots,M"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle m=-M,\dots ,-2,-1,0,1,2,\dots ,M}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>m</mi>
+        <mo>=</mo>
+        <mo>−<!-- − --></mo>
+        <mi>M</mi>
+        <mo>,</mo>
+        <mo>…<!-- … --></mo>
+        <mo>,</mo>
+        <mo>−<!-- − --></mo>
+        <mn>2</mn>
+        <mo>,</mo>
+        <mo>−<!-- − --></mo>
+        <mn>1</mn>
+        <mo>,</mo>
+        <mn>0</mn>
+        <mo>,</mo>
+        <mn>1</mn>
+        <mo>,</mo>
+        <mn>2</mn>
+        <mo>,</mo>
+        <mo>…<!-- … --></mo>
+        <mo>,</mo>
+        <mi>M</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle m=-M,\dots ,-2,-1,0,1,2,\dots ,M}</annotation>
+  </semantics>
+</math></span><img src="img/0b1818d48ef76b43.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:35.752ex; height:2.509ex;" alt="{\displaystyle m=-M,\dots ,-2,-1,0,1,2,\dots ,M}"/></span> and <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt47" id="mwYA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"M = L/\\Delta x"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle M=L/\Delta x}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>M</mi>
+        <mo>=</mo>
+        <mi>L</mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mo>/</mo>
+        </mrow>
+        <mi mathvariant="normal">Δ<!-- Δ --></mi>
+        <mi>x</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle M=L/\Delta x}</annotation>
+  </semantics>
+</math></span><img src="img/391a8f403be60ed4.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:11.552ex; height:2.843ex;" alt="{\displaystyle M=L/\Delta x}"/></span>. The time dependence of the error is included by assuming that the amplitude of error <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt48" id="mwYQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"E_m"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle E_{m}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>E</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>m</mi>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle E_{m}}</annotation>
+  </semantics>
+</math></span><img src="img/ef4eea80e16ad27b.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:3.39ex; height:2.509ex;" alt="{\displaystyle E_{m}}"/></span> is a function of time. 
+Often the assumption is made that the error grows or decays exponentially with time, but this is not necessary for the stability analysis.</p>
+
+<p id="mwYg">If the boundary condition is not periodic, then we may use the finite Fourier integral with respect to <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt49" id="mwYw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"x"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle x}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>x</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle x}</annotation>
+  </semantics>
+</math></span><img src="img/310f31110168b08d.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.33ex; height:1.676ex;" alt="{\displaystyle x}"/></span>:</p>
+<span class="mw-empty-elt" about="#mwt50" typeof="mw:Transclusion" id="mwZA" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n \\epsilon(x,t) = \\int_{-\\frac{\\pi}{\\Delta x}}^{\\frac{\\pi}{\\Delta x}} E_{k}(t) e^{i k x} dk \n&lt;/math>"},"3":{"wt":"{{EquationRef|4}}"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1266403038" about="#mwt51" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'/></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt50" id="mwZQ"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt52" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n \\epsilon(x,t) = \\int_{-\\frac{\\pi}{\\Delta x}}^{\\frac{\\pi}{\\Delta x}} E_{k}(t) e^{i k x} dk \n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \epsilon (x,t)=\int _{-{\frac {\pi }{\Delta x}}}^{\frac {\pi }{\Delta x}}E_{k}(t)e^{ikx}dk}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ϵ<!-- ϵ --></mi>
+        <mo stretchy="false">(</mo>
+        <mi>x</mi>
+        <mo>,</mo>
+        <mi>t</mi>
+        <mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <msubsup>
+          <mo>∫<!-- ∫ --></mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>−<!-- − --></mo>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mi>π<!-- π --></mi>
+                <mrow>
+                  <mi mathvariant="normal">Δ<!-- Δ --></mi>
+                  <mi>x</mi>
+                </mrow>
+              </mfrac>
+            </mrow>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mfrac>
+              <mi>π<!-- π --></mi>
+              <mrow>
+                <mi mathvariant="normal">Δ<!-- Δ --></mi>
+                <mi>x</mi>
+              </mrow>
+            </mfrac>
+          </mrow>
+        </msubsup>
+        <msub>
+          <mi>E</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>k</mi>
+          </mrow>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mi>t</mi>
+        <mo stretchy="false">)</mo>
+        <msup>
+          <mi>e</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mi>k</mi>
+            <mi>x</mi>
+          </mrow>
+        </msup>
+        <mi>d</mi>
+        <mi>k</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \epsilon (x,t)=\int _{-{\frac {\pi }{\Delta x}}}^{\frac {\pi }{\Delta x}}E_{k}(t)e^{ikx}dk}</annotation>
+  </semantics>
+</math></span><img src="img/db326a23072bb05f.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -3.338ex; width:26.516ex; height:7.509ex;" alt="{\displaystyle \epsilon (x,t)=\int _{-{\frac {\pi }{\Delta x}}}^{\frac {\pi }{\Delta x}}E_{k}(t)e^{ikx}dk}"/></span></td> <td></td> <td class="nowrap"><span id="math_4" class="reference nourlexpansion" style="font-weight:bold;">4</span></td></tr></tbody></table>
+
+<p id="mwZg">Since the difference equation for error is linear (the behavior of each term of the series is the same as series itself), it is enough to consider the growth of error of a typical term:</p>
+<span class="mw-empty-elt" about="#mwt53" typeof="mw:Transclusion" id="mwZw" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n \\epsilon_m(x,t) = E_m(t) e^{ik_m x}\n&lt;/math>"},"3":{"wt":"{{EquationRef|5a}}"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1266403038" about="#mwt54" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'/></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt53" id="mwaA"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt55" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n \\epsilon_m(x,t) = E_m(t) e^{ik_m x}\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \epsilon _{m}(x,t)=E_{m}(t)e^{ik_{m}x}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>ϵ<!-- ϵ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>m</mi>
+          </mrow>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mi>x</mi>
+        <mo>,</mo>
+        <mi>t</mi>
+        <mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <msub>
+          <mi>E</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>m</mi>
+          </mrow>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mi>t</mi>
+        <mo stretchy="false">)</mo>
+        <msup>
+          <mi>e</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <msub>
+              <mi>k</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>m</mi>
+              </mrow>
+            </msub>
+            <mi>x</mi>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \epsilon _{m}(x,t)=E_{m}(t)e^{ik_{m}x}}</annotation>
+  </semantics>
+</math></span><img src="img/8868457a84056918.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:21.785ex; height:3.176ex;" alt="{\displaystyle \epsilon _{m}(x,t)=E_{m}(t)e^{ik_{m}x}}"/></span></td> <td></td> <td class="nowrap"><span id="math_5a" class="reference nourlexpansion" style="font-weight:bold;">5a</span></td></tr></tbody></table>
+<p id="mwaQ">if a Fourier series is used or</p>
+<span class="mw-empty-elt" about="#mwt56" typeof="mw:Transclusion" id="mwag" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n\\epsilon_k(x,t) = E_k(t) e^{ikx}\n&lt;/math>"},"3":{"wt":"{{EquationRef|5b}}"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1266403038" about="#mwt57" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'/></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt56" id="mwaw"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt58" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n\\epsilon_k(x,t) = E_k(t) e^{ikx}\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \epsilon _{k}(x,t)=E_{k}(t)e^{ikx}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>ϵ<!-- ϵ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>k</mi>
+          </mrow>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mi>x</mi>
+        <mo>,</mo>
+        <mi>t</mi>
+        <mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <msub>
+          <mi>E</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>k</mi>
+          </mrow>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mi>t</mi>
+        <mo stretchy="false">)</mo>
+        <msup>
+          <mi>e</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mi>k</mi>
+            <mi>x</mi>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \epsilon _{k}(x,t)=E_{k}(t)e^{ikx}}</annotation>
+  </semantics>
+</math></span><img src="img/6cf9a4f7f2b31b8e.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:19.277ex; height:3.176ex;" alt="{\displaystyle \epsilon _{k}(x,t)=E_{k}(t)e^{ikx}}"/></span></td> <td></td> <td class="nowrap"><span id="math_5b" class="reference nourlexpansion" style="font-weight:bold;">5b</span></td></tr></tbody></table>
+<p id="mwbA">if a Fourier integral is used.</p>
+
+<p id="mwbQ">As the Fourier series can be considered to be a special case of the Fourier integral, we will continue the development using the expressions for the Fourier integral.</p>
+
+<p id="mwbg">The stability characteristics can be studied using just this form for the error with no loss in generality. To find out how error varies in steps of time, substitute equation (<b about="#mwt59" typeof="mw:Transclusion" id="mwbw" data-mw='{"parts":[{"template":{"target":{"wt":"EquationNote","href":"./Template:EquationNote"},"params":{"1":{"wt":"5b"}},"i":0}}]}'><a rel="mw:WikiLink" href="#math_5b" class="mw-selflink-fragment">5b</a></b>) into equation (<b about="#mwt60" typeof="mw:Transclusion" id="mwcA" data-mw='{"parts":[{"template":{"target":{"wt":"EquationNote","href":"./Template:EquationNote"},"params":{"1":{"wt":"2"}},"i":0}}]}'><a rel="mw:WikiLink" href="#math_2" class="mw-selflink-fragment">2</a></b>), after noting that
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt61" id="mwcQ" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\\begin{align}\n \\epsilon_j^n &amp; = E_m(t) e^{ik_m x} \\\\\n \\epsilon_j^{n+1} &amp; = E_m(t+\\Delta t)  e^{ik_m x} \\\\\n \\epsilon_{j+1}^n &amp; = E_m(t) e^{ik_m (x+\\Delta x)} \\\\\n \\epsilon_{j-1}^n &amp; = E_m(t)  e^{ik_m (x-\\Delta x)},\n\\end{align}"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\begin{aligned}\epsilon _{j}^{n}&amp;=E_{m}(t)e^{ik_{m}x}\\\epsilon _{j}^{n+1}&amp;=E_{m}(t+\Delta t)e^{ik_{m}x}\\\epsilon _{j+1}^{n}&amp;=E_{m}(t)e^{ik_{m}(x+\Delta x)}\\\epsilon _{j-1}^{n}&amp;=E_{m}(t)e^{ik_{m}(x-\Delta x)},\end{aligned}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mtable columnalign="right left right left right left right left right left right left" rowspacing="3pt" columnspacing="0em 2em 0em 2em 0em 2em 0em 2em 0em 2em 0em" displaystyle="true">
+            <mtr>
+              <mtd>
+                <msubsup>
+                  <mi>ϵ<!-- ϵ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>n</mi>
+                  </mrow>
+                </msubsup>
+              </mtd>
+              <mtd>
+                <mi></mi>
+                <mo>=</mo>
+                <msub>
+                  <mi>E</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>m</mi>
+                  </mrow>
+                </msub>
+                <mo stretchy="false">(</mo>
+                <mi>t</mi>
+                <mo stretchy="false">)</mo>
+                <msup>
+                  <mi>e</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                    <msub>
+                      <mi>k</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>m</mi>
+                      </mrow>
+                    </msub>
+                    <mi>x</mi>
+                  </mrow>
+                </msup>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <msubsup>
+                  <mi>ϵ<!-- ϵ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>n</mi>
+                    <mo>+</mo>
+                    <mn>1</mn>
+                  </mrow>
+                </msubsup>
+              </mtd>
+              <mtd>
+                <mi></mi>
+                <mo>=</mo>
+                <msub>
+                  <mi>E</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>m</mi>
+                  </mrow>
+                </msub>
+                <mo stretchy="false">(</mo>
+                <mi>t</mi>
+                <mo>+</mo>
+                <mi mathvariant="normal">Δ<!-- Δ --></mi>
+                <mi>t</mi>
+                <mo stretchy="false">)</mo>
+                <msup>
+                  <mi>e</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                    <msub>
+                      <mi>k</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>m</mi>
+                      </mrow>
+                    </msub>
+                    <mi>x</mi>
+                  </mrow>
+                </msup>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <msubsup>
+                  <mi>ϵ<!-- ϵ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                    <mo>+</mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>n</mi>
+                  </mrow>
+                </msubsup>
+              </mtd>
+              <mtd>
+                <mi></mi>
+                <mo>=</mo>
+                <msub>
+                  <mi>E</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>m</mi>
+                  </mrow>
+                </msub>
+                <mo stretchy="false">(</mo>
+                <mi>t</mi>
+                <mo stretchy="false">)</mo>
+                <msup>
+                  <mi>e</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                    <msub>
+                      <mi>k</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>m</mi>
+                      </mrow>
+                    </msub>
+                    <mo stretchy="false">(</mo>
+                    <mi>x</mi>
+                    <mo>+</mo>
+                    <mi mathvariant="normal">Δ<!-- Δ --></mi>
+                    <mi>x</mi>
+                    <mo stretchy="false">)</mo>
+                  </mrow>
+                </msup>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <msubsup>
+                  <mi>ϵ<!-- ϵ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                    <mo>−<!-- − --></mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>n</mi>
+                  </mrow>
+                </msubsup>
+              </mtd>
+              <mtd>
+                <mi></mi>
+                <mo>=</mo>
+                <msub>
+                  <mi>E</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>m</mi>
+                  </mrow>
+                </msub>
+                <mo stretchy="false">(</mo>
+                <mi>t</mi>
+                <mo stretchy="false">)</mo>
+                <msup>
+                  <mi>e</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                    <msub>
+                      <mi>k</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>m</mi>
+                      </mrow>
+                    </msub>
+                    <mo stretchy="false">(</mo>
+                    <mi>x</mi>
+                    <mo>−<!-- − --></mo>
+                    <mi mathvariant="normal">Δ<!-- Δ --></mi>
+                    <mi>x</mi>
+                    <mo stretchy="false">)</mo>
+                  </mrow>
+                </msup>
+                <mo>,</mo>
+              </mtd>
+            </mtr>
+          </mtable>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\begin{aligned}\epsilon _{j}^{n}&amp;=E_{m}(t)e^{ik_{m}x}\\\epsilon _{j}^{n+1}&amp;=E_{m}(t+\Delta t)e^{ik_{m}x}\\\epsilon _{j+1}^{n}&amp;=E_{m}(t)e^{ik_{m}(x+\Delta x)}\\\epsilon _{j-1}^{n}&amp;=E_{m}(t)e^{ik_{m}(x-\Delta x)},\end{aligned}}}</annotation>
+  </semantics>
+</math></span><img src="img/c4be7e34242a56a6.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -7.171ex; width:24.784ex; height:15.509ex;" alt="{\displaystyle {\begin{aligned}\epsilon _{j}^{n}&amp;=E_{m}(t)e^{ik_{m}x}\\\epsilon _{j}^{n+1}&amp;=E_{m}(t+\Delta t)e^{ik_{m}x}\\\epsilon _{j+1}^{n}&amp;=E_{m}(t)e^{ik_{m}(x+\Delta x)}\\\epsilon _{j-1}^{n}&amp;=E_{m}(t)e^{ik_{m}(x-\Delta x)},\end{aligned}}}"/></span>
+to yield (after simplification)</p>
+<span class="mw-empty-elt" about="#mwt62" typeof="mw:Transclusion" id="mwcg" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n\\frac{E_{m}(t + \\Delta t)}{E_{m}(t)}  = 1 + r \\left(e^{i k_m \\Delta x} + e^{-i k_m \\Delta x} -  2\\right).\n&lt;/math>"},"3":{"wt":"{{EquationRef|6}}"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1266403038" about="#mwt63" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'/></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt62" id="mwcw"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt64" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n\\frac{E_{m}(t + \\Delta t)}{E_{m}(t)}  = 1 + r \\left(e^{i k_m \\Delta x} + e^{-i k_m \\Delta x} -  2\\right).\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\frac {E_{m}(t+\Delta t)}{E_{m}(t)}}=1+r\left(e^{ik_{m}\Delta x}+e^{-ik_{m}\Delta x}-2\right).}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <msub>
+                <mi>E</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>m</mi>
+                </mrow>
+              </msub>
+              <mo stretchy="false">(</mo>
+              <mi>t</mi>
+              <mo>+</mo>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+              <mo stretchy="false">)</mo>
+            </mrow>
+            <mrow>
+              <msub>
+                <mi>E</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>m</mi>
+                </mrow>
+              </msub>
+              <mo stretchy="false">(</mo>
+              <mi>t</mi>
+              <mo stretchy="false">)</mo>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mn>1</mn>
+        <mo>+</mo>
+        <mi>r</mi>
+        <mrow>
+          <mo>(</mo>
+          <mrow>
+            <msup>
+              <mi>e</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <msub>
+                  <mi>k</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>m</mi>
+                  </mrow>
+                </msub>
+                <mi mathvariant="normal">Δ<!-- Δ --></mi>
+                <mi>x</mi>
+              </mrow>
+            </msup>
+            <mo>+</mo>
+            <msup>
+              <mi>e</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mo>−<!-- − --></mo>
+                <mi>i</mi>
+                <msub>
+                  <mi>k</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>m</mi>
+                  </mrow>
+                </msub>
+                <mi mathvariant="normal">Δ<!-- Δ --></mi>
+                <mi>x</mi>
+              </mrow>
+            </msup>
+            <mo>−<!-- − --></mo>
+            <mn>2</mn>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {E_{m}(t+\Delta t)}{E_{m}(t)}}=1+r\left(e^{ik_{m}\Delta x}+e^{-ik_{m}\Delta x}-2\right).}</annotation>
+  </semantics>
+</math></span><img src="img/f126eba5f73bc4d7.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.671ex; width:45.082ex; height:6.509ex;" alt="{\displaystyle {\frac {E_{m}(t+\Delta t)}{E_{m}(t)}}=1+r\left(e^{ik_{m}\Delta x}+e^{-ik_{m}\Delta x}-2\right).}"/></span></td> <td></td> <td class="nowrap"><span id="math_6" class="reference nourlexpansion" style="font-weight:bold;">6</span></td></tr></tbody></table>
+
+<p id="mwdA">Introducing <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt65" id="mwdQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" \\theta = k_m \\Delta x \\in [-\\pi,\\pi]"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \theta =k_{m}\Delta x\in [-\pi ,\pi ]}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>θ<!-- θ --></mi>
+        <mo>=</mo>
+        <msub>
+          <mi>k</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>m</mi>
+          </mrow>
+        </msub>
+        <mi mathvariant="normal">Δ<!-- Δ --></mi>
+        <mi>x</mi>
+        <mo>∈<!-- ∈ --></mo>
+        <mo stretchy="false">[</mo>
+        <mo>−<!-- − --></mo>
+        <mi>π<!-- π --></mi>
+        <mo>,</mo>
+        <mi>π<!-- π --></mi>
+        <mo stretchy="false">]</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \theta =k_{m}\Delta x\in [-\pi ,\pi ]}</annotation>
+  </semantics>
+</math></span><img src="img/4d017b9aef53d0f6.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:19.981ex; height:2.843ex;" alt="{\displaystyle \theta =k_{m}\Delta x\in [-\pi ,\pi ]}"/></span> and using the identities
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt66" id="mwdg" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n\\sin\\left(\\frac{\\theta}{2}\\right)= \\frac{e^{i \\theta/2} - e^{-i \\theta/2}}{2i} \\qquad \\rightarrow \\qquad \\sin^2\\left(\\frac{\\theta}{2}\\right) = -\\frac{ e^{i \\theta} + e^{-i\\theta} - 2 }{4}\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \sin \left({\frac {\theta }{2}}\right)={\frac {e^{i\theta /2}-e^{-i\theta /2}}{2i}}\qquad \rightarrow \qquad \sin ^{2}\left({\frac {\theta }{2}}\right)=-{\frac {e^{i\theta }+e^{-i\theta }-2}{4}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>sin</mi>
+        <mo>⁡<!-- ⁡ --></mo>
+        <mrow>
+          <mo>(</mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mfrac>
+              <mi>θ<!-- θ --></mi>
+              <mn>2</mn>
+            </mfrac>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <msup>
+                <mi>e</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                  <mi>θ<!-- θ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mo>/</mo>
+                  </mrow>
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+              <mo>−<!-- − --></mo>
+              <msup>
+                <mi>e</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mo>−<!-- − --></mo>
+                  <mi>i</mi>
+                  <mi>θ<!-- θ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mo>/</mo>
+                  </mrow>
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+              <mi>i</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mspace width="2em"></mspace>
+        <mo stretchy="false">→<!-- → --></mo>
+        <mspace width="2em"></mspace>
+        <msup>
+          <mi>sin</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mo>⁡<!-- ⁡ --></mo>
+        <mrow>
+          <mo>(</mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mfrac>
+              <mi>θ<!-- θ --></mi>
+              <mn>2</mn>
+            </mfrac>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+        <mo>=</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <msup>
+                <mi>e</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                  <mi>θ<!-- θ --></mi>
+                </mrow>
+              </msup>
+              <mo>+</mo>
+              <msup>
+                <mi>e</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mo>−<!-- − --></mo>
+                  <mi>i</mi>
+                  <mi>θ<!-- θ --></mi>
+                </mrow>
+              </msup>
+              <mo>−<!-- − --></mo>
+              <mn>2</mn>
+            </mrow>
+            <mn>4</mn>
+          </mfrac>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \sin \left({\frac {\theta }{2}}\right)={\frac {e^{i\theta /2}-e^{-i\theta /2}}{2i}}\qquad \rightarrow \qquad \sin ^{2}\left({\frac {\theta }{2}}\right)=-{\frac {e^{i\theta }+e^{-i\theta }-2}{4}}}</annotation>
+  </semantics>
+</math></span><img src="img/fdd5251cad676211.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.505ex; width:66.332ex; height:6.343ex;" alt="{\displaystyle \sin \left({\frac {\theta }{2}}\right)={\frac {e^{i\theta /2}-e^{-i\theta /2}}{2i}}\qquad \rightarrow \qquad \sin ^{2}\left({\frac {\theta }{2}}\right)=-{\frac {e^{i\theta }+e^{-i\theta }-2}{4}}}"/></span>
+equation (<b about="#mwt67" typeof="mw:Transclusion" id="mwdw" data-mw='{"parts":[{"template":{"target":{"wt":"EquationNote","href":"./Template:EquationNote"},"params":{"1":{"wt":"6"}},"i":0}}]}'><a rel="mw:WikiLink" href="#math_6" class="mw-selflink-fragment">6</a></b>) may be written as</p>
+<span class="mw-empty-elt" about="#mwt68" typeof="mw:Transclusion" id="mweA" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n \\frac{E_{m}(t + \\Delta t)}{E_{m}(t)} = 1 - 4 r \\sin^2 (\\theta /2)\n&lt;/math>"},"3":{"wt":"{{EquationRef|7}}"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1266403038" about="#mwt69" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'/></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt68" id="mweQ"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt70" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n \\frac{E_{m}(t + \\Delta t)}{E_{m}(t)} = 1 - 4 r \\sin^2 (\\theta /2)\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\frac {E_{m}(t+\Delta t)}{E_{m}(t)}}=1-4r\sin ^{2}(\theta /2)}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <msub>
+                <mi>E</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>m</mi>
+                </mrow>
+              </msub>
+              <mo stretchy="false">(</mo>
+              <mi>t</mi>
+              <mo>+</mo>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+              <mo stretchy="false">)</mo>
+            </mrow>
+            <mrow>
+              <msub>
+                <mi>E</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>m</mi>
+                </mrow>
+              </msub>
+              <mo stretchy="false">(</mo>
+              <mi>t</mi>
+              <mo stretchy="false">)</mo>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mn>1</mn>
+        <mo>−<!-- − --></mo>
+        <mn>4</mn>
+        <mi>r</mi>
+        <msup>
+          <mi>sin</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mo>⁡<!-- ⁡ --></mo>
+        <mo stretchy="false">(</mo>
+        <mi>θ<!-- θ --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mo>/</mo>
+        </mrow>
+        <mn>2</mn>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {E_{m}(t+\Delta t)}{E_{m}(t)}}=1-4r\sin ^{2}(\theta /2)}</annotation>
+  </semantics>
+</math></span><img src="img/e804fb726a1d5343.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.671ex; width:31.325ex; height:6.509ex;" alt="{\displaystyle {\frac {E_{m}(t+\Delta t)}{E_{m}(t)}}=1-4r\sin ^{2}(\theta /2)}"/></span></td> <td></td> <td class="nowrap"><span id="math_7" class="reference nourlexpansion" style="font-weight:bold;">7</span></td></tr></tbody></table>
+<p id="mweg">Define the amplification factor</p>
+<span class="mw-empty-elt" about="#mwt71" typeof="mw:Transclusion" id="mwew" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n G \\equiv \\frac{E_m(t + \\Delta t)}{E_m(t)}  \n&lt;/math>"},"3":{"wt":"{{EquationRef|8}}"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1266403038" about="#mwt72" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'/></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt71" id="mwfA"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt73" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n G \\equiv \\frac{E_m(t + \\Delta t)}{E_m(t)}  \n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle G\equiv {\frac {E_{m}(t+\Delta t)}{E_{m}(t)}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>G</mi>
+        <mo>≡<!-- ≡ --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <msub>
+                <mi>E</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>m</mi>
+                </mrow>
+              </msub>
+              <mo stretchy="false">(</mo>
+              <mi>t</mi>
+              <mo>+</mo>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+              <mo stretchy="false">)</mo>
+            </mrow>
+            <mrow>
+              <msub>
+                <mi>E</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>m</mi>
+                </mrow>
+              </msub>
+              <mo stretchy="false">(</mo>
+              <mi>t</mi>
+              <mo stretchy="false">)</mo>
+            </mrow>
+          </mfrac>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle G\equiv {\frac {E_{m}(t+\Delta t)}{E_{m}(t)}}}</annotation>
+  </semantics>
+</math></span><img src="img/4451c39fc366f663.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.671ex; width:17.416ex; height:6.509ex;" alt="{\displaystyle G\equiv {\frac {E_{m}(t+\Delta t)}{E_{m}(t)}}}"/></span></td> <td></td> <td class="nowrap"><span id="math_8" class="reference nourlexpansion" style="font-weight:bold;">8</span></td></tr></tbody></table>
+<p id="mwfQ">The necessary and sufficient condition for the error to remain bounded is that <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt74" id="mwfg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"| G | \\leq 1."}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle |G|\leq 1.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mo stretchy="false">|</mo>
+        </mrow>
+        <mi>G</mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mo stretchy="false">|</mo>
+        </mrow>
+        <mo>≤<!-- ≤ --></mo>
+        <mn>1.</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle |G|\leq 1.}</annotation>
+  </semantics>
+</math></span><img src="img/4449ac86f61df65e.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:8.028ex; height:2.843ex;" alt="{\displaystyle |G|\leq 1.}"/></span> 
+Thus, from equations (<b about="#mwt75" typeof="mw:Transclusion" id="mwfw" data-mw='{"parts":[{"template":{"target":{"wt":"EquationNote","href":"./Template:EquationNote"},"params":{"1":{"wt":"7"}},"i":0}}]}'><a rel="mw:WikiLink" href="#math_7" class="mw-selflink-fragment">7</a></b>) and (<b about="#mwt76" typeof="mw:Transclusion" id="mwgA" data-mw='{"parts":[{"template":{"target":{"wt":"EquationNote","href":"./Template:EquationNote"},"params":{"1":{"wt":"8"}},"i":0}}]}'><a rel="mw:WikiLink" href="#math_8" class="mw-selflink-fragment">8</a></b>), the condition for stability is given by</p>
+<span class="mw-empty-elt" about="#mwt77" typeof="mw:Transclusion" id="mwgQ" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n \\left| 1 - 4 r \\sin^2 (\\theta /2) \\right| \\leq 1\n&lt;/math>"},"3":{"wt":"{{EquationRef|9}}"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1266403038" about="#mwt78" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'/></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt77" id="mwgg"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt79" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n \\left| 1 - 4 r \\sin^2 (\\theta /2) \\right| \\leq 1\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \left|1-4r\sin ^{2}(\theta /2)\right|\leq 1}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow>
+          <mo>|</mo>
+          <mrow>
+            <mn>1</mn>
+            <mo>−<!-- − --></mo>
+            <mn>4</mn>
+            <mi>r</mi>
+            <msup>
+              <mi>sin</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mn>2</mn>
+              </mrow>
+            </msup>
+            <mo>⁡<!-- ⁡ --></mo>
+            <mo stretchy="false">(</mo>
+            <mi>θ<!-- θ --></mi>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>2</mn>
+            <mo stretchy="false">)</mo>
+          </mrow>
+          <mo>|</mo>
+        </mrow>
+        <mo>≤<!-- ≤ --></mo>
+        <mn>1</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \left|1-4r\sin ^{2}(\theta /2)\right|\leq 1}</annotation>
+  </semantics>
+</math></span><img src="img/5ec809e477126cde.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.171ex; width:21.29ex; height:3.509ex;" alt="{\displaystyle \left|1-4r\sin ^{2}(\theta /2)\right|\leq 1}"/></span></td> <td></td> <td class="nowrap"><span id="math_9" class="reference nourlexpansion" style="font-weight:bold;">9</span></td></tr></tbody></table>
+<p id="mwgw">Note that the term <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt81" id="mwhA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"4 r \\sin^2 (\\theta /2)"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle 4r\sin ^{2}(\theta /2)}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mn>4</mn>
+        <mi>r</mi>
+        <msup>
+          <mi>sin</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mo>⁡<!-- ⁡ --></mo>
+        <mo stretchy="false">(</mo>
+        <mi>θ<!-- θ --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mo>/</mo>
+        </mrow>
+        <mn>2</mn>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle 4r\sin ^{2}(\theta /2)}</annotation>
+  </semantics>
+</math></span><img src="img/c71d7dcd5c1f0763.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:11.733ex; height:3.176ex;" alt="{\displaystyle 4r\sin ^{2}(\theta /2)}"/></span> is always positive.  Thus, to satisfy Equation (<b about="#mwt80" typeof="mw:Transclusion" id="mwhQ" data-mw='{"parts":[{"template":{"target":{"wt":"EquationNote","href":"./Template:EquationNote"},"params":{"1":{"wt":"9"}},"i":0}}]}'><a rel="mw:WikiLink" href="#math_9" class="mw-selflink-fragment">9</a></b>):</p>
+<span class="mw-empty-elt" about="#mwt82" typeof="mw:Transclusion" id="mwhg" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n 4 r \\sin^2 (\\theta /2) \\leq 2\n&lt;/math>"},"3":{"wt":"{{EquationRef|10}}"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1266403038" about="#mwt83" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'/></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt82" id="mwhw"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt84" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n 4 r \\sin^2 (\\theta /2) \\leq 2\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle 4r\sin ^{2}(\theta /2)\leq 2}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mn>4</mn>
+        <mi>r</mi>
+        <msup>
+          <mi>sin</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mo>⁡<!-- ⁡ --></mo>
+        <mo stretchy="false">(</mo>
+        <mi>θ<!-- θ --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mo>/</mo>
+        </mrow>
+        <mn>2</mn>
+        <mo stretchy="false">)</mo>
+        <mo>≤<!-- ≤ --></mo>
+        <mn>2</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle 4r\sin ^{2}(\theta /2)\leq 2}</annotation>
+  </semantics>
+</math></span><img src="img/565744278df8a0f1.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:15.994ex; height:3.176ex;" alt="{\displaystyle 4r\sin ^{2}(\theta /2)\leq 2}"/></span></td> <td></td> <td class="nowrap"><span id="math_10" class="reference nourlexpansion" style="font-weight:bold;">10</span></td></tr></tbody></table>
+<p id="mwiA">For the above condition to hold for all <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt85" id="mwiQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"m"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle m}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>m</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle m}</annotation>
+  </semantics>
+</math></span><img src="img/cd398075fb75b693.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.04ex; height:1.676ex;" alt="{\displaystyle m}"/></span> (and therefore all <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt86" id="mwig" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\sin^2 (\\theta /2)"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \sin ^{2}(\theta /2)}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mi>sin</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mo>⁡<!-- ⁡ --></mo>
+        <mo stretchy="false">(</mo>
+        <mi>θ<!-- θ --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mo>/</mo>
+        </mrow>
+        <mn>2</mn>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \sin ^{2}(\theta /2)}</annotation>
+  </semantics>
+</math></span><img src="img/783f70b4b35d2316.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:9.135ex; height:3.176ex;" alt="{\displaystyle \sin ^{2}(\theta /2)}"/></span>). The highest value the sinusoidal term can take is 1 and for that particular choice if the upper threshold condition is satisfied, then so will be for all grid points, thus we have</p>
+<span class="mw-empty-elt" about="#mwt87" typeof="mw:Transclusion" id="mwiw" data-mw='{"parts":[{"template":{"target":{"wt":"NumBlk","href":"./Template:NumBlk"},"params":{"1":{"wt":""},"2":{"wt":"&lt;math display=\"block\">\n r=\\frac{\\alpha \\Delta t}{\\left( \\Delta x \\right)^2} \\leq \\frac{1}{2}  \n&lt;/math> "},"3":{"wt":"{{EquationRef|11}}"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1266403038" about="#mwt88" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Numbered block/styles.css"}}'/></span><table role="presentation" class="numblk   " style="margin-left: 0em;" about="#mwt87" id="mwjA"><tbody><tr><td class="nowrap"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt89" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n r=\\frac{\\alpha \\Delta t}{\\left( \\Delta x \\right)^2} \\leq \\frac{1}{2}  \n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle r={\frac {\alpha \Delta t}{\left(\Delta x\right)^{2}}}\leq {\frac {1}{2}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>r</mi>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi>α<!-- α --></mi>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <msup>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mi mathvariant="normal">Δ<!-- Δ --></mi>
+                  <mi>x</mi>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mn>2</mn>
+              </mrow>
+            </msup>
+          </mfrac>
+        </mrow>
+        <mo>≤<!-- ≤ --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mn>1</mn>
+            <mn>2</mn>
+          </mfrac>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle r={\frac {\alpha \Delta t}{\left(\Delta x\right)^{2}}}\leq {\frac {1}{2}}}</annotation>
+  </semantics>
+</math></span><img src="img/bd835c95338cbc43.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -3.171ex; width:16.209ex; height:6.676ex;" alt="{\displaystyle r={\frac {\alpha \Delta t}{\left(\Delta x\right)^{2}}}\leq {\frac {1}{2}}}"/></span> </td> <td></td> <td class="nowrap"><span id="math_11" class="reference nourlexpansion" style="font-weight:bold;">11</span></td></tr></tbody></table>
+<p id="mwjQ">Equation (<b about="#mwt90" typeof="mw:Transclusion" id="mwjg" data-mw='{"parts":[{"template":{"target":{"wt":"EquationNote","href":"./Template:EquationNote"},"params":{"1":{"wt":"11"}},"i":0}}]}'><a rel="mw:WikiLink" href="#math_11" class="mw-selflink-fragment">11</a></b>) gives the stability requirement for the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/FTCS_scheme" title="FTCS scheme" id="mwjw">FTCS scheme</a> as applied to one-dimensional heat equation. It says that for a given <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt92" id="mwkA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\Delta x"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \Delta x}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">Δ<!-- Δ --></mi>
+        <mi>x</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \Delta x}</annotation>
+  </semantics>
+</math></span><img src="img/a6d2611ac5799488.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:3.266ex; height:2.176ex;" alt="{\displaystyle \Delta x}"/></span>, the allowed value of <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt93" id="mwkQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\Delta t"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \Delta t}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">Δ<!-- Δ --></mi>
+        <mi>t</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \Delta t}</annotation>
+  </semantics>
+</math></span><img src="img/dc56c661daa769c0.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.775ex; height:2.176ex;" alt="{\displaystyle \Delta t}"/></span> must be small enough to satisfy equation (<b about="#mwt91" typeof="mw:Transclusion" id="mwkg" data-mw='{"parts":[{"template":{"target":{"wt":"EquationNote","href":"./Template:EquationNote"},"params":{"1":{"wt":"10"}},"i":0}}]}'><a rel="mw:WikiLink" href="#math_10" class="mw-selflink-fragment">10</a></b>).</p>
+
+<p id="mwkw">Similar analysis shows that a FTCS scheme for linear <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Advection" title="Advection" id="mwlA">advection</a> is unconditionally unstable.</p>
+
+</section><section data-mw-section-id="3" id="mwlQ" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<span class="mw-empty-elt" about="#mwt94" typeof="mw:Transclusion" id="mwlg" data-mw='{"parts":[{"template":{"target":{"wt":"reflist","href":"./Template:Reflist"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1327269900" typeof="mw:Extension/templatestyles" about="#mwt95" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt94" id="mwlw">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt96" id="mwmA" data-mw='{"name":"references","attrs":{"group":"","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" id="mwmQ"><li about="#cite_note-1" id="cite_note-1" data-mw-footnote-number="1"><span class="mw-cite-backlink" id="mwmg"><a href="#cite_ref-1" rel="mw:referencedBy" id="mwmw"><span class="mw-linkback-text" id="mwnA">↑</span></a></span> <span id="mw-reference-text-cite_note-1" class="mw-reference-text reference-text"><a rel="mw:ExtLink nofollow" href="https://books.google.com/books?id=y77n2ySMJHUC&amp;pg=PA523&amp;dq=von+Neumann+stability+analysis#PPA523,M1" class="external text" id="mwnQ">Analysis of Numerical Methods by E. Isaacson, H. B. Keller</a></span></li>
+<li about="#cite_note-2" id="cite_note-2" data-mw-footnote-number="2"><span class="mw-cite-backlink" id="mwng"><a href="#cite_ref-2" rel="mw:referencedBy" id="mwnw"><span class="mw-linkback-text" id="mwoA">↑</span></a></span> <span id="mw-reference-text-cite_note-2" class="mw-reference-text reference-text"><style data-mw-deduplicate="TemplateStyles:r1333433106" typeof="mw:Extension/templatestyles mw:Transclusion" about="#mwt3" id="mwoQ" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"citation \n","href":"./Template:Citation"},"params":{"title":{"wt":"A practical method for numerical evaluation of solutions of partial differential equations of the heat conduction type"},"journal":{"wt":"[[Mathematical Proceedings of the Cambridge Philosophical Society]]"},"volume":{"wt":"43"},"issue":{"wt":"1"},"year":{"wt":"1947"},"pages":{"wt":"50&amp;ndash;67"},"doi":{"wt":"10.1017/S0305004100023197"},"last1":{"wt":"Crank"},"first1":{"wt":"J."},"authorlink1":{"wt":"John Crank"},"last2":{"wt":"Nicolson"},"first2":{"wt":"P."},"authorlink2":{"wt":"Phyllis Nicolson"},"bibcode":{"wt":"1947PCPS...43...50C"},"s2cid":{"wt":"16676040"}},"i":0}}]}'>.mw-parser-output cite.citation{font-style:inherit;word-wrap:break-word}.mw-parser-output .citation q{quotes:"\"""\"""'""'"}.mw-parser-output .citation:target{background-color:rgba(0,127,255,0.133)}.mw-parser-output .id-lock-free.id-lock-free a{background:url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-limited.id-lock-limited a,.mw-parser-output .id-lock-registration.id-lock-registration a{background:url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-subscription.id-lock-subscription a{background:url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .cs1-ws-icon a{background:url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")right 0.1em center/12px no-repeat}body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-free a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-limited a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-registration a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-subscription a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .cs1-ws-icon a{background-size:contain;padding:0 1em 0 0}.mw-parser-output .cs1-code{color:inherit;background:inherit;border:none;padding:inherit}.mw-parser-output .cs1-hidden-error{display:none;color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-visible-error{color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-maint{display:none;color:#085;margin-left:0.3em}.mw-parser-output .cs1-kern-left{padding-left:0.2em}.mw-parser-output .cs1-kern-right{padding-right:0.2em}.mw-parser-output .citation .mw-selflink{font-weight:inherit}@media screen{.mw-parser-output .cs1-format{font-size:95%}html.skin-theme-clientpref-night .mw-parser-output .cs1-maint{color:#18911f}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .cs1-maint{color:#18911f}}</style><cite id="CITEREFCrankNicolson1947" class="citation cs2" about="#mwt3"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/John_Crank" title="John Crank" id="mwog">Crank, J.</a>; <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Phyllis_Nicolson" title="Phyllis Nicolson" id="mwow">Nicolson, P.</a> (1947), "A practical method for numerical evaluation of solutions of partial differential equations of the heat conduction type", <i id="mwpA"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Mathematical_Proceedings_of_the_Cambridge_Philosophical_Society" title="Mathematical Proceedings of the Cambridge Philosophical Society" id="mwpQ">Mathematical Proceedings of the Cambridge Philosophical Society</a></i>, <b id="mwpg">43</b> (1): <span class="nowrap" id="mwpw">50–</span>67, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bibcode_(identifier)" title="Bibcode (identifier)" class="mw-redirect" id="mwqA">Bibcode</a>:<a rel="mw:ExtLink nofollow" href="https://ui.adsabs.harvard.edu/abs/1947PCPS...43...50C" class="external text" id="mwqQ">1947PCPS...43...50C</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mwqg">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1017%2FS0305004100023197" class="external text" id="mwqw">10.1017/S0305004100023197</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/S2CID_(identifier)" title="S2CID (identifier)" class="mw-redirect" id="mwrA">S2CID</a><span typeof="mw:Entity" id="mwrQ"> </span><a rel="mw:ExtLink nofollow" href="https://api.semanticscholar.org/CorpusID:16676040" class="external text" id="mwrg">16676040</a></cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Mathematical+Proceedings+of+the+Cambridge+Philosophical+Society&amp;rft.atitle=A+practical+method+for+numerical+evaluation+of+solutions+of+partial+differential+equations+of+the+heat+conduction+type&amp;rft.volume=43&amp;rft.issue=1&amp;rft.pages=50-67&amp;rft.date=1947&amp;rft_id=https%3A%2F%2Fapi.semanticscholar.org%2FCorpusID%3A16676040%23id-name%3DS2CID&amp;rft_id=info%3Adoi%2F10.1017%2FS0305004100023197&amp;rft_id=info%3Abibcode%2F1947PCPS...43...50C&amp;rft.aulast=Crank&amp;rft.aufirst=J.&amp;rft.au=Nicolson%2C+P.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AVon+Neumann+stability+analysis" class="Z3988" about="#mwt3" id="mwrw"></span></span></li>
+<li about="#cite_note-3" id="cite_note-3" data-mw-footnote-number="3"><span class="mw-cite-backlink" id="mwsA"><a href="#cite_ref-3" rel="mw:referencedBy" id="mwsQ"><span class="mw-linkback-text" id="mwsg">↑</span></a></span> <span id="mw-reference-text-cite_note-3" class="mw-reference-text reference-text">
+<link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt6" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwsw" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"Citation \n ","href":"./Template:Citation"},"params":{"last1":{"wt":"Charney"},"first1":{"wt":"J. G."},"last2":{"wt":"Fjørtoft"},"first2":{"wt":"R."},"last3":{"wt":"von Neumann"},"first3":{"wt":"J."},"title":{"wt":"Numerical Integration of the Barotropic Vorticity Equation"},"journal":{"wt":"Tellus"},"volume":{"wt":"2"},"year":{"wt":"1950"},"issue":{"wt":"4"},"pages":{"wt":"237&amp;ndash;254"},"doi":{"wt":"10.3402/tellusa.v2i4.8607"},"doi-access":{"wt":"free"}},"i":0}}]}'/><cite id="CITEREFCharneyFjørtoftvon_Neumann1950" class="citation cs2" about="#mwt6">Charney, J. G.; Fjørtoft, R.; von Neumann, J. (1950), "Numerical Integration of the Barotropic Vorticity Equation", <i id="mwtA">Tellus</i>, <b id="mwtQ">2</b> (4): <span class="nowrap" id="mwtg">237–</span>254, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mwtw">doi</a>:<span class="id-lock-free" title="Freely accessible" id="mwuA"><a rel="mw:ExtLink nofollow" href="https://doi.org/10.3402%2Ftellusa.v2i4.8607" class="external text" id="mwuQ">10.3402/tellusa.v2i4.8607</a></span></cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Tellus&amp;rft.atitle=Numerical+Integration+of+the+Barotropic+Vorticity+Equation&amp;rft.volume=2&amp;rft.issue=4&amp;rft.pages=237-254&amp;rft.date=1950&amp;rft_id=info%3Adoi%2F10.3402%2Ftellusa.v2i4.8607&amp;rft.aulast=Charney&amp;rft.aufirst=J.+G.&amp;rft.au=Fj%C3%B8rtoft%2C+R.&amp;rft.au=von+Neumann%2C+J.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AVon+Neumann+stability+analysis" class="Z3988" about="#mwt6" id="mwug"></span></span></li>
+<li about="#cite_note-4" id="cite_note-4" data-mw-footnote-number="4"><span class="mw-cite-backlink" id="mwuw"><a href="#cite_ref-4" rel="mw:referencedBy" id="mwvA"><span class="mw-linkback-text" id="mwvQ">↑</span></a></span> <span id="mw-reference-text-cite_note-4" class="mw-reference-text reference-text">
+<link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt9" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwvg" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"Citation \n ","href":"./Template:Citation"},"params":{"last":{"wt":"Smith"},"first":{"wt":"G. D."},"title":{"wt":"Numerical Solution of Partial Differential Equations: Finite Difference Methods, 3rd ed."},"year":{"wt":"1985"},"pages":{"wt":"67&amp;ndash;68"}},"i":0}}]}'/><cite id="CITEREFSmith1985" class="citation cs2" about="#mwt9">Smith, G. D. (1985), <i id="mwvw">Numerical Solution of Partial Differential Equations: Finite Difference Methods, 3rd ed.</i>, pp.<span typeof="mw:Entity" id="mwwA"> </span><span class="nowrap" id="mwwQ">67–</span>68</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Numerical+Solution+of+Partial+Differential+Equations%3A+Finite+Difference+Methods%2C+3rd+ed.&amp;rft.pages=67-68&amp;rft.date=1985&amp;rft.aulast=Smith&amp;rft.aufirst=G.+D.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AVon+Neumann+stability+analysis" class="Z3988" about="#mwt9" id="mwwg"></span></span></li>
+<li about="#cite_note-5" id="cite_note-5" data-mw-footnote-number="5"><span class="mw-cite-backlink" id="mwww"><a href="#cite_ref-5" rel="mw:referencedBy" id="mwxA"><span class="mw-linkback-text" id="mwxQ">↑</span></a></span> <span id="mw-reference-text-cite_note-5" class="mw-reference-text reference-text">in this case, using the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/FTCS" title="FTCS" class="mw-redirect" id="mwxg">FTCS discretization scheme</a></span></li>
+<li about="#cite_note-6" id="cite_note-6" data-mw-footnote-number="6"><span class="mw-cite-backlink" id="mwxw"><a href="#cite_ref-6" rel="mw:referencedBy" id="mwyA"><span class="mw-linkback-text" id="mwyQ">↑</span></a></span> <span id="mw-reference-text-cite_note-6" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt31" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwyg" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite book ","href":"./Template:Cite_book"},"params":{"title":{"wt":"Computational Fluid Dynamics: The Basics with Applications"},"author":{"wt":"Anderson, J. D. Jr."},"author-link":{"wt":"John D. Anderson"},"publisher":{"wt":"[[McGraw Hill]]"},"year":{"wt":"1994"}},"i":0}}]}'/><cite id="CITEREFAnderson,_J._D._Jr.1994" class="citation book cs1" about="#mwt31"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/John_D._Anderson" title="John D. Anderson" id="mwyw">Anderson, J. D. Jr.</a> (1994). <i id="mwzA">Computational Fluid Dynamics: The Basics with Applications</i>. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/McGraw_Hill" title="McGraw Hill" id="mwzQ">McGraw Hill</a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Computational+Fluid+Dynamics%3A+The+Basics+with+Applications&amp;rft.pub=McGraw+Hill&amp;rft.date=1994&amp;rft.au=Anderson%2C+J.+D.+Jr.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AVon+Neumann+stability+analysis" class="Z3988" about="#mwt31" id="mwzg"></span></span></li>
+</ol></div></div>
+
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Numerical_analysis" id="mwzw"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Fourier_analysis" id="mw0A"/></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐web.eqiad.canary‐86bd77bbd8‐br2df
+Cached time: 20260902174638
+Cache expiry: 2592000
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: false
+Complications: [vary‐revision‐sha1, use‐parsoid]
+CPU time usage: 0.822 seconds
+Real time usage: 2.089 seconds
+Preprocessor visited node count: 1274/1000000
+Revision size: 10508/2097152 bytes
+Post‐expand include size: 16766/2097152 bytes
+Template argument size: 2971/2097152 bytes
+Highest expansion depth: 10/100
+Expensive parser function count: 1/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 42953/5000000 bytes
+Lua time usage: 0.103/10.000 seconds
+Lua memory usage: 4108806/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00% 1869.094      1 -total
+  5.24%   98.001      1 Template:Short_description
+  3.70%   69.154      3 Template:Citation
+  3.25%   60.799      2 Template:Pagetype
+  1.47%   27.533     12 Template:NumBlk
+  1.25%   23.312      3 Template:Main_other
+  1.12%   20.890      1 Template:SDcat
+  0.44%    8.311      1 Template:Cite_book
+  0.43%    8.096      1 Template:Reflist
+  0.36%    6.742     12 Template:Trim
+-->
+
+<!-- Render ID 3f569bb0-a6f6-11f1-b98b-b5137e9996f3 -->
+
+<!-- Saved in parser cache with key enwiki:parsoid-pcache:20625645:|#|:idhash:useParsoid=1 and timestamp 20260902174638 and revision id 1345503727. Rendering was triggered because: page_view
+ -->
+
+<!-- Parsoid 0.24.0.0-alpha21 -->
+</div><!--
+Post‐processing cache key enwiki:postproc‐parsoid‐pcache:20625645:|#|:idhash:enableSectionEditLinks=0!injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1!visibleLinks=wtsingle, generated at 20260904070808
+-->
+</div>
+<div class="footbanner">内容来源：英文 Wikipedia《Von Neumann stability analysis》（CC BY-SA 4.0）· 镜像生成日期 2026-09-04 · <a href="../index.html">返回课程网页</a></div>
+</div>
+</body>
+</html>

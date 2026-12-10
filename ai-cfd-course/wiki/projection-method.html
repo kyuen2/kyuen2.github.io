@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projection method (fluid dynamics) · Wikipedia 镜像 · AI 驱动的计算流体力学</title>
+<style>
+:root{--navy:#3A0073;--blue:#4D0099}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#22303f;font:16px/1.8 "LXGW WenKai","Noto Sans SC","Microsoft YaHei",Georgia,serif}
+a{color:var(--blue)}
+.topbar{background:var(--navy);color:#fff;font-size:.85rem;padding:8px 16px;text-align:center}
+.topbar a{color:#d9c8f0}
+.wrap{max-width:920px;margin:0 auto;padding:22px 22px 40px}
+.banner{background:#fff8e1;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:.9rem;color:#5c4a1e;margin-bottom:22px;line-height:1.7}
+.banner .en{color:#8a7a4a;font-style:italic;font-size:.85em}
+.content{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:28px 34px;box-shadow:0 2px 8px rgba(58,0,115,.06);overflow-wrap:break-word}
+.content h1{font-size:1.7rem;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:.4rem;margin-bottom:1rem}
+.content h2{font-size:1.3rem;color:var(--navy);margin-top:1.6rem;border-bottom:1px solid #dde;padding-bottom:.2rem}
+.content h3{font-size:1.1rem;color:#33475e;margin-top:1.3rem}
+.content p{margin:.8rem 0}
+.content img{max-width:100%;height:auto}
+.content table{border-collapse:collapse;margin:1rem 0;max-width:100%}
+.content table td,.content table th{border:1px solid #cdd5e0;padding:6px 10px;vertical-align:top}
+.content .infobox{float:right;clear:right;margin:0 0 16px 18px;border:1px solid #cdd5e0;background:#f8f9fa;font-size:.85rem;max-width:320px}
+.content .infobox img{max-width:240px;height:auto}
+.content .thumb{float:right;clear:right;margin:6px 0 12px 18px;background:#f8f9fa;border:1px solid #cdd5e0;padding:4px}
+.content .thumb img{display:block;max-width:280px}
+.content .thumbcaption,.content .gallerytext{font-size:.8rem;color:#666;padding:3px 2px}
+.content .hatnote,.content .rellink,.content .dablink{font-style:italic;color:#666;font-size:.92em}
+.content .toc,.content #toc{background:#f8f9fa;border:1px solid #d8dde5;border-radius:8px;padding:10px 18px;display:table;font-size:.9rem}
+.content blockquote{border-left:3px solid #dde;padding-left:12px;color:#444;margin:.8rem 0}
+.content sup.reference{font-size:.72rem}
+.content .navbox{font-size:.82rem}
+.footbanner{margin-top:24px;font-size:.82rem;color:#666;text-align:center;line-height:1.7}
+@media (max-width:640px){.wrap{padding:12px}.content{padding:18px 16px}.content .infobox,.content .thumb{float:none;margin:12px auto;display:table}}
+</style>
+</head>
+<body>
+<div class="topbar">AI 驱动的计算流体力学 · 课程资料镜像&nbsp;&nbsp;<a href="../index.html">课程首页</a> · <a href="https://en.wikipedia.org/wiki/Projection%20method%20%28fluid%20dynamics%29" target="_blank" rel="noopener">Wikipedia 原始條目</a></div>
+<div class="wrap">
+<div class="banner" lang="zh-CN">
+<strong>本页内容取自英文 Wikipedia《Projection method (fluid dynamics)》条目</strong>（快照日期 2026-09-04），原作者为 Wikipedia 贡献者，
+内容以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授权分享，
+作者名单见<a href="https://en.wikipedia.org/w/index.php?title=Projection%20method%20%28fluid%20dynamics%29&action=history" target="_blank" rel="noopener">条目修订历史</a>。本镜像页仅供本课程教学使用，同样以 CC BY-SA 4.0 提供。
+如需引用，请遵循授权条款并优先核对<a href="https://en.wikipedia.org/wiki/Projection%20method%20%28fluid%20dynamics%29" target="_blank" rel="noopener">原始条目</a>的最新版本。<br>
+<span class="en">Content mirrored from English Wikipedia (“Projection method (fluid dynamics)”), © its contributors, licensed under CC BY-SA 4.0. See the original article and its history for authorship.</span>
+</div>
+<div class="content" id="mw-content-text">
+<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha21" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="shortdescription nomobile noexcerpt noprint searchaux" style="display:none" about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw='{"parts":[{"template":{"target":{"wt":"Short description","href":"./Template:Short_description"},"params":{"1":{"wt":"Method for numerically solving time-dependent incompressible fluid-flow problems"}},"i":0}}]}'>Method for numerically solving time-dependent incompressible fluid-flow problems</div><span class="mw-empty-elt" about="#mwt1"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_with_short_description"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Short_description_matches_Wikidata"/></span>
+
+<p id="mwAw">In <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Computational_fluid_dynamics" title="Computational fluid dynamics" id="mwBA">computational fluid dynamics</a>, the <b id="mwBQ">projection method</b>, also called <b id="mwBg">Chorin's projection method</b>, is an effective means of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Numerical_analysis" title="Numerical analysis" id="mwBw">numerically</a> solving time-dependent <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Incompressible_flow" title="Incompressible flow" id="mwCA">incompressible fluid-flow</a> problems. It was originally introduced by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Alexandre_Chorin" title="Alexandre Chorin" id="mwCQ">Alexandre Chorin</a> in 1967<sup about="#mwt4" class="mw-ref reference" id="cite_ref-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-1"}}'><a href="#cite_note-1" id="mwCg"><span class="mw-reflink-text" id="mwCw"><span class="cite-bracket" id="mwDA">[</span>1<span class="cite-bracket" id="mwDQ">]</span></span></a></sup><sup about="#mwt7" class="mw-ref reference" id="cite_ref-2" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-2"}}'><a href="#cite_note-2" id="mwDg"><span class="mw-reflink-text" id="mwDw"><span class="cite-bracket" id="mwEA">[</span>2<span class="cite-bracket" id="mwEQ">]</span></span></a></sup>
+as an efficient means of solving the incompressible <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Navier-Stokes_equation" title="Navier-Stokes equation" class="mw-redirect" id="mwEg">Navier-Stokes equations</a>. The key advantage of the projection method is that the computations of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Flow_velocity" title="Flow velocity" id="mwEw">velocity</a> and the pressure fields are decoupled.</p>
+
+<meta property="mw:PageProp/toc" id="mwFA" data-mw='{"autoGenerated":true}'/></section><section data-mw-section-id="1" id="mwFQ" aria-labelledby="The_algorithm"><div class="mw-heading mw-heading2"><h2 id="The_algorithm">The algorithm</h2></div>
+<p id="mwFg">The algorithm of the projection method is based on the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Helmholtz_decomposition" title="Helmholtz decomposition" id="mwFw">Helmholtz decomposition</a> (sometimes called Helmholtz-Hodge decomposition) of any <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Vector_field" title="Vector field" id="mwGA">vector field</a> into a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Solenoidal_field" title="Solenoidal field" class="mw-redirect" id="mwGQ">solenoidal</a> part and an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Irrotational_field" title="Irrotational field" class="mw-redirect" id="mwGg">irrotational</a> part. Typically, the algorithm consists of two stages. In the first stage, an intermediate velocity that does not satisfy the incompressibility constraint is computed at each time step. In the second, the pressure is used to project the intermediate velocity onto a space of divergence-free velocity field to get the next update of velocity and pressure.</p>
+
+</section><section data-mw-section-id="2" id="mwGw" aria-labelledby="Helmholtz–Hodge_decomposition"><div class="mw-heading mw-heading2"><h2 id="Helmholtz–Hodge_decomposition"><span id="Helmholtz.E2.80.93Hodge_decomposition" typeof="mw:FallbackId"></span>Helmholtz<span typeof="mw:Entity" id="mwHA">–</span>Hodge decomposition</h2></div>
+<span class="mw-empty-elt" about="#mwt8" typeof="mw:Transclusion" id="mwHQ" data-mw='{"parts":[{"template":{"target":{"wt":"main","href":"./Template:Main"},"params":{"1":{"wt":"Helmholtz-Hodge decomposition"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1368532237" typeof="mw:Extension/templatestyles" about="#mwt9" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Hatnote/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .hatnote{font-style:italic}.mw-parser-output div.hatnote{padding-left:1.6em;margin-bottom:0.5em}.mw-parser-output .hatnote i{font-style:normal}.mw-parser-output .hatnote+.mw-empty-elt+.hatnote{margin-top:-0.5em}@media print{body.ns-0 .mw-parser-output .hatnote{display:none!important}}</style></span><div role="note" class="hatnote navigation-not-searchable" about="#mwt8" id="mwHg">Main article: <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Helmholtz-Hodge_decomposition" title="Helmholtz-Hodge decomposition" class="mw-redirect">Helmholtz-Hodge decomposition</a></div>
+<p id="mwHw">The theoretical background of projection type method is the decomposition theorem of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Olga_Aleksandrovna_Ladyzhenskaya" title="Olga Aleksandrovna Ladyzhenskaya" class="mw-redirect" id="mwIA">Ladyzhenskaya</a> sometimes referred to as Helmholtz<span typeof="mw:Entity" id="mwIQ">–</span>Hodge Decomposition or simply as Hodge decomposition. It states that the vector field <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt10" id="mwIg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} }</annotation>
+  </semantics>
+</math></span><img src="img/c817f2baa98f3bb6.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.485ex; height:1.676ex;" alt="{\displaystyle \mathbf {u} }"/></span> defined on a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Simply_connected_space" title="Simply connected space" id="mwIw">simply connected</a> domain can be uniquely decomposed into a divergence-free (<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Solenoidal_vector_field" title="Solenoidal vector field" id="mwJA">solenoidal</a>) part <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt11" id="mwJQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}_{\\text{sol}}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} _{\text{sol}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mtext>sol</mtext>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} _{\text{sol}}}</annotation>
+  </semantics>
+</math></span><img src="img/469637f319999963.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:3.645ex; height:2.009ex;" alt="{\displaystyle \mathbf {u} _{\text{sol}}}"/></span> and an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Conservative_vector_field#Irrotational_vector_fields" title="Conservative vector field" id="mwJg">irrotational</a> part <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt12" id="mwJw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}_{\\text{irrot}}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} _{\text{irrot}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mtext>irrot</mtext>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} _{\text{irrot}}}</annotation>
+  </semantics>
+</math></span><img src="img/90aeab433a316cd6.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:4.926ex; height:2.009ex;" alt="{\displaystyle \mathbf {u} _{\text{irrot}}}"/></span>.
+<sup about="#mwt15" class="mw-ref reference" id="cite_ref-3" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-3"}}'><a href="#cite_note-3" id="mwKA"><span class="mw-reflink-text" id="mwKQ"><span class="cite-bracket" id="mwKg">[</span>3<span class="cite-bracket" id="mwKw">]</span></span></a></sup></p>
+
+<p id="mwLA">Thus, </p>
+<dl id="mwLQ"><dd id="mwLg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt16" id="mwLw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n  \\mathbf{u} = \\mathbf{u}_{\\text{sol}} + \\mathbf{u}_{\\text{irrot}} = \\mathbf{u}_{\\text{sol}} + \\nabla \\phi\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} =\mathbf {u} _{\text{sol}}+\mathbf {u} _{\text{irrot}}=\mathbf {u} _{\text{sol}}+\nabla \phi }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+        <mo>=</mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mtext>sol</mtext>
+          </mrow>
+        </msub>
+        <mo>+</mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mtext>irrot</mtext>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mtext>sol</mtext>
+          </mrow>
+        </msub>
+        <mo>+</mo>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mi>ϕ<!-- ϕ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} =\mathbf {u} _{\text{sol}}+\mathbf {u} _{\text{irrot}}=\mathbf {u} _{\text{sol}}+\nabla \phi }</annotation>
+  </semantics>
+</math></span><img src="img/af1afd375a85eb3c.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:28.9ex; height:2.509ex;" alt="{\displaystyle \mathbf {u} =\mathbf {u} _{\text{sol}}+\mathbf {u} _{\text{irrot}}=\mathbf {u} _{\text{sol}}+\nabla \phi }"/></span></dd></dl>
+
+<p id="mwMA">since <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt17" id="mwMQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\nabla \\times \\nabla \\phi = 0"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \nabla \times \nabla \phi =0}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo>×<!-- × --></mo>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mi>ϕ<!-- ϕ --></mi>
+        <mo>=</mo>
+        <mn>0</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nabla \times \nabla \phi =0}</annotation>
+  </semantics>
+</math></span><img src="img/ea0f479f4b3ff5d9.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:12.358ex; height:2.509ex;" alt="{\displaystyle \nabla \times \nabla \phi =0}"/></span> for some scalar function, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt18" id="mwMg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\,\\phi"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \,\phi }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mspace width="thinmathspace"></mspace>
+        <mi>ϕ<!-- ϕ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \,\phi }</annotation>
+  </semantics>
+</math></span><img src="img/d198d0643202447a.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:1.773ex; height:2.509ex;" alt="{\displaystyle \,\phi }"/></span>. Taking the
+divergence of equation yields</p>
+
+<dl id="mwMw"><dd id="mwNA"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt19" id="mwNQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n  \\nabla\\cdot \\mathbf{u} = \\nabla^2 \\phi \\qquad ( \\text{since,} \\; \\nabla\\cdot \\mathbf{u}_{\\text{sol}} = 0 )\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \nabla \cdot \mathbf {u} =\nabla ^{2}\phi \qquad ({\text{since,}}\;\nabla \cdot \mathbf {u} _{\text{sol}}=0)}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo>⋅<!-- ⋅ --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+        <mo>=</mo>
+        <msup>
+          <mi mathvariant="normal">∇<!-- ∇ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mi>ϕ<!-- ϕ --></mi>
+        <mspace width="2em"></mspace>
+        <mo stretchy="false">(</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mtext>since,</mtext>
+        </mrow>
+        <mspace width="thickmathspace"></mspace>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo>⋅<!-- ⋅ --></mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mtext>sol</mtext>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <mn>0</mn>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nabla \cdot \mathbf {u} =\nabla ^{2}\phi \qquad ({\text{since,}}\;\nabla \cdot \mathbf {u} _{\text{sol}}=0)}</annotation>
+  </semantics>
+</math></span><img src="img/afc9c073e003c41f.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:36.762ex; height:3.176ex;" alt="{\displaystyle \nabla \cdot \mathbf {u} =\nabla ^{2}\phi \qquad ({\text{since,}}\;\nabla \cdot \mathbf {u} _{\text{sol}}=0)}"/></span></dd></dl>
+
+<p id="mwNg">This is a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Poisson_equation" title="Poisson equation" class="mw-redirect" id="mwNw">Poisson equation</a> for the scalar function <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt20" id="mwOA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\,\\phi"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \,\phi }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mspace width="thinmathspace"></mspace>
+        <mi>ϕ<!-- ϕ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \,\phi }</annotation>
+  </semantics>
+</math></span><img src="img/d198d0643202447a.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:1.773ex; height:2.509ex;" alt="{\displaystyle \,\phi }"/></span>. If the vector field <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt21" id="mwOQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} }</annotation>
+  </semantics>
+</math></span><img src="img/c817f2baa98f3bb6.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.485ex; height:1.676ex;" alt="{\displaystyle \mathbf {u} }"/></span> is known, the above equation can be solved for the scalar function <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt22" id="mwOg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\,\\phi"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \,\phi }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mspace width="thinmathspace"></mspace>
+        <mi>ϕ<!-- ϕ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \,\phi }</annotation>
+  </semantics>
+</math></span><img src="img/d198d0643202447a.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:1.773ex; height:2.509ex;" alt="{\displaystyle \,\phi }"/></span> and the divergence-free part of <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt23" id="mwOw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} }</annotation>
+  </semantics>
+</math></span><img src="img/c817f2baa98f3bb6.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.485ex; height:1.676ex;" alt="{\displaystyle \mathbf {u} }"/></span> can be extracted using the relation</p>
+
+<dl id="mwPA"><dd id="mwPQ"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt24" id="mwPg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n  \\mathbf{u}_{\\text{sol}} = \\mathbf{u} - \\nabla \\phi\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} _{\text{sol}}=\mathbf {u} -\nabla \phi }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mtext>sol</mtext>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+        <mo>−<!-- − --></mo>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mi>ϕ<!-- ϕ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} _{\text{sol}}=\mathbf {u} -\nabla \phi }</annotation>
+  </semantics>
+</math></span><img src="img/81da567fefd7f845.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:14.39ex; height:2.509ex;" alt="{\displaystyle \mathbf {u} _{\text{sol}}=\mathbf {u} -\nabla \phi }"/></span></dd></dl>
+
+<p id="mwPw">This is the essence of solenoidal projection method for solving incompressible
+Navier<span typeof="mw:Entity" id="mwQA">–</span>Stokes equations.</p>
+
+</section><section data-mw-section-id="3" id="mwQQ" aria-labelledby="Chorin's_projection_method"><div class="mw-heading mw-heading2"><h2 id="Chorin's_projection_method"><span id="Chorin.27s_projection_method" typeof="mw:FallbackId"></span>Chorin's projection method</h2></div>
+<p id="mwQg">The incompressible Navier-Stokes equation (<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Differential_form" title="Differential form" id="mwQw">differential form</a> of momentum equation) may be written as</p>
+<dl id="mwRA"><dd id="mwRQ"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt25" id="mwRg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n  \\frac {\\partial \\mathbf{u}} {\\partial t} + (\\mathbf{u}\\cdot\\nabla)\\mathbf{u} = - \\frac {1}{\\rho} \\nabla p + \\nu \\nabla^2 \\mathbf{u}\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\frac {\partial \mathbf {u} }{\partial t}}+(\mathbf {u} \cdot \nabla )\mathbf {u} =-{\frac {1}{\rho }}\nabla p+\nu \nabla ^{2}\mathbf {u} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi mathvariant="bold">u</mi>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mo stretchy="false">(</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+        <mo>⋅<!-- ⋅ --></mo>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo stretchy="false">)</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+        <mo>=</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mn>1</mn>
+            <mi>ρ<!-- ρ --></mi>
+          </mfrac>
+        </mrow>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mi>p</mi>
+        <mo>+</mo>
+        <mi>ν<!-- ν --></mi>
+        <msup>
+          <mi mathvariant="normal">∇<!-- ∇ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial \mathbf {u} }{\partial t}}+(\mathbf {u} \cdot \nabla )\mathbf {u} =-{\frac {1}{\rho }}\nabla p+\nu \nabla ^{2}\mathbf {u} }</annotation>
+  </semantics>
+</math></span><img src="img/abeeb913c89ac6eb.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; width:33.473ex; height:5.843ex;" alt="{\displaystyle {\frac {\partial \mathbf {u} }{\partial t}}+(\mathbf {u} \cdot \nabla )\mathbf {u} =-{\frac {1}{\rho }}\nabla p+\nu \nabla ^{2}\mathbf {u} }"/></span></dd></dl>
+
+<p id="mwRw">In <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Alexandre_Chorin" title="Alexandre Chorin" id="mwSA">Chorin</a>'s original version of the projection method, one first computes an intermediate velocity, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt26" id="mwSQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}^*"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} ^{*}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>∗<!-- ∗ --></mo>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} ^{*}}</annotation>
+  </semantics>
+</math></span><img src="img/cf024221defcb613.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.54ex; height:2.343ex;" alt="{\displaystyle \mathbf {u} ^{*}}"/></span>, explicitly using the momentum equation by ignoring the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Pressure_gradient" title="Pressure gradient" id="mwSg">pressure gradient</a> term:</p>
+
+<dl id="mwSw"><dd id="mwTA"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt27" id="mwTQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n  \\quad (1) \\qquad \\frac {\\mathbf{u}^* - \\mathbf{u}^n} {\\Delta t} = -(\\mathbf{u}^n \\cdot\\nabla) \\mathbf{u}^n + \\nu \\nabla^2 \n  \\mathbf{u}^n\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \quad (1)\qquad {\frac {\mathbf {u} ^{*}-\mathbf {u} ^{n}}{\Delta t}}=-(\mathbf {u} ^{n}\cdot \nabla )\mathbf {u} ^{n}+\nu \nabla ^{2}\mathbf {u} ^{n}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mspace width="1em"></mspace>
+        <mo stretchy="false">(</mo>
+        <mn>1</mn>
+        <mo stretchy="false">)</mo>
+        <mspace width="2em"></mspace>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <msup>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi mathvariant="bold">u</mi>
+                </mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mo>∗<!-- ∗ --></mo>
+                </mrow>
+              </msup>
+              <mo>−<!-- − --></mo>
+              <msup>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi mathvariant="bold">u</mi>
+                </mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>n</mi>
+                </mrow>
+              </msup>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mo>−<!-- − --></mo>
+        <mo stretchy="false">(</mo>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msup>
+        <mo>⋅<!-- ⋅ --></mo>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo stretchy="false">)</mo>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msup>
+        <mo>+</mo>
+        <mi>ν<!-- ν --></mi>
+        <msup>
+          <mi mathvariant="normal">∇<!-- ∇ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \quad (1)\qquad {\frac {\mathbf {u} ^{*}-\mathbf {u} ^{n}}{\Delta t}}=-(\mathbf {u} ^{n}\cdot \nabla )\mathbf {u} ^{n}+\nu \nabla ^{2}\mathbf {u} ^{n}}</annotation>
+  </semantics>
+</math></span><img src="img/8de7c0a812c637d2.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:44.364ex; height:5.509ex;" alt="{\displaystyle \quad (1)\qquad {\frac {\mathbf {u} ^{*}-\mathbf {u} ^{n}}{\Delta t}}=-(\mathbf {u} ^{n}\cdot \nabla )\mathbf {u} ^{n}+\nu \nabla ^{2}\mathbf {u} ^{n}}"/></span></dd></dl>
+
+<p id="mwTg">where <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt28" id="mwTw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}^n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} ^{n}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} ^{n}}</annotation>
+  </semantics>
+</math></span><img src="img/91b8c942f5e693b4.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.704ex; height:2.343ex;" alt="{\displaystyle \mathbf {u} ^{n}}"/></span> is the velocity at <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt29" id="mwUA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\,n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \,n}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mspace width="thinmathspace"></mspace>
+        <mi>n</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \,n}</annotation>
+  </semantics>
+</math></span><img src="img/fe937a091775ac78.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.782ex; height:1.676ex;" alt="{\displaystyle \,n}"/></span><sup id="mwUQ">th</sup> time step. In the second half of the algorithm, the <i id="mwUg">projection</i> step, we correct the intermediate velocity to obtain the final solution of the time step <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt30" id="mwUw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}^{n+1}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} ^{n+1}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} ^{n+1}}</annotation>
+  </semantics>
+</math></span><img src="img/4830b322749a1f40.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:4.804ex; height:2.676ex;" alt="{\displaystyle \mathbf {u} ^{n+1}}"/></span>:</p>
+
+<dl id="mwVA"><dd id="mwVQ"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt31" id="mwVg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n  \\quad (2) \\qquad \\mathbf{u}^{n+1} = \\mathbf{u}^* - \\frac {\\Delta t}{\\rho} \\, \\nabla p ^{n+1}\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \quad (2)\qquad \mathbf {u} ^{n+1}=\mathbf {u} ^{*}-{\frac {\Delta t}{\rho }}\,\nabla p^{n+1}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mspace width="1em"></mspace>
+        <mo stretchy="false">(</mo>
+        <mn>2</mn>
+        <mo stretchy="false">)</mo>
+        <mspace width="2em"></mspace>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msup>
+        <mo>=</mo>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>∗<!-- ∗ --></mo>
+          </mrow>
+        </msup>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mi>ρ<!-- ρ --></mi>
+          </mfrac>
+        </mrow>
+        <mspace width="thinmathspace"></mspace>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <msup>
+          <mi>p</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \quad (2)\qquad \mathbf {u} ^{n+1}=\mathbf {u} ^{*}-{\frac {\Delta t}{\rho }}\,\nabla p^{n+1}}</annotation>
+  </semantics>
+</math></span><img src="img/3fe0c18fb854a9f2.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; width:33.645ex; height:5.843ex;" alt="{\displaystyle \quad (2)\qquad \mathbf {u} ^{n+1}=\mathbf {u} ^{*}-{\frac {\Delta t}{\rho }}\,\nabla p^{n+1}}"/></span></dd></dl>
+
+<p id="mwVw">One can rewrite this equation in the form of a time step as</p>
+
+<dl id="mwWA"><dd id="mwWQ"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt32" id="mwWg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n\n  \\frac {\\mathbf{u}^{n+1} - \\mathbf{u}^*} {\\Delta t} = - \\frac {1}{\\rho} \\, \\nabla p ^{n+1}\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\frac {\mathbf {u} ^{n+1}-\mathbf {u} ^{*}}{\Delta t}}=-{\frac {1}{\rho }}\,\nabla p^{n+1}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <msup>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi mathvariant="bold">u</mi>
+                </mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>n</mi>
+                  <mo>+</mo>
+                  <mn>1</mn>
+                </mrow>
+              </msup>
+              <mo>−<!-- − --></mo>
+              <msup>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi mathvariant="bold">u</mi>
+                </mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mo>∗<!-- ∗ --></mo>
+                </mrow>
+              </msup>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mn>1</mn>
+            <mi>ρ<!-- ρ --></mi>
+          </mfrac>
+        </mrow>
+        <mspace width="thinmathspace"></mspace>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <msup>
+          <mi>p</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\mathbf {u} ^{n+1}-\mathbf {u} ^{*}}{\Delta t}}=-{\frac {1}{\rho }}\,\nabla p^{n+1}}</annotation>
+  </semantics>
+</math></span><img src="img/99db36c873a1af66.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; width:24.776ex; height:6.176ex;" alt="{\displaystyle {\frac {\mathbf {u} ^{n+1}-\mathbf {u} ^{*}}{\Delta t}}=-{\frac {1}{\rho }}\,\nabla p^{n+1}}"/></span></dd></dl>
+
+<p id="mwWw">to make clear that the algorithm is really just an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Operator_splitting" title="Operator splitting" class="mw-redirect" id="mwXA">operator splitting</a> approach in which one considers the viscous forces (in the first half step) and the pressure forces (in the second half step) separately.</p>
+
+<p id="mwXQ">Computing the right-hand side of the second half step requires knowledge of the pressure, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt33" id="mwXg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\,p"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \,p}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mspace width="thinmathspace"></mspace>
+        <mi>p</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \,p}</annotation>
+  </semantics>
+</math></span><img src="img/270884c0565ffb49.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:1.557ex; height:2.009ex;" alt="{\displaystyle \,p}"/></span>, at the<span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt34" id="mwXw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\,(n+1)"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \,(n+1)}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mspace width="thinmathspace"></mspace>
+        <mo stretchy="false">(</mo>
+        <mi>n</mi>
+        <mo>+</mo>
+        <mn>1</mn>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \,(n+1)}</annotation>
+  </semantics>
+</math></span><img src="img/5a5f1910ecec9a85.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:7.594ex; height:2.843ex;" alt="{\displaystyle \,(n+1)}"/></span> time level. This is obtained by taking the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Divergence" title="Divergence" id="mwYA">divergence</a> and requiring that <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt35" id="mwYQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\nabla\\cdot \\mathbf{u}^{n+1} = 0"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \nabla \cdot \mathbf {u} ^{n+1}=0}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo>⋅<!-- ⋅ --></mo>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msup>
+        <mo>=</mo>
+        <mn>0</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nabla \cdot \mathbf {u} ^{n+1}=0}</annotation>
+  </semantics>
+</math></span><img src="img/305ea5126b0d992a.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:12.68ex; height:2.676ex;" alt="{\displaystyle \nabla \cdot \mathbf {u} ^{n+1}=0}"/></span>, which is the divergence (continuity) condition, thereby deriving the following Poisson equation for <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt36" id="mwYg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\,p^{n+1}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \,p^{n+1}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mspace width="thinmathspace"></mspace>
+        <msup>
+          <mi>p</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \,p^{n+1}}</annotation>
+  </semantics>
+</math></span><img src="img/d9d2f88873070538.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:4.876ex; height:3.009ex;" alt="{\displaystyle \,p^{n+1}}"/></span>,</p>
+<dl id="mwYw"><dd id="mwZA"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt37" id="mwZQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n  \\nabla ^2 p^{n+1} = \\frac {\\rho} {\\Delta t} \\, \\nabla\\cdot \\mathbf{u}^*\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \nabla ^{2}p^{n+1}={\frac {\rho }{\Delta t}}\,\nabla \cdot \mathbf {u} ^{*}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mi mathvariant="normal">∇<!-- ∇ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <msup>
+          <mi>p</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msup>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mi>ρ<!-- ρ --></mi>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mspace width="thinmathspace"></mspace>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo>⋅<!-- ⋅ --></mo>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>∗<!-- ∗ --></mo>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nabla ^{2}p^{n+1}={\frac {\rho }{\Delta t}}\,\nabla \cdot \mathbf {u} ^{*}}</annotation>
+  </semantics>
+</math></span><img src="img/e0a51846b10fa18f.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:20.73ex; height:5.009ex;" alt="{\displaystyle \nabla ^{2}p^{n+1}={\frac {\rho }{\Delta t}}\,\nabla \cdot \mathbf {u} ^{*}}"/></span></dd></dl>
+<p id="mwZg">It is instructive to note that the equation written as</p>
+<dl id="mwZw"><dd id="mwaA"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt38" id="mwaQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n  \\mathbf{u}^* = \\mathbf{u}^{n+1} + \\frac {\\Delta t}{\\rho} \\, \\nabla p ^{n+1}\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} ^{*}=\mathbf {u} ^{n+1}+{\frac {\Delta t}{\rho }}\,\nabla p^{n+1}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>∗<!-- ∗ --></mo>
+          </mrow>
+        </msup>
+        <mo>=</mo>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msup>
+        <mo>+</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mi>ρ<!-- ρ --></mi>
+          </mfrac>
+        </mrow>
+        <mspace width="thinmathspace"></mspace>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <msup>
+          <mi>p</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} ^{*}=\mathbf {u} ^{n+1}+{\frac {\Delta t}{\rho }}\,\nabla p^{n+1}}</annotation>
+  </semantics>
+</math></span><img src="img/86dc142a041bc23d.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; width:23.706ex; height:5.843ex;" alt="{\displaystyle \mathbf {u} ^{*}=\mathbf {u} ^{n+1}+{\frac {\Delta t}{\rho }}\,\nabla p^{n+1}}"/></span></dd></dl>
+<p id="mwag">is the standard Hodge decomposition if <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Boundary_value_problem" title="Boundary value problem" id="mwaw">boundary condition</a> for <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt39" id="mwbA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\,p"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \,p}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mspace width="thinmathspace"></mspace>
+        <mi>p</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \,p}</annotation>
+  </semantics>
+</math></span><img src="img/270884c0565ffb49.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:1.557ex; height:2.009ex;" alt="{\displaystyle \,p}"/></span> on the domain boundary, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt40" id="mwbQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\partial \\Omega"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \partial \Omega }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">∂<!-- ∂ --></mi>
+        <mi mathvariant="normal">Ω<!-- Ω --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \partial \Omega }</annotation>
+  </semantics>
+</math></span><img src="img/ba1b0a328bb0b6e9.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.996ex; height:2.176ex;" alt="{\displaystyle \partial \Omega }"/></span> are <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt41" id="mwbg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\nabla p^{n+1}\\cdot \\mathbf{n} = 0"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \nabla p^{n+1}\cdot \mathbf {n} =0}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <msup>
+          <mi>p</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msup>
+        <mo>⋅<!-- ⋅ --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">n</mi>
+        </mrow>
+        <mo>=</mo>
+        <mn>0</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nabla p^{n+1}\cdot \mathbf {n} =0}</annotation>
+  </semantics>
+</math></span><img src="img/bf1d74387f4d6904.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:13.85ex; height:3.009ex;" alt="{\displaystyle \nabla p^{n+1}\cdot \mathbf {n} =0}"/></span>. In practice, this condition is responsible for the errors this method shows close to the boundary of the domain since the real pressure (i.e., the pressure in the exact solution of the Navier-Stokes equations) does not satisfy such boundary conditions.</p>
+
+<p id="mwbw">For the explicit method, the boundary condition for <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt42" id="mwcA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}^*"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} ^{*}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>∗<!-- ∗ --></mo>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} ^{*}}</annotation>
+  </semantics>
+</math></span><img src="img/cf024221defcb613.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.54ex; height:2.343ex;" alt="{\displaystyle \mathbf {u} ^{*}}"/></span> in equation (1) is natural. If <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt43" id="mwcQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}\\cdot \\mathbf{n} = 0"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} \cdot \mathbf {n} =0}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+        <mo>⋅<!-- ⋅ --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">n</mi>
+        </mrow>
+        <mo>=</mo>
+        <mn>0</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} \cdot \mathbf {n} =0}</annotation>
+  </semantics>
+</math></span><img src="img/fa862a43204e6770.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:8.911ex; height:2.176ex;" alt="{\displaystyle \mathbf {u} \cdot \mathbf {n} =0}"/></span> on <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt44" id="mwcg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\partial \\Omega"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \partial \Omega }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">∂<!-- ∂ --></mi>
+        <mi mathvariant="normal">Ω<!-- Ω --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \partial \Omega }</annotation>
+  </semantics>
+</math></span><img src="img/ba1b0a328bb0b6e9.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:2.996ex; height:2.176ex;" alt="{\displaystyle \partial \Omega }"/></span>, is prescribed, then the space of divergence-free vector fields will be orthogonal to the space of irrotational vector fields, and from equation (2) one has</p>
+<dl id="mwcw"><dd id="mwdA"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt45" id="mwdQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n  \\frac {\\partial p^{n+1}} {\\partial n} = 0   \\qquad \\text{on} \\quad \\partial \\Omega\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\frac {\partial p^{n+1}}{\partial n}}=0\qquad {\text{on}}\quad \partial \Omega }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msup>
+                <mi>p</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>n</mi>
+                  <mo>+</mo>
+                  <mn>1</mn>
+                </mrow>
+              </msup>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>n</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mn>0</mn>
+        <mspace width="2em"></mspace>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mtext>on</mtext>
+        </mrow>
+        <mspace width="1em"></mspace>
+        <mi mathvariant="normal">∂<!-- ∂ --></mi>
+        <mi mathvariant="normal">Ω<!-- Ω --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial p^{n+1}}{\partial n}}=0\qquad {\text{on}}\quad \partial \Omega }</annotation>
+  </semantics>
+</math></span><img src="img/313239b32896f567.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:23.322ex; height:5.843ex;" alt="{\displaystyle {\frac {\partial p^{n+1}}{\partial n}}=0\qquad {\text{on}}\quad \partial \Omega }"/></span></dd></dl>
+<p id="mwdg">The explicit treatment of the boundary condition may be circumvented by using a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Staggered_grid" title="Staggered grid" class="mw-redirect" id="mwdw">staggered grid</a> and requiring that <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt46" id="mweA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\nabla\\cdot \\mathbf{u}^{n+1}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \nabla \cdot \mathbf {u} ^{n+1}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo>⋅<!-- ⋅ --></mo>
+        <msup>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nabla \cdot \mathbf {u} ^{n+1}}</annotation>
+  </semantics>
+</math></span><img src="img/52f757d436f32b55.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:8.419ex; height:2.676ex;" alt="{\displaystyle \nabla \cdot \mathbf {u} ^{n+1}}"/></span> vanish at the pressure nodes that are adjacent to the boundaries.</p>
+
+<p id="mweQ">A distinguishing feature of Chorin's projection method is that the velocity field is forced to satisfy a discrete continuity constraint at the end of each time step.</p>
+
+</section><section data-mw-section-id="4" id="mweg" aria-labelledby="General_method"><div class="mw-heading mw-heading2"><h2 id="General_method">General method</h2></div>
+
+<p id="mwew">Typically the projection method operates as a two-stage fractional step scheme, a method which uses multiple calculation steps for each numerical time-step. In many projection algorithms, the steps are split as follows:</p>
+
+<ol id="mwfA"><li id="mwfQ">First the system is progressed in time to a mid-time-step position, solving the above transport equations for mass and momentum using a suitable <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Advection" title="Advection" id="mwfg">advection</a> method. This is denoted the <i id="mwfw">predictor</i> step.</li>
+<li id="mwgA">At this point an initial projection may be implemented such that the mid-time-step velocity field is enforced as divergence free.</li>
+<li id="mwgQ">The <i id="mwgg">corrector</i> part of the algorithm is then progressed. These use the time-centred estimates of the velocity, density, etc. to form final time-step state.</li>
+<li id="mwgw">A final projection is then applied to enforce the divergence restraint on the velocity field. The system has now been fully updated to the new time.</li></ol>
+
+</section><section data-mw-section-id="5" id="mwhA" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<span class="mw-empty-elt" about="#mwt47" typeof="mw:Transclusion" id="mwhQ" data-mw='{"parts":[{"template":{"target":{"wt":"reflist","href":"./Template:Reflist"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1327269900" typeof="mw:Extension/templatestyles" about="#mwt48" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt47" id="mwhg">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt49" id="mwhw" data-mw='{"name":"references","attrs":{"group":"","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" id="mwiA"><li about="#cite_note-1" id="cite_note-1" data-mw-footnote-number="1"><span class="mw-cite-backlink" id="mwiQ"><a href="#cite_ref-1" rel="mw:referencedBy" id="mwig"><span class="mw-linkback-text" id="mwiw">↑</span></a></span> <span id="mw-reference-text-cite_note-1" class="mw-reference-text reference-text">
+<style data-mw-deduplicate="TemplateStyles:r1333433106" typeof="mw:Extension/templatestyles mw:Transclusion" about="#mwt2" id="mwjA" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"Citation \n ","href":"./Template:Citation"},"params":{"surname1":{"wt":"Chorin"},"given1":{"wt":"A. J."},"title":{"wt":"The numerical solution of the Navier-Stokes equations for an incompressible fluid"},"journal":{"wt":"Bull. Am. Math. Soc."},"volume":{"wt":"73"},"year":{"wt":"1967"},"issue":{"wt":"6"},"pages":{"wt":"928&amp;ndash;931"},"doi":{"wt":"10.1090/S0002-9904-1967-11853-6"},"url":{"wt":"http://math.berkeley.edu/~chorin/chorin67.pdf"}},"i":0}}]}'>.mw-parser-output cite.citation{font-style:inherit;word-wrap:break-word}.mw-parser-output .citation q{quotes:"\"""\"""'""'"}.mw-parser-output .citation:target{background-color:rgba(0,127,255,0.133)}.mw-parser-output .id-lock-free.id-lock-free a{background:url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-limited.id-lock-limited a,.mw-parser-output .id-lock-registration.id-lock-registration a{background:url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-subscription.id-lock-subscription a{background:url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .cs1-ws-icon a{background:url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")right 0.1em center/12px no-repeat}body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-free a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-limited a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-registration a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-subscription a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .cs1-ws-icon a{background-size:contain;padding:0 1em 0 0}.mw-parser-output .cs1-code{color:inherit;background:inherit;border:none;padding:inherit}.mw-parser-output .cs1-hidden-error{display:none;color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-visible-error{color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-maint{display:none;color:#085;margin-left:0.3em}.mw-parser-output .cs1-kern-left{padding-left:0.2em}.mw-parser-output .cs1-kern-right{padding-right:0.2em}.mw-parser-output .citation .mw-selflink{font-weight:inherit}@media screen{.mw-parser-output .cs1-format{font-size:95%}html.skin-theme-clientpref-night .mw-parser-output .cs1-maint{color:#18911f}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .cs1-maint{color:#18911f}}</style><cite id="CITEREFChorin1967" class="citation cs2" about="#mwt2">Chorin, A. J. (1967), <a rel="mw:ExtLink nofollow" href="http://math.berkeley.edu/~chorin/chorin67.pdf" class="external text" id="mwjQ">"The numerical solution of the Navier-Stokes equations for an incompressible fluid"</a> <span class="cs1-format" id="mwjg">(PDF)</span>, <i id="mwjw">Bull. Am. Math. Soc.</i>, <b id="mwkA">73</b> (6): <span class="nowrap" id="mwkQ">928–</span>931, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mwkg">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1090%2FS0002-9904-1967-11853-6" class="external text" id="mwkw">10.1090/S0002-9904-1967-11853-6</a></cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Bull.+Am.+Math.+Soc.&amp;rft.atitle=The+numerical+solution+of+the+Navier-Stokes+equations+for+an+incompressible+fluid&amp;rft.volume=73&amp;rft.issue=6&amp;rft.pages=928-931&amp;rft.date=1967&amp;rft_id=info%3Adoi%2F10.1090%2FS0002-9904-1967-11853-6&amp;rft.aulast=Chorin&amp;rft.aufirst=A.+J.&amp;rft_id=http%3A%2F%2Fmath.berkeley.edu%2F~chorin%2Fchorin67.pdf&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AProjection+method+%28fluid+dynamics%29" class="Z3988" about="#mwt2" id="mwlA"></span></span></li>
+<li about="#cite_note-2" id="cite_note-2" data-mw-footnote-number="2"><span class="mw-cite-backlink" id="mwlQ"><a href="#cite_ref-2" rel="mw:referencedBy" id="mwlg"><span class="mw-linkback-text" id="mwlw">↑</span></a></span> <span id="mw-reference-text-cite_note-2" class="mw-reference-text reference-text">
+<link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt5" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwmA" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"Citation \n ","href":"./Template:Citation"},"params":{"surname1":{"wt":"Chorin"},"given1":{"wt":"A. J."},"title":{"wt":"Numerical Solution of the Navier-Stokes Equations"},"journal":{"wt":"Math. Comp."},"volume":{"wt":"22"},"year":{"wt":"1968"},"issue":{"wt":"104"},"pages":{"wt":"745&amp;ndash;762"},"url":{"wt":""},"doi":{"wt":"10.1090/s0025-5718-1968-0242392-2"},"doi-access":{"wt":"free"}},"i":0}}]}'/><cite id="CITEREFChorin1968" class="citation cs2" about="#mwt5">Chorin, A. J. (1968), "Numerical Solution of the Navier-Stokes Equations", <i id="mwmQ">Math. Comp.</i>, <b id="mwmg">22</b> (104): <span class="nowrap" id="mwmw">745–</span>762, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mwnA">doi</a>:<span class="id-lock-free" title="Freely accessible" id="mwnQ"><a rel="mw:ExtLink nofollow" href="https://doi.org/10.1090%2Fs0025-5718-1968-0242392-2" class="external text" id="mwng">10.1090/s0025-5718-1968-0242392-2</a></span></cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Math.+Comp.&amp;rft.atitle=Numerical+Solution+of+the+Navier-Stokes+Equations&amp;rft.volume=22&amp;rft.issue=104&amp;rft.pages=745-762&amp;rft.date=1968&amp;rft_id=info%3Adoi%2F10.1090%2Fs0025-5718-1968-0242392-2&amp;rft.aulast=Chorin&amp;rft.aufirst=A.+J.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AProjection+method+%28fluid+dynamics%29" class="Z3988" about="#mwt5" id="mwnw"></span></span></li>
+<li about="#cite_note-3" id="cite_note-3" data-mw-footnote-number="3"><span class="mw-cite-backlink" id="mwoA"><a href="#cite_ref-3" rel="mw:referencedBy" id="mwoQ"><span class="mw-linkback-text" id="mwog">↑</span></a></span> <span id="mw-reference-text-cite_note-3" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt13" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwow" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite book ","href":"./Template:Cite_book"},"params":{"title":{"wt":"A Mathematical Introduction to Fluid Mechanics"},"author1":{"wt":"Chorin, A. J."},"author2":{"wt":"J. E. Marsden"},"edition":{"wt":"3rd"},"publisher":{"wt":"[[Springer Science+Business Media|Springer-Verlag]]"},"year":{"wt":"1993"},"isbn":{"wt":"0-387-97918-2"}},"i":0}}]}'/><cite id="CITEREFChorin,_A._J.J._E._Marsden1993" class="citation book cs1" about="#mwt13">Chorin, A. J.; J. E. Marsden (1993). <i id="mwpA">A Mathematical Introduction to Fluid Mechanics</i> (3rd<span typeof="mw:Entity" id="mwpQ"> </span>ed.). <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Springer_Science+Business_Media" title="Springer Science+Business Media" id="mwpg">Springer-Verlag</a>. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect" id="mwpw">ISBN</a><span typeof="mw:Entity" id="mwqA"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/0-387-97918-2" title="Special:BookSources/0-387-97918-2" id="mwqQ"><bdi id="mwqg">0-387-97918-2</bdi></a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=A+Mathematical+Introduction+to+Fluid+Mechanics&amp;rft.edition=3rd&amp;rft.pub=Springer-Verlag&amp;rft.date=1993&amp;rft.isbn=0-387-97918-2&amp;rft.au=Chorin%2C+A.+J.&amp;rft.au=J.+E.+Marsden&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AProjection+method+%28fluid+dynamics%29" class="Z3988" about="#mwt13" id="mwqw"></span></span></li>
+</ol></div></div>
+
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Computational_fluid_dynamics" id="mwrA"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Mathematical_physics" id="mwrQ"/></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐web.eqiad.main‐6578db5795‐lp6qv
+Cached time: 20260902184535
+Cache expiry: 2592000
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: false
+Complications: [vary‐revision‐sha1, show‐toc, use‐parsoid]
+CPU time usage: 0.520 seconds
+Real time usage: 1.535 seconds
+Preprocessor visited node count: 458/1000000
+Revision size: 8091/2097152 bytes
+Post‐expand include size: 7122/2097152 bytes
+Template argument size: 894/2097152 bytes
+Highest expansion depth: 8/100
+Expensive parser function count: 2/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 9875/5000000 bytes
+Lua time usage: 0.095/10.000 seconds
+Lua memory usage: 4130183/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00% 1396.491      1 -total
+  5.58%   77.890      1 Template:Short_description
+  4.71%   65.816      2 Template:Citation
+  3.33%   46.492      2 Template:Pagetype
+  1.33%   18.631      3 Template:Main_other
+  1.17%   16.281      1 Template:SDcat
+  1.03%   14.434      1 Template:Main
+  0.79%   10.973      1 Template:Cite_book
+  0.22%    3.038      1 Template:Reflist
+  0.17%    2.339      1 Template:Short_description/lowercasecheck
+-->
+
+<!-- Render ID 7b8df86b-a6fe-11f1-827d-45c4a158c07b -->
+
+<!-- Saved in parser cache with key enwiki:parsoid-pcache:20542241:|#|:idhash:useParsoid=1 and timestamp 20260902184535 and revision id 1345823771. Rendering was triggered because: page_view
+ -->
+
+<!-- Parsoid 0.24.0.0-alpha21 -->
+</div><!--
+Post‐processing cache key enwiki:postproc‐parsoid‐pcache:20542241:|#|:idhash:enableSectionEditLinks=0!injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1!visibleLinks=wtsingle, generated at 20260904070606
+-->
+</div>
+<div class="footbanner">内容来源：英文 Wikipedia《Projection method (fluid dynamics)》（CC BY-SA 4.0）· 镜像生成日期 2026-09-04 · <a href="../index.html">返回课程网页</a></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advection · Wikipedia 镜像 · AI 驱动的计算流体力学</title>
+<style>
+:root{--navy:#3A0073;--blue:#4D0099}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#22303f;font:16px/1.8 "LXGW WenKai","Noto Sans SC","Microsoft YaHei",Georgia,serif}
+a{color:var(--blue)}
+.topbar{background:var(--navy);color:#fff;font-size:.85rem;padding:8px 16px;text-align:center}
+.topbar a{color:#d9c8f0}
+.wrap{max-width:920px;margin:0 auto;padding:22px 22px 40px}
+.banner{background:#fff8e1;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:.9rem;color:#5c4a1e;margin-bottom:22px;line-height:1.7}
+.banner .en{color:#8a7a4a;font-style:italic;font-size:.85em}
+.content{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:28px 34px;box-shadow:0 2px 8px rgba(58,0,115,.06);overflow-wrap:break-word}
+.content h1{font-size:1.7rem;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:.4rem;margin-bottom:1rem}
+.content h2{font-size:1.3rem;color:var(--navy);margin-top:1.6rem;border-bottom:1px solid #dde;padding-bottom:.2rem}
+.content h3{font-size:1.1rem;color:#33475e;margin-top:1.3rem}
+.content p{margin:.8rem 0}
+.content img{max-width:100%;height:auto}
+.content table{border-collapse:collapse;margin:1rem 0;max-width:100%}
+.content table td,.content table th{border:1px solid #cdd5e0;padding:6px 10px;vertical-align:top}
+.content .infobox{float:right;clear:right;margin:0 0 16px 18px;border:1px solid #cdd5e0;background:#f8f9fa;font-size:.85rem;max-width:320px}
+.content .infobox img{max-width:240px;height:auto}
+.content .thumb{float:right;clear:right;margin:6px 0 12px 18px;background:#f8f9fa;border:1px solid #cdd5e0;padding:4px}
+.content .thumb img{display:block;max-width:280px}
+.content .thumbcaption,.content .gallerytext{font-size:.8rem;color:#666;padding:3px 2px}
+.content .hatnote,.content .rellink,.content .dablink{font-style:italic;color:#666;font-size:.92em}
+.content .toc,.content #toc{background:#f8f9fa;border:1px solid #d8dde5;border-radius:8px;padding:10px 18px;display:table;font-size:.9rem}
+.content blockquote{border-left:3px solid #dde;padding-left:12px;color:#444;margin:.8rem 0}
+.content sup.reference{font-size:.72rem}
+.content .navbox{font-size:.82rem}
+.footbanner{margin-top:24px;font-size:.82rem;color:#666;text-align:center;line-height:1.7}
+@media (max-width:640px){.wrap{padding:12px}.content{padding:18px 16px}.content .infobox,.content .thumb{float:none;margin:12px auto;display:table}}
+</style>
+</head>
+<body>
+<div class="topbar">AI 驱动的计算流体力学 · 课程资料镜像&nbsp;&nbsp;<a href="../index.html">课程首页</a> · <a href="https://en.wikipedia.org/wiki/Advection" target="_blank" rel="noopener">Wikipedia 原始條目</a></div>
+<div class="wrap">
+<div class="banner" lang="zh-CN">
+<strong>本页内容取自英文 Wikipedia《Advection》条目</strong>（快照日期 2026-09-04），原作者为 Wikipedia 贡献者，
+内容以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授权分享，
+作者名单见<a href="https://en.wikipedia.org/w/index.php?title=Advection&action=history" target="_blank" rel="noopener">条目修订历史</a>。本镜像页仅供本课程教学使用，同样以 CC BY-SA 4.0 提供。
+如需引用，请遵循授权条款并优先核对<a href="https://en.wikipedia.org/wiki/Advection" target="_blank" rel="noopener">原始条目</a>的最新版本。<br>
+<span class="en">Content mirrored from English Wikipedia (“Advection”), © its contributors, licensed under CC BY-SA 4.0. See the original article and its history for authorship.</span>
+</div>
+<div class="content" id="mw-content-text">
+<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha21" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="shortdescription nomobile noexcerpt noprint searchaux" style="display:none" about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw='{"parts":[{"template":{"target":{"wt":"Short description","href":"./Template:Short_description"},"params":{"1":{"wt":"Transport of a substance by bulk motion"}},"i":0}}]}'>Transport of a substance by bulk motion</div><span class="mw-empty-elt" about="#mwt1"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_with_short_description"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Short_description_matches_Wikidata"/></span>
+<span class="mw-empty-elt" about="#mwt2" typeof="mw:Transclusion" id="mwAw" data-mw='{"parts":[{"template":{"target":{"wt":"More citations needed","href":"./Template:More_citations_needed"},"params":{"date":{"wt":"May 2022"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1364180890" typeof="mw:Extension/templatestyles" about="#mwt3" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Message box/ambox.css"},"body":{"extsrc":""}}'>.mw-parser-output .ambox{border:1px solid #a2a9b1;border-left:10px solid #36c;background-color:#fbfbfb;box-sizing:border-box}.mw-parser-output .ambox+.mw-empty-elt+.ambox,.mw-parser-output .ambox+.mw-empty-elt+.mw-empty-elt+.ambox,.mw-parser-output .ambox+.mw-empty-elt+.mw-empty-elt+.mw-empty-elt+.ambox{margin-top:-1px}html body.mediawiki .mw-parser-output .ambox.mbox-small-left{margin:4px 1em 4px 0;overflow:hidden;width:238px;border-collapse:collapse;font-size:88%;line-height:1.25em}.mw-parser-output .ambox-speedy{border-left:10px solid #b32424;background-color:#fee7e6}.mw-parser-output .ambox-delete{border-left:10px solid #b32424}.mw-parser-output .ambox-content{border-left:10px solid #f28500}.mw-parser-output .ambox-style{border-left:10px solid #fc3}.mw-parser-output .ambox-move{border-left:10px solid #9932cc}.mw-parser-output .ambox-protection{border-left:10px solid #a2a9b1}.mw-parser-output .ambox .mbox-text{border:none;padding:0.25em 0.5em;width:100%}.mw-parser-output .ambox .mbox-image{border:none;padding:2px 0 2px 0.5em;text-align:center}.mw-parser-output .ambox .mbox-imageright{border:none;padding:2px 0.5em 2px 0;text-align:center}.mw-parser-output .ambox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ambox .mbox-image-div{width:52px}@media(min-width:720px){.mw-parser-output .ambox{margin:0 10%}}@media print{body.ns-0 .mw-parser-output .ambox{display:none!important}}</style></span><table class="box-More_citations_needed plainlinks metadata ambox ambox-content ambox-Refimprove" role="presentation" about="#mwt2"><tbody><tr><td class="mbox-image"><div class="mbox-image-div"><span typeof="mw:File"><a href="https://en.wikipedia.org/wiki/File:Question_book-new.svg" class="mw-file-description"></a></span></div></td><td class="mbox-text"><div class="mbox-text-span">This article <b>needs <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Verifiability" title="Wikipedia:Verifiability">more citations</a></b>.<span class="hide-when-compact"> Please help <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:EditPage/Advection" title="Special:EditPage/Advection">improve this article</a> by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Referencing_for_beginners" title="Help:Referencing for beginners">adding citations to reliable sources</a>. Unsourced material may be challenged and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Verifiability#Burden_of_evidence" title="Wikipedia:Verifiability">removed</a>.<br/><small><span class="plainlinks"><i>Find sources:</i><span typeof="mw:Entity"> </span><a rel="mw:ExtLink nofollow" href="https://www.google.com/search?as_eq=wikipedia&amp;q=%22Advection%22" class="external text">"Advection"</a><span typeof="mw:Entity"> </span>–<span typeof="mw:Entity"> </span><a rel="mw:ExtLink nofollow" href="https://www.google.com/search?tbm=nws&amp;q=%22Advection%22+-wikipedia&amp;tbs=ar:1" class="external text">news</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.google.com/search?&amp;q=%22Advection%22&amp;tbs=bkt:s&amp;tbm=bks" class="external text">newspapers</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.google.com/search?tbs=bks:1&amp;q=%22Advection%22+-wikipedia" class="external text">books</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://scholar.google.com/scholar?q=%22Advection%22" class="external text">scholar</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.jstor.org/action/doBasicSearch?Query=%22Advection%22&amp;acc=on&amp;wc=on" class="external text">JSTOR</a></span></small></span>  <span class="date-container"><i>(<span class="date">May 2022</span>)</i></span><span class="hide-when-compact"><i> (<small><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Maintenance_template_removal" title="Help:Maintenance template removal">Learn how and when to remove this message</a></small>)</i></span></div></td></tr></tbody></table><span class="mw-empty-elt" about="#mwt2"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_needing_additional_references_from_May_2022"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:All_articles_needing_additional_references"/></span>
+<p id="mwBA">In the fields of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Physics" title="Physics" id="mwBQ">physics</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Engineering" title="Engineering" id="mwBg">engineering</a>, and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Earth_science" title="Earth science" id="mwBw">earth sciences</a>, <b id="mwCA">advection</b> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Transport_phenomena" title="Transport phenomena" id="mwCQ">transport</a> of a substance or quantity by bulk motion of a fluid. The properties of that substance are carried with it. Generally the majority of the advected substance is also a fluid. The properties that are carried with the advected substance are <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Conservation_of_energy" title="Conservation of energy" id="mwCg">conserved</a> properties such as <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Energy" title="Energy" id="mwCw">energy</a>. An example of advection is the transport of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Pollutant" title="Pollutant" id="mwDA">pollutants</a> or <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Silt" title="Silt" id="mwDQ">silt</a> in a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/River" title="River" id="mwDg">river</a> by bulk water flow downstream. Another commonly advected quantity is energy or <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Enthalpy" title="Enthalpy" id="mwDw">enthalpy</a>. Here the fluid may be any material that contains thermal energy, such as  <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Water" title="Water" id="mwEA">water</a> or <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Air" title="Air" class="mw-redirect" id="mwEQ">air</a>. In general, any substance or conserved <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Intensive_and_extensive_properties" title="Intensive and extensive properties" id="mwEg">extensive</a> quantity can be advected by a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Fluid" title="Fluid" id="mwEw">fluid</a> that can hold or contain the quantity or substance.</p>
+
+<p id="mwFA">During advection, a fluid transports some conserved quantity or material via bulk motion. The fluid's motion is described <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Mathematics" title="Mathematics" id="mwFQ">mathematically</a> as a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Vector_field" title="Vector field" id="mwFg">vector field</a>, and the transported material is described by a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Scalar_field" title="Scalar field" id="mwFw">scalar field</a> showing its distribution over space. Advection requires currents in the fluid, and so cannot happen in rigid solids.  It does not include transport of substances by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Molecular_diffusion" title="Molecular diffusion" id="mwGA">molecular diffusion</a>.</p>
+
+<p id="mwGQ">Advection is sometimes confused with the more encompassing process of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Convection" title="Convection" id="mwGg">convection</a>, which is the combination of advective transport and diffusive transport.</p>
+
+<p id="mwGw">In <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Meteorology" title="Meteorology" id="mwHA">meteorology</a> it is the transfer by the wind of an atmospheric mass.<sup about="#mwt6" class="mw-ref reference" id="cite_ref-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-1"}}'><a href="#cite_note-1" id="mwHQ"><span class="mw-reflink-text" id="mwHg"><span class="cite-bracket" id="mwHw">[</span>1<span class="cite-bracket" id="mwIA">]</span></span></a></sup>
+Advection is important for the formation of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Orographic" title="Orographic" class="mw-redirect" id="mwIQ">orographic</a> clouds and the precipitation of water from clouds, as part of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hydrological_cycle" title="Hydrological cycle" class="mw-redirect" id="mwIg">hydrological cycle</a>.</p>
+
+<meta property="mw:PageProp/toc" id="mwIw" data-mw='{"autoGenerated":true}'/></section><section data-mw-section-id="1" id="mwJA" aria-labelledby="Mathematical_description"><div class="mw-heading mw-heading2"><h2 id="Mathematical_description">Mathematical description</h2></div>
+<p id="mwJQ">The <b id="mwJg">advection equation</b> is a first-order <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hyperbolic_partial_differential_equation" title="Hyperbolic partial differential equation" id="mwJw">hyperbolic partial differential equation</a> that governs the motion of a conserved <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Scalar_field" title="Scalar field" id="mwKA">scalar field</a> as it is advected by a known <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Velocity_field" title="Velocity field" class="mw-redirect" id="mwKQ">velocity vector field</a>.<sup about="#mwt7" class="mw-ref reference" id="cite_ref-FOOTNOTELeVeque20021_2-0" rel="dc:references" typeof="mw:Transclusion mw:Extension/ref" data-mw='{"name":"ref","attrs":{"group":"","name":"FOOTNOTELeVeque20021"},"body":{"id":"mw-reference-text-cite_note-FOOTNOTELeVeque20021-2"},"parts":[{"template":{"target":{"wt":"sfn ","href":"./Template:Sfn"},"params":{"1":{"wt":" LeVeque "},"2":{"wt":" 2002 "},"p":{"wt":"1"}},"i":0}}]}'><a href="#cite_note-FOOTNOTELeVeque20021-2" id="mwKg"><span class="mw-reflink-text" id="mwKw"><span class="cite-bracket" id="mwLA">[</span>2<span class="cite-bracket" id="mwLQ">]</span></span></a></sup> It is derived using the scalar field's <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Conservation_law" title="Conservation law" id="mwLg">conservation law</a>, together with <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Gauss's_theorem" title="Gauss's theorem" class="mw-redirect" id="mwLw">Gauss's theorem</a>, and taking the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Infinitesimal" title="Infinitesimal" id="mwMA">infinitesimal</a> limit.</p>
+
+<p id="mwMQ">One easily  visualized example of advection is the transport of ink dumped into a river. As the river flows, ink will move downstream in a "pulse" via advection, as the water's movement itself transports the ink. If added to a lake without significant bulk water flow, the ink would simply disperse outwards from its source in a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Diffusion" title="Diffusion" id="mwMg">diffusive</a> manner, which is not advection.  Note that as it moves downstream, the "pulse" of ink will also spread via diffusion.  The sum of these processes is called <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Convection" title="Convection" id="mwMw">convection</a>.</p>
+
+<section data-mw-section-id="2" id="mwNA" aria-labelledby="The_advection_equation"><div class="mw-heading mw-heading3"><h3 id="The_advection_equation">The advection equation</h3></div>
+
+<p id="mwNQ">The advection equation for a conserved quantity described by a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Scalar_field" title="Scalar field" id="mwNg">scalar field</a> <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt10" id="mwNw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\psi(t,x,y,z)"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \psi (t,x,y,z)}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ψ<!-- ψ --></mi>
+        <mo stretchy="false">(</mo>
+        <mi>t</mi>
+        <mo>,</mo>
+        <mi>x</mi>
+        <mo>,</mo>
+        <mi>y</mi>
+        <mo>,</mo>
+        <mi>z</mi>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \psi (t,x,y,z)}</annotation>
+  </semantics>
+</math></span><img src="img/bc2d75c5ead02270.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:10.837ex; height:2.843ex;" alt="{\displaystyle \psi (t,x,y,z)}"/></span> is expressed by a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Continuity_equation#Differential_form" title="Continuity equation" id="mwOA">continuity equation</a>:
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt11" id="mwOQ" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" \\frac{\\partial\\psi}{\\partial t} +\\nabla\\cdot\\left( \\psi{\\mathbf u}\\right) =0, "}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\frac {\partial \psi }{\partial t}}+\nabla \cdot \left(\psi {\mathbf {u} }\right)=0,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>ψ<!-- ψ --></mi>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo>⋅<!-- ⋅ --></mo>
+        <mrow>
+          <mo>(</mo>
+          <mrow>
+            <mi>ψ<!-- ψ --></mi>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi mathvariant="bold">u</mi>
+              </mrow>
+            </mrow>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+        <mo>=</mo>
+        <mn>0</mn>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial \psi }{\partial t}}+\nabla \cdot \left(\psi {\mathbf {u} }\right)=0,}</annotation>
+  </semantics>
+</math></span><img src="img/16820c323e04812c.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:19.838ex; height:5.676ex;" alt="{\displaystyle {\frac {\partial \psi }{\partial t}}+\nabla \cdot \left(\psi {\mathbf {u} }\right)=0,}"/></span>
+where <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Vector_field" title="Vector field" id="mwOg">vector field</a> <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt12" id="mwOw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u} = (u_x, u_y, u_z)"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} =(u_{x},u_{y},u_{z})}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+        <mo>=</mo>
+        <mo stretchy="false">(</mo>
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>x</mi>
+          </mrow>
+        </msub>
+        <mo>,</mo>
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>y</mi>
+          </mrow>
+        </msub>
+        <mo>,</mo>
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>z</mi>
+          </mrow>
+        </msub>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} =(u_{x},u_{y},u_{z})}</annotation>
+  </semantics>
+</math></span><img src="img/fd99b14bfc966026.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.005ex; width:15.673ex; height:3.009ex;" alt="{\displaystyle \mathbf {u} =(u_{x},u_{y},u_{z})}"/></span> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Flow_velocity" title="Flow velocity" id="mwPA">flow velocity</a> and <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt13" id="mwPQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\nabla"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \nabla }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nabla }</annotation>
+  </semantics>
+</math></span><img src="img/a1ec08bd98d08bbb.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.936ex; height:2.176ex;" alt="{\displaystyle \nabla }"/></span> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Del" title="Del" id="mwPg">del</a> operator.<sup about="#mwt14" class="mw-ref reference" id="cite_ref-3" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"group":"note"},"body":{"id":"mw-reference-text-cite_note-3"}}'><a href="#cite_note-3" data-mw-group="note" id="mwPw"><span class="mw-reflink-text" id="mwQA"><span class="cite-bracket" id="mwQQ">[</span>note 1<span class="cite-bracket" id="mwQg">]</span></span></a></sup>  If the flow is assumed to be <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Incompressible_flow" title="Incompressible flow" id="mwQw">incompressible</a> then <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt15" id="mwRA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} }</annotation>
+  </semantics>
+</math></span><img src="img/c817f2baa98f3bb6.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.485ex; height:1.676ex;" alt="{\displaystyle \mathbf {u} }"/></span> is <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Solenoidal" title="Solenoidal" class="mw-redirect" id="mwRQ">solenoidal</a>, that is, the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Del#Divergence" title="Del" id="mwRg">divergence</a> is zero:<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt16" id="mwRw" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\\nabla\\cdot{\\mathbf u} = 0,"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \nabla \cdot {\mathbf {u} }=0,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo>⋅<!-- ⋅ --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <mo>=</mo>
+        <mn>0</mn>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nabla \cdot {\mathbf {u} }=0,}</annotation>
+  </semantics>
+</math></span><img src="img/75b43acc66789491.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:10.008ex; height:2.509ex;" alt="{\displaystyle \nabla \cdot {\mathbf {u} }=0,}"/></span>and (by using a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Del#Divergence" title="Del" id="mwSA">product rule associated with the divergence</a>) the above equation reduces to</p>
+
+<p id="mwSQ"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt17" id="mwSg" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" \\frac{\\partial\\psi}{\\partial t} +{\\mathbf u}\\cdot\\nabla\\psi =0."}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\frac {\partial \psi }{\partial t}}+{\mathbf {u} }\cdot \nabla \psi =0.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>ψ<!-- ψ --></mi>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <mo>⋅<!-- ⋅ --></mo>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mi>ψ<!-- ψ --></mi>
+        <mo>=</mo>
+        <mn>0.</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial \psi }{\partial t}}+{\mathbf {u} }\cdot \nabla \psi =0.}</annotation>
+  </semantics>
+</math></span><img src="img/536b169ed1332c3b.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:18.029ex; height:5.676ex;" alt="{\displaystyle {\frac {\partial \psi }{\partial t}}+{\mathbf {u} }\cdot \nabla \psi =0.}"/></span></p>
+
+<p id="mwSw">In particular, if the flow is <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Steady_state" title="Steady state" id="mwTA">steady</a>, then<sup about="#mwt18" class="mw-ref reference" id="cite_ref-FOOTNOTELeVeque2002391_4-0" rel="dc:references" typeof="mw:Transclusion mw:Extension/ref" data-mw='{"name":"ref","attrs":{"group":"","name":"FOOTNOTELeVeque2002391"},"body":{"id":"mw-reference-text-cite_note-FOOTNOTELeVeque2002391-4"},"parts":[{"template":{"target":{"wt":"sfn","href":"./Template:Sfn"},"params":{"1":{"wt":"LeVeque"},"2":{"wt":"2002"},"p":{"wt":"391"}},"i":0}}]}'><a href="#cite_note-FOOTNOTELeVeque2002391-4" id="mwTQ"><span class="mw-reflink-text" id="mwTg"><span class="cite-bracket" id="mwTw">[</span>3<span class="cite-bracket" id="mwUA">]</span></span></a></sup><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt21" id="mwUQ" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"{\\mathbf u}\\cdot\\nabla \\psi = 0,"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\mathbf {u} }\cdot \nabla \psi =0,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <mo>⋅<!-- ⋅ --></mo>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mi>ψ<!-- ψ --></mi>
+        <mo>=</mo>
+        <mn>0</mn>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\mathbf {u} }\cdot \nabla \psi =0,}</annotation>
+  </semantics>
+</math></span><img src="img/d28f8e7ef080f465.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:11.521ex; height:2.509ex;" alt="{\displaystyle {\mathbf {u} }\cdot \nabla \psi =0,}"/></span>which shows that <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt22" id="mwUg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\psi"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \psi }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ψ<!-- ψ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \psi }</annotation>
+  </semantics>
+</math></span><img src="img/149674276546136e.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:1.513ex; height:2.509ex;" alt="{\displaystyle \psi }"/></span> is constant (because <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt23" id="mwUw" data-mw='{"name":"math","attrs":{"display":"inline"},"body":{"extsrc":"\\nabla \\psi = 0"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\textstyle \nabla \psi =0}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="false" scriptlevel="0">
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mi>ψ<!-- ψ --></mi>
+        <mo>=</mo>
+        <mn>0</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\textstyle \nabla \psi =0}</annotation>
+  </semantics>
+</math></span><img src="img/f6785657dc2729dd.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:7.71ex; height:2.509ex;" alt="{\textstyle \nabla \psi =0}"/></span> for any vector <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt24" id="mwVA" data-mw='{"name":"math","attrs":{"display":"inline"},"body":{"extsrc":"\\mathbf u"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\textstyle \mathbf {u} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="false" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\textstyle \mathbf {u} }</annotation>
+  </semantics>
+</math></span><img src="img/cc40c5801d673a79.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.485ex; height:1.676ex;" alt="{\textstyle \mathbf {u} }"/></span>) along a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Streamlines,_streaklines_and_pathlines" title="Streamlines, streaklines and pathlines" class="mw-redirect" id="mwVQ">streamline</a>. </p>
+
+<p id="mwVg">If a vector quantity <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt25" id="mwVw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{a}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {a} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">a</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {a} }</annotation>
+  </semantics>
+</math></span><img src="img/fde6c6408a47c93f.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.299ex; height:1.676ex;" alt="{\displaystyle \mathbf {a} }"/></span> (such as a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Magnetic_field" title="Magnetic field" id="mwWA">magnetic field</a>) is being advected by the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Solenoidal" title="Solenoidal" class="mw-redirect" id="mwWQ">solenoidal</a> <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Velocity_field" title="Velocity field" class="mw-redirect" id="mwWg">velocity field</a> <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt26" id="mwWw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} }</annotation>
+  </semantics>
+</math></span><img src="img/c817f2baa98f3bb6.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.485ex; height:1.676ex;" alt="{\displaystyle \mathbf {u} }"/></span>, then the advection equation above becomes:</p>
+
+<p id="mwXA"><span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt27" id="mwXQ" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" \\frac{\\partial{\\mathbf a}}{\\partial t} + \\left( {\\mathbf u} \\cdot \\nabla \\right) {\\mathbf a} =0. "}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\frac {\partial {\mathbf {a} }}{\partial t}}+\left({\mathbf {u} }\cdot \nabla \right){\mathbf {a} }=0.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi mathvariant="bold">a</mi>
+                </mrow>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mrow>
+          <mo>(</mo>
+          <mrow>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi mathvariant="bold">u</mi>
+              </mrow>
+            </mrow>
+            <mo>⋅<!-- ⋅ --></mo>
+            <mi mathvariant="normal">∇<!-- ∇ --></mi>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">a</mi>
+          </mrow>
+        </mrow>
+        <mo>=</mo>
+        <mn>0.</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial {\mathbf {a} }}{\partial t}}+\left({\mathbf {u} }\cdot \nabla \right){\mathbf {a} }=0.}</annotation>
+  </semantics>
+</math></span><img src="img/f384027d2e5c7490.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:19.798ex; height:5.509ex;" alt="{\displaystyle {\frac {\partial {\mathbf {a} }}{\partial t}}+\left({\mathbf {u} }\cdot \nabla \right){\mathbf {a} }=0.}"/></span></p>
+
+<p id="mwXg">Here, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt28" id="mwXw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{a}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {a} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">a</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {a} }</annotation>
+  </semantics>
+</math></span><img src="img/fde6c6408a47c93f.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.299ex; height:1.676ex;" alt="{\displaystyle \mathbf {a} }"/></span> is a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Vector_field" title="Vector field" id="mwYA">vector field</a> instead of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Scalar_field" title="Scalar field" id="mwYQ">scalar field</a> <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt29" id="mwYg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\psi"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \psi }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ψ<!-- ψ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \psi }</annotation>
+  </semantics>
+</math></span><img src="img/149674276546136e.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:1.513ex; height:2.509ex;" alt="{\displaystyle \psi }"/></span>.</p>
+
+</section><section data-mw-section-id="3" id="mwYw" aria-labelledby="Solution"><div class="mw-heading mw-heading3"><h3 id="Solution">Solution</h3></div>
+<span class="mw-empty-elt" about="#mwt30" typeof="mw:Transclusion" id="mwZA" data-mw='{"parts":[{"template":{"target":{"wt":"see also","href":"./Template:See_also"},"params":{"1":{"wt":"Method of characteristics"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1368532237" typeof="mw:Extension/templatestyles" about="#mwt31" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Hatnote/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .hatnote{font-style:italic}.mw-parser-output div.hatnote{padding-left:1.6em;margin-bottom:0.5em}.mw-parser-output .hatnote i{font-style:normal}.mw-parser-output .hatnote+.mw-empty-elt+.hatnote{margin-top:-0.5em}@media print{body.ns-0 .mw-parser-output .hatnote{display:none!important}}</style></span><div role="note" class="hatnote navigation-not-searchable" about="#mwt30" id="mwZQ">See also: <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Method_of_characteristics" title="Method of characteristics">Method of characteristics</a></div>
+
+<figure class="mw-default-size" typeof="mw:File/Thumb" id="mwZg"><a href="https://en.wikipedia.org/wiki/File:GaussianUpwind2D.gif" class="mw-file-description" id="mwZw"></a><figcaption id="mwaQ">A simulation of the advection equation where <span class="texhtml " about="#mwt32" typeof="mw:Transclusion" id="mwag" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;&apos;u&apos;&apos;&apos; = (sin &apos;&apos;t&apos;&apos;, cos &apos;&apos;t&apos;&apos;)"}},"i":0}}]}'><b>u</b> = (sin <i>t</i>, cos <i>t</i>)</span> is solenoidal.</figcaption></figure>
+<p id="mwaw">Solutions to the advection equation can be approximated using <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Numerical_methods_for_partial_differential_equations" title="Numerical methods for partial differential equations" id="mwbA">numerical methods</a>, where interest typically centers on <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Continuous_function" title="Continuous function" id="mwbQ">discontinuous</a> "shock" solutions and necessary conditions for convergence (e.g. the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Courant–Friedrichs–Lewy_condition" title="Courant–Friedrichs–Lewy condition" id="mwbg">CFL condition</a>).<sup about="#mwt33" class="mw-ref reference" id="cite_ref-FOOTNOTELeVeque20024–6,_68–69_5-0" rel="dc:references" typeof="mw:Transclusion mw:Extension/ref" data-mw='{"name":"ref","attrs":{"group":"","name":"FOOTNOTELeVeque20024–6, 68–69"},"body":{"id":"mw-reference-text-cite_note-FOOTNOTELeVeque20024–6,_68–69-5"},"parts":[{"template":{"target":{"wt":"sfn ","href":"./Template:Sfn"},"params":{"1":{"wt":" LeVeque "},"2":{"wt":" 2002 "},"pp":{"wt":"4-6,68-69"}},"i":0}}]}'><a href="#cite_note-FOOTNOTELeVeque20024–6,_68–69-5" id="mwbw"><span class="mw-reflink-text" id="mwcA"><span class="cite-bracket" id="mwcQ">[</span>4<span class="cite-bracket" id="mwcg">]</span></span></a></sup></p> 
+
+<p id="mwcw">Numerical simulation can be aided by considering the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Skew-symmetric_matrix" title="Skew-symmetric matrix" id="mwdA">skew-symmetric</a> form of advection
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt36" id="mwdQ" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" \\tfrac12 {\\mathbf u} \\cdot \\nabla {\\mathbf u} + \\tfrac12 \\nabla ({\\mathbf u} {\\mathbf u}),"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\tfrac {1}{2}}{\mathbf {u} }\cdot \nabla {\mathbf {u} }+{\tfrac {1}{2}}\nabla ({\mathbf {u} }{\mathbf {u} }),}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mstyle displaystyle="false" scriptlevel="0">
+            <mfrac>
+              <mn>1</mn>
+              <mn>2</mn>
+            </mfrac>
+          </mstyle>
+        </mrow>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <mo>⋅<!-- ⋅ --></mo>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <mo>+</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mstyle displaystyle="false" scriptlevel="0">
+            <mfrac>
+              <mn>1</mn>
+              <mn>2</mn>
+            </mfrac>
+          </mstyle>
+        </mrow>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo stretchy="false">(</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <mo stretchy="false">)</mo>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\tfrac {1}{2}}{\mathbf {u} }\cdot \nabla {\mathbf {u} }+{\tfrac {1}{2}}\nabla ({\mathbf {u} }{\mathbf {u} }),}</annotation>
+  </semantics>
+</math></span><img src="img/2ec780d8d70416af.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.171ex; width:20.105ex; height:3.509ex;" alt="{\displaystyle {\tfrac {1}{2}}{\mathbf {u} }\cdot \nabla {\mathbf {u} }+{\tfrac {1}{2}}\nabla ({\mathbf {u} }{\mathbf {u} }),}"/></span>
+where
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt37" id="mwdg" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" \\nabla ({\\mathbf u} {\\mathbf u}) = \\nabla \\cdot[{\\mathbf u} u_x,{\\mathbf u} u_y,{\\mathbf u} u_z]."}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \nabla ({\mathbf {u} }{\mathbf {u} })=\nabla \cdot [{\mathbf {u} }u_{x},{\mathbf {u} }u_{y},{\mathbf {u} }u_{z}].}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo stretchy="false">(</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <mi mathvariant="normal">∇<!-- ∇ --></mi>
+        <mo>⋅<!-- ⋅ --></mo>
+        <mo stretchy="false">[</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>x</mi>
+          </mrow>
+        </msub>
+        <mo>,</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>y</mi>
+          </mrow>
+        </msub>
+        <mo>,</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold">u</mi>
+          </mrow>
+        </mrow>
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>z</mi>
+          </mrow>
+        </msub>
+        <mo stretchy="false">]</mo>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nabla ({\mathbf {u} }{\mathbf {u} })=\nabla \cdot [{\mathbf {u} }u_{x},{\mathbf {u} }u_{y},{\mathbf {u} }u_{z}].}</annotation>
+  </semantics>
+</math></span><img src="img/cf66cbc6970c7caf.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.005ex; width:29.106ex; height:3.009ex;" alt="{\displaystyle \nabla ({\mathbf {u} }{\mathbf {u} })=\nabla \cdot [{\mathbf {u} }u_{x},{\mathbf {u} }u_{y},{\mathbf {u} }u_{z}].}"/></span></p>
+
+<p id="mwdw">Since skew symmetry implies only <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Imaginary_number" title="Imaginary number" id="mweA">imaginary</a> <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Eigenvalues" title="Eigenvalues" class="mw-redirect" id="mweQ">eigenvalues</a>, this form reduces the "blow up" and "spectral blocking" often experienced in numerical solutions with sharp discontinuities.<sup about="#mwt38" class="mw-ref reference" id="cite_ref-FOOTNOTEBoyd2001213_6-0" rel="dc:references" typeof="mw:Transclusion mw:Extension/ref" data-mw='{"name":"ref","attrs":{"group":"","name":"FOOTNOTEBoyd2001213"},"body":{"id":"mw-reference-text-cite_note-FOOTNOTEBoyd2001213-6"},"parts":[{"template":{"target":{"wt":"sfn ","href":"./Template:Sfn"},"params":{"1":{"wt":" Boyd "},"2":{"wt":" 2001 "},"p":{"wt":"213"}},"i":0}}]}'><a href="#cite_note-FOOTNOTEBoyd2001213-6" id="mweg"><span class="mw-reflink-text" id="mwew"><span class="cite-bracket" id="mwfA">[</span>5<span class="cite-bracket" id="mwfQ">]</span></span></a></sup></p>
+
+</section></section><section data-mw-section-id="4" id="mwfg" aria-labelledby="Distinction_between_advection_and_convection"><div class="mw-heading mw-heading2"><h2 id="Distinction_between_advection_and_convection">Distinction between advection and convection</h2></div>
+<figure typeof="mw:File/Thumb" id="mwfw"><a href="https://en.wikipedia.org/wiki/File:Heat-transmittance-means2.jpg" class="mw-file-description" id="mwgA"></a><figcaption id="mwgg">The four fundamental modes of heat transfer illustrated with a campfire</figcaption></figure>
+<p id="mwgw">The term <i id="mwhA">advection</i> often serves as a synonym for <i id="mwhQ"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Convection" title="Convection" id="mwhg">convection</a></i>, and this correspondence of terms is used in the literature. More technically, convection applies to the movement of a fluid (often due to density gradients created by thermal gradients), whereas advection is the movement of some material by the velocity of the fluid. Thus, although it might seem confusing, it is technically correct to think of momentum being advected by the velocity field in the Navier-Stokes equations, although the resulting motion would be considered to be convection. Because of the specific use of the term convection to indicate transport in association with thermal gradients, it is probably safer to use the term advection if one is uncertain about which terminology best describes their particular system.</p>
+
+</section><section data-mw-section-id="5" id="mwhw" aria-labelledby="Meteorology"><div class="mw-heading mw-heading2"><h2 id="Meteorology">Meteorology</h2></div>
+<p id="mwiA">In <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Meteorology" title="Meteorology" id="mwiQ">meteorology</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Physical_oceanography" title="Physical oceanography" id="mwig">physical oceanography</a>, advection often refers to the horizontal transport of some property of the atmosphere or <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Ocean" title="Ocean" id="mwiw">ocean</a>, such as <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Heat" title="Heat" id="mwjA">heat</a>, humidity or salinity, and convection generally refers to vertical transport (vertical advection). Advection is important for the formation of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Orographic_cloud" title="Orographic cloud" class="mw-redirect" id="mwjQ">orographic clouds</a> (terrain-forced convection) and the precipitation of water from clouds, as part of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hydrological_cycle" title="Hydrological cycle" class="mw-redirect" id="mwjg">hydrological cycle</a>.</p>
+
+</section><section data-mw-section-id="6" id="mwjw" aria-labelledby="Other_quantities"><div class="mw-heading mw-heading2"><h2 id="Other_quantities">Other quantities</h2></div>
+<p id="mwkA">The advection equation also applies if the quantity being advected is represented by a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Probability_density_function" title="Probability density function" id="mwkQ">probability density function</a> at each point, although accounting for <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Diffusion" title="Diffusion" id="mwkg">diffusion</a> is more difficult.<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:All_articles_with_unsourced_statements" about="#mwt41" typeof="mw:Transclusion" id="mwkw" data-mw='{"parts":[{"template":{"target":{"wt":"citation needed","href":"./Template:Citation_needed"},"params":{"reason":{"wt":"Previous reference does not exist"},"date":{"wt":"September 2024"}},"i":0}}]}'/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_with_unsourced_statements_from_September_2024" about="#mwt41"/><sup class="noprint Inline-Template Template-Fact" style="white-space:nowrap;" about="#mwt41" id="mwlA"><span typeof="mw:Entity">[</span><i><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Citation_needed" title="Wikipedia:Citation needed"><span title="Previous reference does not exist (September 2024)">citation needed</span></a></i><span typeof="mw:Entity">]</span></sup></p>
+
+</section><section data-mw-section-id="7" id="mwlQ" aria-labelledby="See_also"><div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<span class="mw-empty-elt" about="#mwt42" typeof="mw:Transclusion" id="mwlg" data-mw='{"parts":[{"template":{"target":{"wt":"div col","href":"./Template:Div_col"},"params":{"colwidth":{"wt":"20em"}},"i":0}},"\n* [[Advection-diffusion equation]]\n* [[Atmosphere of Earth]]\n* [[Conservation law|Conservation equation]]\n* [[Courant–Friedrichs–Lewy condition]]\n* [[Engquist–Majda absorbing boundary condition]]\n* [[Kinematic wave]]\n* [[Overshoot (signal)]]\n* [[Péclet number]]\n* [[Radiation]]\n",{"template":{"target":{"wt":"Div col end","href":"./Template:Div_col_end"},"params":{},"i":1}}]}'><style data-mw-deduplicate="TemplateStyles:r1184024115" typeof="mw:Extension/templatestyles" about="#mwt43" data-mw='{"name":"templatestyles","attrs":{"src":"Div col/styles.css"}}'>.mw-parser-output .div-col{margin-top:0.3em;column-width:30em}.mw-parser-output .div-col-small{font-size:90%}.mw-parser-output .div-col-rules{column-rule:1px solid #aaa}.mw-parser-output .div-col dl,.mw-parser-output .div-col ol,.mw-parser-output .div-col ul{margin-top:0}.mw-parser-output .div-col li,.mw-parser-output .div-col dd{page-break-inside:avoid;break-inside:avoid-column}</style></span><div class="div-col   " style="column-width: 20em;" about="#mwt42" id="mwlw">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Advection-diffusion_equation" title="Advection-diffusion equation" class="mw-redirect">Advection-diffusion equation</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Atmosphere_of_Earth" title="Atmosphere of Earth">Atmosphere of Earth</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Conservation_law" title="Conservation law">Conservation equation</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Courant–Friedrichs–Lewy_condition" title="Courant–Friedrichs–Lewy condition">Courant–Friedrichs–Lewy condition</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Engquist–Majda_absorbing_boundary_condition" title="Engquist–Majda absorbing boundary condition">Engquist–Majda absorbing boundary condition</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Kinematic_wave" title="Kinematic wave">Kinematic wave</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Overshoot_(signal)" title="Overshoot (signal)">Overshoot (signal)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Péclet_number" title="Péclet number">Péclet number</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Radiation" title="Radiation">Radiation</a></li></ul>
+</div>
+
+</section><section data-mw-section-id="8" id="mwmA" aria-labelledby="Notes"><div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<span class="mw-empty-elt" about="#mwt45" typeof="mw:Transclusion" id="mwmQ" data-mw='{"parts":[{"template":{"target":{"wt":"reflist","href":"./Template:Reflist"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1327269900" typeof="mw:Extension/templatestyles" about="#mwt46" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt45" id="mwmg">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt47" id="mwmw" data-mw='{"name":"references","attrs":{"group":"","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" id="mwnA"><li about="#cite_note-1" id="cite_note-1" data-mw-footnote-number="1"><span class="mw-cite-backlink" id="mwnQ"><a href="#cite_ref-1" rel="mw:referencedBy" id="mwng"><span class="mw-linkback-text" id="mwnw">↑</span></a></span> <span id="mw-reference-text-cite_note-1" class="mw-reference-text reference-text"><style data-mw-deduplicate="TemplateStyles:r1333433106" typeof="mw:Extension/templatestyles mw:Transclusion" about="#mwt4" id="mwoA" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite web ","href":"./Template:Cite_web"},"params":{"url":{"wt":"https://geographic.org/climate/a.html#Advection"},"title":{"wt":"Advection definition"},"work":{"wt":"A Comprehensive Glossary of Weather, Geographic.org"},"accessdate":{"wt":"2025-09-14"},"archive-url":{"wt":"https://web.archive.org/web/20220121195500/https://geographic.org/climate/a.html#Advection"},"archive-date":{"wt":"2022-01-21"}},"i":0}}]}'>.mw-parser-output cite.citation{font-style:inherit;word-wrap:break-word}.mw-parser-output .citation q{quotes:"\"""\"""'""'"}.mw-parser-output .citation:target{background-color:rgba(0,127,255,0.133)}.mw-parser-output .id-lock-free.id-lock-free a{background:url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-limited.id-lock-limited a,.mw-parser-output .id-lock-registration.id-lock-registration a{background:url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-subscription.id-lock-subscription a{background:url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .cs1-ws-icon a{background:url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")right 0.1em center/12px no-repeat}body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-free a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-limited a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-registration a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-subscription a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .cs1-ws-icon a{background-size:contain;padding:0 1em 0 0}.mw-parser-output .cs1-code{color:inherit;background:inherit;border:none;padding:inherit}.mw-parser-output .cs1-hidden-error{display:none;color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-visible-error{color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-maint{display:none;color:#085;margin-left:0.3em}.mw-parser-output .cs1-kern-left{padding-left:0.2em}.mw-parser-output .cs1-kern-right{padding-right:0.2em}.mw-parser-output .citation .mw-selflink{font-weight:inherit}@media screen{.mw-parser-output .cs1-format{font-size:95%}html.skin-theme-clientpref-night .mw-parser-output .cs1-maint{color:#18911f}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .cs1-maint{color:#18911f}}</style><cite class="citation web cs1" about="#mwt4" id="mwoQ"><a rel="mw:ExtLink nofollow" href="https://web.archive.org/web/20220121195500/https://geographic.org/climate/a.html#Advection" class="external text" id="mwog">"Advection definition"</a>. <i id="mwow">A Comprehensive Glossary of Weather, Geographic.org</i>. Archived from <a rel="mw:ExtLink nofollow" href="https://geographic.org/climate/a.html#Advection" class="external text" id="mwpA">the original</a> on 2022-01-21<span class="reference-accessdate" id="mwpQ">. Retrieved <span class="nowrap" id="mwpg">2025-09-14</span></span>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=unknown&amp;rft.jtitle=A+Comprehensive+Glossary+of+Weather%2C+Geographic.org&amp;rft.atitle=Advection+definition&amp;rft_id=https%3A%2F%2Fgeographic.org%2Fclimate%2Fa.html%23Advection&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AAdvection" class="Z3988" about="#mwt4" id="mwpw"></span></span></li>
+<li about="#cite_note-FOOTNOTELeVeque20021-2" id="cite_note-FOOTNOTELeVeque20021-2" data-mw-footnote-number="2"><span class="mw-cite-backlink" id="mwqA"><a href="#cite_ref-FOOTNOTELeVeque20021_2-0" rel="mw:referencedBy" id="mwqQ"><span class="mw-linkback-text" id="mwqg">↑</span></a></span> <span id="mw-reference-text-cite_note-FOOTNOTELeVeque20021-2" class="mw-reference-text reference-text"><a rel="mw:WikiLink" href="#CITEREFLeVeque2002" class="mw-selflink-fragment" id="mwqw">LeVeque 2002</a>, p.<span typeof="mw:Entity" id="mwrA"> </span>1.</span></li>
+<li about="#cite_note-FOOTNOTELeVeque2002391-4" id="cite_note-FOOTNOTELeVeque2002391-4" data-mw-footnote-number="3"><span class="mw-cite-backlink" id="mwrQ"><a href="#cite_ref-FOOTNOTELeVeque2002391_4-0" rel="mw:referencedBy" id="mwrg"><span class="mw-linkback-text" id="mwrw">↑</span></a></span> <span id="mw-reference-text-cite_note-FOOTNOTELeVeque2002391-4" class="mw-reference-text reference-text"><a rel="mw:WikiLink" href="#CITEREFLeVeque2002" class="mw-selflink-fragment" id="mwsA">LeVeque 2002</a>, p.<span typeof="mw:Entity" id="mwsQ"> </span>391.</span></li>
+<li about="#cite_note-FOOTNOTELeVeque20024–6,_68–69-5" id="cite_note-FOOTNOTELeVeque20024–6,_68–69-5" data-mw-footnote-number="4"><span class="mw-cite-backlink" id="mwsg"><a href="#cite_ref-FOOTNOTELeVeque20024–6,_68–69_5-0" rel="mw:referencedBy" id="mwsw"><span class="mw-linkback-text" id="mwtA">↑</span></a></span> <span id="mw-reference-text-cite_note-FOOTNOTELeVeque20024–6,_68–69-5" class="mw-reference-text reference-text"><a rel="mw:WikiLink" href="#CITEREFLeVeque2002" class="mw-selflink-fragment" id="mwtQ">LeVeque 2002</a>, pp.<span typeof="mw:Entity" id="mwtg"> </span>4–6, 68–69.</span></li>
+<li about="#cite_note-FOOTNOTEBoyd2001213-6" id="cite_note-FOOTNOTEBoyd2001213-6" data-mw-footnote-number="5"><span class="mw-cite-backlink" id="mwtw"><a href="#cite_ref-FOOTNOTEBoyd2001213_6-0" rel="mw:referencedBy" id="mwuA"><span class="mw-linkback-text" id="mwuQ">↑</span></a></span> <span id="mw-reference-text-cite_note-FOOTNOTEBoyd2001213-6" class="mw-reference-text reference-text"><a rel="mw:WikiLink" href="#CITEREFBoyd2001" class="mw-selflink-fragment" id="mwug">Boyd 2001</a>, p.<span typeof="mw:Entity" id="mwuw"> </span>213.</span></li>
+</ol></div></div>
+<span class="mw-empty-elt" about="#mwt48" typeof="mw:Transclusion" id="mwvA" data-mw='{"parts":[{"template":{"target":{"wt":"reflist","href":"./Template:Reflist"},"params":{"group":{"wt":"note"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1327269900" about="#mwt49" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'/></span><div about="#mwt48" id="mwvQ">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt50" id="mwvg" data-mw='{"name":"references","attrs":{"group":"note","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" data-mw-group="note" id="mwvw"><li about="#cite_note-3" id="cite_note-3" data-mw-footnote-number="1"><span class="mw-cite-backlink" id="mwwA"><a href="#cite_ref-3" data-mw-group="note" rel="mw:referencedBy" id="mwwQ"><span class="mw-linkback-text" id="mwwg">↑</span></a></span> <span id="mw-reference-text-cite_note-3" class="mw-reference-text reference-text" data-mw-group="note">The subscripts denote the coordinates of the vector field; not to be confused with the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Notation_for_differentiation#Partial_derivatives" title="Notation for differentiation" id="mwww">notation for partial derivatives</a>.</span></li>
+</ol></div></div>
+
+</section><section data-mw-section-id="9" id="mwxA" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul id="mwxQ"><li id="mwxg"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt51" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwxw" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite book ","href":"./Template:Cite_book"},"params":{"last":{"wt":"Boyd"},"first":{"wt":"John P."},"title":{"wt":"Chebyshev and Fourier Spectral Methods"},"publisher":{"wt":"Courier Corporation"},"publication-place":{"wt":"Mineola, NY"},"url":{"wt":"https://depts.washington.edu/ph506/Boyd.pdf"},"date":{"wt":"2001"},"isbn":{"wt":"0-486-41183-4"}},"i":0}}]}'/><cite id="CITEREFBoyd2001" class="citation book cs1" about="#mwt51">Boyd, John P. (2001). <a rel="mw:ExtLink nofollow" href="https://depts.washington.edu/ph506/Boyd.pdf" class="external text"><i>Chebyshev and Fourier Spectral Methods</i></a> <span class="cs1-format">(PDF)</span>. Mineola, NY: Courier Corporation. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect">ISBN</a><span typeof="mw:Entity"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/0-486-41183-4" title="Special:BookSources/0-486-41183-4"><bdi>0-486-41183-4</bdi></a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Chebyshev+and+Fourier+Spectral+Methods&amp;rft.place=Mineola%2C+NY&amp;rft.pub=Courier+Corporation&amp;rft.date=2001&amp;rft.isbn=0-486-41183-4&amp;rft.aulast=Boyd&amp;rft.aufirst=John+P.&amp;rft_id=https%3A%2F%2Fdepts.washington.edu%2Fph506%2FBoyd.pdf&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AAdvection" class="Z3988" about="#mwt51" id="mwyA"></span></li>
+<li id="mwyQ"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt53" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwyg" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite book ","href":"./Template:Cite_book"},"params":{"last":{"wt":"LeVeque"},"first":{"wt":"Randall J."},"title":{"wt":"Finite Volume Methods for Hyperbolic Problems"},"publisher":{"wt":"Cambridge University Press"},"date":{"wt":"2002"},"isbn":{"wt":"978-0-521-81087-6"},"doi":{"wt":"10.1017/cbo9780511791253"}},"i":0}}]}'/><cite id="CITEREFLeVeque2002" class="citation book cs1" about="#mwt53">LeVeque, Randall J. (2002). <i>Finite Volume Methods for Hyperbolic Problems</i>. Cambridge University Press. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1017%2Fcbo9780511791253" class="external text">10.1017/cbo9780511791253</a>. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect">ISBN</a><span typeof="mw:Entity"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/978-0-521-81087-6" title="Special:BookSources/978-0-521-81087-6"><bdi>978-0-521-81087-6</bdi></a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Finite+Volume+Methods+for+Hyperbolic+Problems&amp;rft.pub=Cambridge+University+Press&amp;rft.date=2002&amp;rft_id=info%3Adoi%2F10.1017%2Fcbo9780511791253&amp;rft.isbn=978-0-521-81087-6&amp;rft.aulast=LeVeque&amp;rft.aufirst=Randall+J.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AAdvection" class="Z3988" about="#mwt53" id="mwyw"></span></li></ul>
+
+<div class="navbox-styles" about="#mwt55" typeof="mw:Transclusion" id="mwzA" data-mw='{"parts":[{"template":{"target":{"wt":"Meteorological variables","href":"./Template:Meteorological_variables"},"params":{},"i":0}}]}'><span class="mw-empty-elt"><style data-mw-deduplicate="TemplateStyles:r1333133064" typeof="mw:Extension/templatestyles" about="#mwt56" data-mw='{"name":"templatestyles","attrs":{"src":"Hlist/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .hlist dl,.mw-parser-output .hlist ol,.mw-parser-output .hlist ul{margin:0;padding:0}.mw-parser-output .hlist dd,.mw-parser-output .hlist dt,.mw-parser-output .hlist li{margin:0;display:inline}.mw-parser-output .hlist.inline,.mw-parser-output .hlist.inline dl,.mw-parser-output .hlist.inline ol,.mw-parser-output .hlist.inline ul,.mw-parser-output .hlist dl dl,.mw-parser-output .hlist dl ol,.mw-parser-output .hlist dl ul,.mw-parser-output .hlist ol dl,.mw-parser-output .hlist ol ol,.mw-parser-output .hlist ol ul,.mw-parser-output .hlist ul dl,.mw-parser-output .hlist ul ol,.mw-parser-output .hlist ul ul{display:inline}.mw-parser-output .hlist .mw-empty-li{display:none}.mw-parser-output .hlist dt::after{content:": "}.mw-parser-output .hlist dd::after,.mw-parser-output .hlist li::after{content:"\a0 · ";font-weight:bold}.mw-parser-output .hlist dd:last-child::after,.mw-parser-output .hlist dt:last-child::after,.mw-parser-output .hlist li:last-child::after{content:none}.mw-parser-output .hlist dd dd:first-child::before,.mw-parser-output .hlist dd dt:first-child::before,.mw-parser-output .hlist dd li:first-child::before,.mw-parser-output .hlist dt dd:first-child::before,.mw-parser-output .hlist dt dt:first-child::before,.mw-parser-output .hlist dt li:first-child::before,.mw-parser-output .hlist li dd:first-child::before,.mw-parser-output .hlist li dt:first-child::before,.mw-parser-output .hlist li li:first-child::before{content:" (";font-weight:normal}.mw-parser-output .hlist dd dd:last-child::after,.mw-parser-output .hlist dd dt:last-child::after,.mw-parser-output .hlist dd li:last-child::after,.mw-parser-output .hlist dt dd:last-child::after,.mw-parser-output .hlist dt dt:last-child::after,.mw-parser-output .hlist dt li:last-child::after,.mw-parser-output .hlist li dd:last-child::after,.mw-parser-output .hlist li dt:last-child::after,.mw-parser-output .hlist li li:last-child::after{content:")";font-weight:normal}.mw-parser-output .hlist ol{counter-reset:listitem}.mw-parser-output .hlist ol>li{counter-increment:listitem}.mw-parser-output .hlist ol>li::before{content:" "counter(listitem)"\a0 "}.mw-parser-output .hlist dd ol>li:first-child::before,.mw-parser-output .hlist dt ol>li:first-child::before,.mw-parser-output .hlist li ol>li:first-child::before{content:" ("counter(listitem)"\a0 "}</style><style data-mw-deduplicate="TemplateStyles:r1364279517" typeof="mw:Extension/templatestyles" about="#mwt57" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Navbox/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .navbox{box-sizing:border-box;border:1px solid #a2a9b1;width:100%;clear:both;font-size:88%;text-align:center;padding:1px;margin:1em auto 0}.mw-parser-output .navbox .navbox{margin-top:0}.mw-parser-output .navbox+.navbox-styles+.navbox,.mw-parser-output .navbox+span.mw-empty-elt+.navbox-styles+.navbox{margin-top:-1px}.mw-parser-output .navbox-inner,.mw-parser-output .navbox-subgroup{width:100%}.mw-parser-output .navbox-group,.mw-parser-output .navbox-title,.mw-parser-output .navbox-abovebelow{padding:0.25em 1em;line-height:1.5em;text-align:center}.mw-parser-output .navbox-group{white-space:nowrap;text-align:right}.mw-parser-output .navbox,.mw-parser-output .navbox-subgroup{background-color:#fdfdfd;color:inherit}.mw-parser-output .navbox-list{line-height:1.5em;border-color:#fdfdfd}.mw-parser-output .navbox-list-with-group{text-align:left;border-left-width:2px;border-left-style:solid}.mw-parser-output tr+tr>.navbox-abovebelow,.mw-parser-output tr+tr>.navbox-group,.mw-parser-output tr+tr>.navbox-image,.mw-parser-output tr+tr>.navbox-list{border-top:2px solid #fdfdfd}.mw-parser-output .navbox-title{background-color:#ccf;color:inherit}.mw-parser-output .navbox-abovebelow,.mw-parser-output .navbox-group,.mw-parser-output .navbox-subgroup .navbox-title{background-color:#ddf;color:inherit}.mw-parser-output .navbox-subgroup .navbox-group,.mw-parser-output .navbox-subgroup .navbox-abovebelow{background-color:#e6e6ff;color:inherit}.mw-parser-output .navbox-even{background-color:#f7f7f7;color:inherit}.mw-parser-output .navbox-odd{background-color:transparent;color:inherit}.mw-parser-output .navbox .hlist td dl,.mw-parser-output .navbox .hlist td ol,.mw-parser-output .navbox .hlist td ul,.mw-parser-output .navbox td.hlist dl,.mw-parser-output .navbox td.hlist ol,.mw-parser-output .navbox td.hlist ul{padding:0.125em 0}.mw-parser-output .navbox .navbar{display:block;font-size:100%}.mw-parser-output .navbox-title .navbar{float:left;text-align:left;margin-right:0.5em}body.skin--responsive .mw-parser-output .navbox-image img{max-width:none!important}@media print{body.ns-0 .mw-parser-output .navbox{display:none!important}}</style></span></div><div role="navigation" class="navbox" aria-labelledby="Meteorological_data_and_variables2464" style="padding:3px" about="#mwt55" id="mwzQ"><table class="nowraplinks mw-collapsible autocollapse navbox-inner" style="border-spacing:0;background:transparent;color:inherit"><tbody><tr><th scope="col" class="navbox-title" colspan="2" style="background-color: skyblue"><span class="mw-empty-elt"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333133064" about="#mwt58" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Hlist/styles.css"},"body":{"extsrc":""}}'/><style data-mw-deduplicate="TemplateStyles:r1239400231" typeof="mw:Extension/templatestyles" about="#mwt59" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Navbar/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .navbar{display:inline;font-size:88%;font-weight:normal}.mw-parser-output .navbar-collapse{float:left;text-align:left}.mw-parser-output .navbar-boxtext{word-spacing:0}.mw-parser-output .navbar ul{display:inline-block;white-space:nowrap;line-height:inherit}.mw-parser-output .navbar-brackets::before{margin-right:-0.125em;content:"[ "}.mw-parser-output .navbar-brackets::after{margin-left:-0.125em;content:" ]"}.mw-parser-output .navbar li{word-spacing:-0.125em}.mw-parser-output .navbar a>span,.mw-parser-output .navbar a>abbr{text-decoration:inherit}.mw-parser-output .navbar-mini abbr{font-variant:small-caps;border-bottom:none;text-decoration:none;cursor:inherit}.mw-parser-output .navbar-ct-full{font-size:114%;margin:0 7em}.mw-parser-output .navbar-ct-mini{font-size:114%;margin:0 4em}html.skin-theme-clientpref-night .mw-parser-output .navbar li a abbr{color:var(--color-base)!important}@media(prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .navbar li a abbr{color:var(--color-base)!important}}@media print{.mw-parser-output .navbar{display:none!important}}</style></span><div class="navbar plainlinks hlist navbar-mini"><ul><li class="nv-view"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Template:Meteorological_variables" title="Template:Meteorological variables"><abbr title="View this template">v</abbr></a></li><li class="nv-talk"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Template_talk:Meteorological_variables" title="Template talk:Meteorological variables"><abbr title="Discuss this template">t</abbr></a></li><li class="nv-edit"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:EditPage/Template:Meteorological_variables" title="Special:EditPage/Template:Meteorological variables"><abbr title="Edit this template">e</abbr></a></li></ul></div><div id="Meteorological_data_and_variables2464" style="font-size:114%;margin:0 4em">Meteorological data and variables</div></th></tr><tr><th scope="row" class="navbox-group" style="background-color: skyblue;width:1%">General</th><td class="navbox-list-with-group navbox-list navbox-odd hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Adiabatic_process" title="Adiabatic process">Adiabatic processes</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Advection" class="mw-selflink selflink">Advection</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Buoyancy" title="Buoyancy">Buoyancy</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lapse_rate" title="Lapse rate">Lapse rate</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lightning" title="Lightning">Lightning</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Solar_radiation" title="Solar radiation" class="mw-redirect">Surface solar radiation</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Surface_weather_analysis" title="Surface weather analysis">Surface weather analysis</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Visibility" title="Visibility">Visibility</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Vorticity" title="Vorticity">Vorticity</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wind" title="Wind">Wind</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wind_shear" title="Wind shear">Wind shear</a></li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="background-color: skyblue;width:1%"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Condensation" title="Condensation">Condensation</a></th><td class="navbox-list-with-group navbox-list navbox-even hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Cloud" title="Cloud">Cloud</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Cloud_condensation_nuclei" title="Cloud condensation nuclei">Cloud condensation nuclei (CCN)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Fog" title="Fog">Fog</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Convective_condensation_level" title="Convective condensation level">Convective condensation level (CCL)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lifting_condensation_level" title="Lifting condensation level">Lifting condensation level (LCL)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Precipitable_water" title="Precipitable water">Precipitable water</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Precipitation" title="Precipitation">Precipitation</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Water_vapor" title="Water vapor">Water vapor</a></li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="background-color: skyblue;width:1%"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Atmospheric_convection" title="Atmospheric convection">Convection</a></th><td class="navbox-list-with-group navbox-list navbox-odd hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Convective_available_potential_energy" title="Convective available potential energy">Convective available potential energy (CAPE)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Convective_inhibition" title="Convective inhibition">Convective inhibition (CIN)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Convective_instability" title="Convective instability">Convective instability</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Convective_momentum_transport" title="Convective momentum transport">Convective momentum transport</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Conditional_symmetric_instability" title="Conditional symmetric instability">Conditional symmetric instability</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Convective_temperature" title="Convective temperature">Convective temperature (<i>T</i><sub>c</sub>)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Equilibrium_level" title="Equilibrium level">Equilibrium level (EL)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Free_convective_layer" title="Free convective layer">Free convective layer (FCL)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hydrodynamical_helicity#Meteorology" title="Hydrodynamical helicity">Helicity</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/K-index_(meteorology)" title="K-index (meteorology)">K Index</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Level_of_free_convection" title="Level of free convection">Level of free convection (LFC)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lifted_index" title="Lifted index">Lifted index (LI)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Maximum_parcel_level" title="Maximum parcel level">Maximum parcel level (MPL)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bulk_Richardson_number" title="Bulk Richardson number">Bulk Richardson number (BRN)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Significant_tornado_parameter" title="Significant tornado parameter">Significant tornado parameter (STP)</a></li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="background-color: skyblue;width:1%"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Temperature" title="Temperature">Temperature</a></th><td class="navbox-list-with-group navbox-list navbox-even hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dew_point" title="Dew point">Dew point (<i>T</i><sub>d</sub>)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dew_point_depression" title="Dew point depression">Dew point depression</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dry-bulb_temperature" title="Dry-bulb temperature">Dry-bulb temperature</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Equivalent_temperature" title="Equivalent temperature">Equivalent temperature (<i>T</i><sub>e</sub>)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Forest_fire_weather_index" title="Forest fire weather index" class="mw-redirect">Forest fire weather index</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Haines_Index" title="Haines Index">Haines Index</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Heat_index" title="Heat index">Heat index</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Humidex" title="Humidex">Humidex</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Humidity" title="Humidity">Humidity</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Relative_humidity" title="Relative humidity" class="mw-redirect">Relative humidity (RH)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Mixing_ratio" title="Mixing ratio">Mixing ratio</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Potential_temperature" title="Potential temperature">Potential temperature (<i>θ</i>)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Equivalent_potential_temperature" title="Equivalent potential temperature">Equivalent potential temperature (<i>θ</i><sub>e</sub>)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Sea_surface_temperature" title="Sea surface temperature">Sea surface temperature (SST)</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Temperature_anomaly" title="Temperature anomaly">Temperature anomaly</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Thermodynamic_temperature" title="Thermodynamic temperature">Thermodynamic temperature</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Vapor_pressure" title="Vapor pressure">Vapor pressure</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Virtual_temperature" title="Virtual temperature">Virtual temperature</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wet-bulb_temperature" title="Wet-bulb temperature">Wet-bulb temperature</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wet-bulb_globe_temperature" title="Wet-bulb globe temperature">Wet-bulb globe temperature</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wet-bulb_potential_temperature" title="Wet-bulb potential temperature">Wet-bulb potential temperature</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wind_chill" title="Wind chill">Wind chill</a></li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="background-color: skyblue;width:1%"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Pressure" title="Pressure">Pressure</a></th><td class="navbox-list-with-group navbox-list navbox-odd hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Atmospheric_pressure" title="Atmospheric pressure">Atmospheric pressure</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Baroclinity" title="Baroclinity">Baroclinity</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Barotropic" title="Barotropic" class="mw-redirect">Barotropicity</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Pressure_gradient" title="Pressure gradient">Pressure gradient</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Pressure-gradient_force" title="Pressure-gradient force">Pressure-gradient force (PGF)</a></li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="background-color: skyblue;width:1%"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Velocity" title="Velocity">Velocity</a></th><td class="navbox-list-with-group navbox-list navbox-even hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Maximum_potential_intensity" title="Maximum potential intensity">Maximum potential intensity</a></li></ul>
+</div></td></tr></tbody></table></div>
+
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Vector_calculus" id="mwzg"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Atmospheric_dynamics" id="mwzw"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Conservation_equations" id="mw0A"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Equations_of_fluid_dynamics" id="mw0Q"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Oceanography" id="mw0g"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Convection" id="mw0w"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Heat_transfer" id="mw1A"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Transport_phenomena" id="mw1Q"/></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐web.eqiad.main‐579cc7f7f9‐vfhrq
+Cached time: 20260902163624
+Cache expiry: 2592000
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: false
+Complications: [vary‐revision‐sha1, show‐toc, use‐parsoid]
+CPU time usage: 0.373 seconds
+Real time usage: 0.989 seconds
+Preprocessor visited node count: 1103/1000000
+Revision size: 9005/2097152 bytes
+Post‐expand include size: 33375/2097152 bytes
+Template argument size: 1694/2097152 bytes
+Highest expansion depth: 11/100
+Expensive parser function count: 4/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 21798/5000000 bytes
+Lua time usage: 0.071/10.000 seconds
+Lua memory usage: 7445125/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%  823.026      1 -total
+  5.92%   48.753      1 Template:Short_description
+  3.75%   30.863      1 Template:Cite_web
+  3.64%   29.965      2 Template:Pagetype
+  3.19%   26.276      1 Template:More_citations_needed
+  2.86%   23.567      1 Template:Ambox
+  2.85%   23.479      4 Template:Sfn
+  2.23%   18.337      1 Template:Meteorological_variables
+  2.05%   16.852      1 Template:Navbox
+  1.37%   11.305     11 Template:Main_other
+-->
+
+<!-- Render ID 6f99386d-a6ec-11f1-9a7f-99cfe6ab8e0c -->
+
+<!-- Saved in parser cache with key enwiki:parsoid-pcache:166377:|#|:idhash:useParsoid=1 and timestamp 20260902163624 and revision id 1370366240. Rendering was triggered because: page_view
+ -->
+
+<!-- Parsoid 0.24.0.0-alpha21 -->
+</div><!--
+Post‐processing cache key enwiki:postproc‐parsoid‐pcache:166377:|#|:idhash:enableSectionEditLinks=0!injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1!visibleLinks=wtsingle, generated at 20260904070432
+-->
+</div>
+<div class="footbanner">内容来源：英文 Wikipedia《Advection》（CC BY-SA 4.0）· 镜像生成日期 2026-09-04 · <a href="../index.html">返回课程网页</a></div>
+</div>
+</body>
+</html>

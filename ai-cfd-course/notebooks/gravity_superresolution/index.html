@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二维自引力超分辨率</title>
+<style>@font-face{font-family:CourseChinese;src:url('assets/course-chinese.woff2') format('woff2');font-display:swap;}
+:root{--navy:#17365d;--blue:#2f75b5;--green:#2f6b4f;--gold:#a96000;--ink:#242b35;--gray:#5e6773;--line:#dbe3ec;--pale:#eef4fa}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f7fb;color:var(--ink);font:17px/1.75 system-ui,"Microsoft YaHei",CourseChinese,"Noto Sans CJK SC",sans-serif}a{color:var(--blue);text-underline-offset:3px}nav{background:var(--navy);color:white;padding:14px max(20px,calc((100vw - 1120px)/2));display:flex;gap:22px;flex-wrap:wrap;font-size:14px}nav a{color:#f1f6ff;text-decoration:none}main{max-width:1120px;margin:auto;padding:34px 24px 68px}h1,h2,h3{color:var(--navy);line-height:1.4}h1{font-size:clamp(30px,4.4vw,46px);margin:10px 0 18px}h2{font-size:27px;margin:0 0 18px}h3{font-size:21px;margin:0 0 10px}p{margin:10px 0 16px}header{padding:10px 0 28px}.eyebrow{font-size:14px;color:var(--blue);letter-spacing:.12em}.lead{font-size:20px;max-width:870px}.downloads{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.button{display:inline-block;border:1px solid var(--blue);border-radius:7px;background:white;padding:9px 17px;text-decoration:none;font-weight:600}.button.primary{background:var(--blue);color:white}section{background:white;border:1px solid var(--line);border-radius:12px;margin:24px 0;padding:28px}.introgrid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.tag{color:var(--gray);font-size:14px}img{max-width:100%;height:auto;display:block}.diagram{width:100%;border-radius:8px;background:white;margin:16px 0}.method{border-top:1px solid var(--line);padding:25px 0 7px}.method:first-of-type{border:0;padding-top:0}.method-title{display:flex;align-items:baseline;gap:12px}.number{background:var(--pale);color:var(--blue);font-size:16px;font-weight:700;border-radius:50%;display:inline-grid;place-items:center;min-width:34px;height:34px}.points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}.points div{background:#f3f6fa;border-radius:7px;padding:14px;font-size:15px}.points strong{display:block;color:var(--navy);margin-bottom:5px}.equations{background:var(--pale);padding:18px 20px;border-radius:8px;font-family:Cambria,"Times New Roman",serif;font-size:20px;overflow-x:auto;white-space:nowrap;line-height:2}.formula{font-family:Cambria,"Times New Roman",serif;background:#f1f6f1;padding:12px 18px;border-radius:7px;font-size:19px}.viewer-controls{display:flex;align-items:center;gap:16px;margin:20px 0;flex-wrap:wrap}.viewer-controls button{font:inherit;color:var(--navy);background:var(--pale);border:1px solid #bdcbdc;border-radius:6px;padding:5px 15px;cursor:pointer}.viewer-controls input{flex:1;min-width:170px}.caption{font-size:14px;color:var(--gray);margin-top:10px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0}th,td{text-align:left;border-bottom:1px solid var(--line);padding:13px 12px}thead{color:var(--navy);background:var(--pale)}tbody tr:last-child{background:#f1f6f1}code{background:#edf2f8;padding:2px 6px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:.88em}pre{background:#14283f;color:#f0f5fa;padding:18px;overflow:auto;border-radius:8px;font:14px/1.6 ui-monospace,Consolas,monospace}pre code{background:none;padding:0;font-size:inherit}details{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}summary{cursor:pointer;color:var(--blue)}footer{font-size:14px;color:var(--gray);padding-top:15px}.refs{display:grid;grid-template-columns:1fr 1fr;gap:15px}.refs p{margin:0;background:#f3f6fa;padding:14px;border-radius:8px;font-size:15px}@media(max-width:700px){main{padding:24px 12px 50px}section{padding:20px 15px}.introgrid,.points,.refs{grid-template-columns:1fr}.lead{font-size:18px}h2{font-size:24px}nav{gap:15px}.equations{font-size:17px}.diagram{margin:10px 0}}
+
+pre.syntax{background:#14283f;color:#edf4fa}pre.syntax code{color:inherit;background:transparent;padding:0;font:inherit}
+.syntax .k,.syntax .kc,.syntax .kd,.syntax .kn,.syntax .kp,.syntax .kr,.syntax .kt{color:#d2a8ff}
+.syntax .s,.syntax .s1,.syntax .s2,.syntax .sa,.syntax .sb,.syntax .sc,.syntax .sd,.syntax .se,.syntax .sh,.syntax .si,.syntax .sr,.syntax .ss,.syntax .dl{color:#a5d6ff}
+.syntax .c,.syntax .c1,.syntax .ch,.syntax .cm,.syntax .cp,.syntax .cpf,.syntax .cs{color:#9fb0c2;font-style:italic}
+.syntax .nf,.syntax .fm,.syntax .nc,.syntax .nd{color:#79c0ff}
+.syntax .nb,.syntax .bp{color:#ffa657}
+.syntax .m,.syntax .mb,.syntax .mf,.syntax .mh,.syntax .mi,.syntax .mo,.syntax .il{color:#f2cc60}
+.syntax .o,.syntax .ow{color:#ffb4a2}
+.syntax .n,.syntax .na,.syntax .nn,.syntax .nv,.syntax .vc,.syntax .vg,.syntax .vi,.syntax .vm{color:#edf4fa}
+.syntax .p{color:#b6c7d9}.syntax .w{color:inherit}
+</style></head><body>
+<nav><a href="../../index.zh-cn.html">课程主页</a><a href="checkpoints/index.html">练习</a><a href="#methods">方法</a><a href="#results">结果</a><a href="#ratios">倍率</a></nav>
+<main><header><h1>二维自引力超分辨率</h1>
+<div class="downloads"><a class="button primary" href="checkpoints/index.html">练习</a><a class="button" href="gravity_sr_2d_learning.zip" download>下载代码</a><a class="button" href="lec6_physics_informed_gravity_sr.ipynb" download>完整 Notebook</a></div>
+<img class="diagram" src="assets/task.svg" alt="7 帧 16×16 粗场重建为 13 帧 64×64 细场">
+</header>
+<section id="simulation"><h2>流场模拟</h2>
+<p>状态 <b>q = (ρ,m<sub>x</sub>,m<sub>y</sub>)</b>：ρ 为密度，m<sub>x</sub> = ρu、m<sub>y</sub> = ρv 为动量密度，u、v 为速度。</p>
+<div class="equations">∂<sub>t</sub>ρ + ∇·m = 0<br>∂<sub>t</sub>m + ∇·(m⊗u + pI) = ρg<br>∇²Φ = κ(ρ − ρ̄)，g = −∇Φ</div>
+<details><summary>符号与设置</summary><p>p = c<sub>s</sub>²ρ 为等温压强，c<sub>s</sub> = 0.3；Φ 为引力势，g 为引力加速度，κ = 4 为引力系数，ρ̄ = 1 为平均密度。I 为单位张量，⊗ 为外积，∇ 为空间微分算子。</p><p>二维周期区域，边长 L = 2π，所有数值均已无量纲化。Rusanov 通量、RK2 积分和 FFT Poisson 求解生成数据，积分步长 0.002。</p></details>
+<img class="" src="assets/evolution.png" alt="密度演化及 κ=4、κ=0 对比" loading="lazy">
+<p class="caption">κ = 4：引力聚集；κ = 0：压力展宽。</p></section>
+<section id="methods"><h2>方法</h2>
+<article class="method"><h3>A · 插值</h3><p>时间线性插值，空间双三次插值，再保持粗单元平均。</p>
+<img class="diagram" src="assets/method_interpolation.svg" alt="时间与空间插值、平均校正" loading="lazy">
+</article>
+<article class="method"><h3>B · CNN</h3><p>卷积神经网络（CNN）提取空间特征，再沿时间卷积。输出为插值场的修正。</p>
+<img class="diagram" src="assets/method_cnn.svg" alt="空间卷积、时间卷积与输出修正" loading="lazy">
+<p>密度按正权重分配，动量修正减去块平均。观测帧保持局部粗平均，中间帧保持总质量与总动量。</p>
+</article>
+<article class="method"><h3>C · 物理约束</h3><p>沿用同一网络，加入相邻帧的动力学残差。</p>
+<img class="diagram" src="assets/method_physics.svg" alt="连续性与含自引力的动量方程约束相邻帧" loading="lazy">
+<details><summary>损失与残差</summary><div class="formula">J = J<sub>d</sub> + λJ<sub>p</sub></div><p>J<sub>d</sub> 为标签误差均方，J<sub>p</sub> 为归一化残差均方；λ 为物理项权重，上限 0.03。</p><p><code>Rₙ = (qₙ₊₁ − qₙ)/Δt − [Fₕ(qₙ₊₁) + Fₕ(qₙ)]/2</code></p><p>qₙ 为第 n 帧状态，Δt = 0.06；Fₕ 是离散方程给出的变化率，含通量散度和引力项，h = L/64 为网格间距。各分量残差除以 s<sub>c</sub>/t<sub>J</sub>，s<sub>c</sub> 为训练均方根尺度，t<sub>J</sub> = 1/√(κρ̄) = 0.5 为 Jeans 时间。</p></details>
+</article></section>
+<section id="data"><h2>数据</h2>
+<div class="points"><div><strong>粗观测</strong>7 帧 · 16×16 · ρ、m<sub>x</sub>、m<sub>y</sub></div><div><strong>目标</strong>13 帧 · 64×64 · 间隔 0.06</div><div><strong>模拟组数</strong>训练 12 · 验证 3 · 测试 4</div></div>
+<p>粗观测由细网格的 4×4 单元平均得到，位于第 0、2、…、12 帧。高分辨率标签位于第 0、4、8、12 帧。两个网络使用相同初始权重和数据。</p></section>
+<section id="results"><h2>重建结果</h2>
+<div class="viewer-controls"><button id="play" type="button">播放</button><input id="time" type="range" min="0" max="12" value="11" step="1" aria-label="选择时刻"><output id="time-label">t = 0.66 · 中间帧</output></div>
+<img class="viewer" id="field-frame" src="assets/frame_11.png" alt="参考、插值、CNN与物理约束CNN的密度对比">
+<noscript><img class="" src="assets/reconstruction.gif" alt="密度重建动画" loading="lazy"></noscript>
+<h3>误差</h3>
+<img class="" src="assets/comparison.png" alt="密度与重建误差" loading="lazy">
+<p class="caption">测试 300 · t = 0.66。上排密度，下排预测减参考；每排共用色标。</p>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>状态 RMSE</th><th>中间帧 RMSE</th><th>引力相对误差</th></tr></thead><tbody><tr><th>插值</th><td>0.0278</td><td>0.0276</td><td>0.0108</td></tr><tr><th>监督 CNN</th><td>0.0296</td><td>0.0406</td><td>0.0276</td></tr><tr><th>物理约束 CNN</th><td>0.0180</td><td>0.0180</td><td>0.0066</td></tr></tbody></table></div>
+<details><summary>误差定义</summary><p>RMSE 为均方根误差。状态误差先按各分量训练尺度归一化，再合并计算；中间帧另算。引力误差为全部测试加速度矢量的相对均方根。</p><p>s<sub>ρ</sub> = RMS(ρ−1)，s<sub>x</sub> = RMS(m<sub>x</sub>)，s<sub>y</sub> = RMS(m<sub>y</sub>)；RMS(z) = √mean(z²)，尺度由训练标签计算。</p></details>
+<details><summary>训练与时间误差</summary><img class="" src="assets/errors.png" alt="验证误差与逐时刻测试误差" loading="lazy"></details>
+</section>
+<section id="ratios"><h2>空间倍率</h2><p>倍率为细、粗网格每边单元数之比。每方向 ×100 对应 2×2 → 200×200，单元总数为原来的 10,000 倍。</p><img src="assets/ratio_grid.png" alt="六种倍率的粗网格与CNN重建" loading="lazy"><p class="caption">上排粗场，下排 CNN 预测；同一测试初始条件、同一时刻，共用密度色标。</p><p>密度起伏为 ρ−1，表示相对平均密度的偏离；下表密度误差以参考起伏大小归一化。引力误差比较预测与参考密度产生的加速度。</p><div class="table-wrap"><table><thead><tr><th>每个方向</th><th>输入网格</th><th>密度起伏误差</th><th>引力误差</th></tr></thead><tbody><tr><th>×4</th><td>50×50</td><td>0.19%</td><td>0.01%</td></tr><tr><th>×10</th><td>20×20</td><td>2.34%</td><td>0.34%</td></tr><tr><th>×20</th><td>10×10</td><td>16.58%</td><td>4.98%</td></tr><tr><th>×100</th><td>2×2</td><td>90.80%</td><td>79.15%</td></tr></tbody></table></div><p>参考场直接在 200×200 网格模拟，各倍率分别训练一个空间 CNN。</p><p><a href="ratios.html">定义、重建图与误差计算</a></p></section><section id="code"><h2>代码</h2><p><a href="checkpoints/index.html">练习目录</a> · <a href="gravity_sr_2d_learning.zip" download>下载代码</a></p>
+<pre class="syntax"><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>matplotlib<span class="w"> </span>torch<span class="w"> </span>ipykernel<span class="w"> </span>jupyterlab
+python<span class="w"> </span>-m<span class="w"> </span>jupyter<span class="w"> </span>lab</code></pre><p>按 01—06 顺序完成练习。进度保存在 <code>checkpoints/work/</code>。</p><details><summary>完整代码</summary><p><a href="lec6_physics_informed_gravity_sr.ipynb" download>Notebook</a> · <a href="gravity_sr_2d.py" download>Python</a></p><pre class="syntax"><code class="language-bash">python<span class="w"> </span>gravity_sr_2d.py</code></pre><p>输出写入 <code>results_2d/</code>。</p></details></section>
+<section id="papers"><h2>论文</h2><div class="refs"><p><a href="https://doi.org/10.1016/j.jcp.2023.112438">PhySR · 2023</a><br>时空超分辨率与方程损失。</p><p><a href="https://doi.org/10.1088/2632-2153/ad3a32">GRINN · 2024</a><br>自引力气体的神经方程求解。</p><p><a href="https://arxiv.org/abs/2607.28604">Cosmo-SPINN · 2026</a><br>暗物质波场的物理约束重建。</p><p><a href="https://doi.org/10.1093/mnras/stad3940">宇宙学超分辨率 III · 2024</a><br>时间一致的粒子重建。</p></div></section>
+</main>
+<script>
+const times=[0.0, 0.06, 0.12, 0.18, 0.24, 0.3, 0.36, 0.42, 0.48, 0.54, 0.6, 0.6599999999999999, 0.72];const slider=document.getElementById('time'),image=document.getElementById('field-frame'),label=document.getElementById('time-label'),button=document.getElementById('play');let timer=null;
+function showFrame(){const i=Number(slider.value);image.src='assets/frame_'+String(i).padStart(2,'0')+'.png';label.textContent='t = '+times[i].toFixed(2)+' · '+(i%2===0?'观测时刻':'中间帧');}
+slider.addEventListener('input',showFrame);button.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;button.textContent='播放';}else{button.textContent='暂停';timer=setInterval(()=>{slider.value=(Number(slider.value)+1)%times.length;showFrame();},350);}});showFrame();
+</script></body></html>

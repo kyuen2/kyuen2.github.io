@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kolmogorov microscales · Wikipedia 镜像 · AI 驱动的计算流体力学</title>
+<style>
+:root{--navy:#3A0073;--blue:#4D0099}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#22303f;font:16px/1.8 "LXGW WenKai","Noto Sans SC","Microsoft YaHei",Georgia,serif}
+a{color:var(--blue)}
+.topbar{background:var(--navy);color:#fff;font-size:.85rem;padding:8px 16px;text-align:center}
+.topbar a{color:#d9c8f0}
+.wrap{max-width:920px;margin:0 auto;padding:22px 22px 40px}
+.banner{background:#fff8e1;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:.9rem;color:#5c4a1e;margin-bottom:22px;line-height:1.7}
+.banner .en{color:#8a7a4a;font-style:italic;font-size:.85em}
+.content{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:28px 34px;box-shadow:0 2px 8px rgba(58,0,115,.06);overflow-wrap:break-word}
+.content h1{font-size:1.7rem;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:.4rem;margin-bottom:1rem}
+.content h2{font-size:1.3rem;color:var(--navy);margin-top:1.6rem;border-bottom:1px solid #dde;padding-bottom:.2rem}
+.content h3{font-size:1.1rem;color:#33475e;margin-top:1.3rem}
+.content p{margin:.8rem 0}
+.content img{max-width:100%;height:auto}
+.content table{border-collapse:collapse;margin:1rem 0;max-width:100%}
+.content table td,.content table th{border:1px solid #cdd5e0;padding:6px 10px;vertical-align:top}
+.content .infobox{float:right;clear:right;margin:0 0 16px 18px;border:1px solid #cdd5e0;background:#f8f9fa;font-size:.85rem;max-width:320px}
+.content .infobox img{max-width:240px;height:auto}
+.content .thumb{float:right;clear:right;margin:6px 0 12px 18px;background:#f8f9fa;border:1px solid #cdd5e0;padding:4px}
+.content .thumb img{display:block;max-width:280px}
+.content .thumbcaption,.content .gallerytext{font-size:.8rem;color:#666;padding:3px 2px}
+.content .hatnote,.content .rellink,.content .dablink{font-style:italic;color:#666;font-size:.92em}
+.content .toc,.content #toc{background:#f8f9fa;border:1px solid #d8dde5;border-radius:8px;padding:10px 18px;display:table;font-size:.9rem}
+.content blockquote{border-left:3px solid #dde;padding-left:12px;color:#444;margin:.8rem 0}
+.content sup.reference{font-size:.72rem}
+.content .navbox{font-size:.82rem}
+.footbanner{margin-top:24px;font-size:.82rem;color:#666;text-align:center;line-height:1.7}
+@media (max-width:640px){.wrap{padding:12px}.content{padding:18px 16px}.content .infobox,.content .thumb{float:none;margin:12px auto;display:table}}
+</style>
+</head>
+<body>
+<div class="topbar">AI 驱动的计算流体力学 · 课程资料镜像&nbsp;&nbsp;<a href="../index.html">课程首页</a> · <a href="https://en.wikipedia.org/wiki/Kolmogorov%20microscales" target="_blank" rel="noopener">Wikipedia 原始條目</a></div>
+<div class="wrap">
+<div class="banner" lang="zh-CN">
+<strong>本页内容取自英文 Wikipedia《Kolmogorov microscales》条目</strong>（快照日期 2026-09-04），原作者为 Wikipedia 贡献者，
+内容以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授权分享，
+作者名单见<a href="https://en.wikipedia.org/w/index.php?title=Kolmogorov%20microscales&action=history" target="_blank" rel="noopener">条目修订历史</a>。本镜像页仅供本课程教学使用，同样以 CC BY-SA 4.0 提供。
+如需引用，请遵循授权条款并优先核对<a href="https://en.wikipedia.org/wiki/Kolmogorov%20microscales" target="_blank" rel="noopener">原始条目</a>的最新版本。<br>
+<span class="en">Content mirrored from English Wikipedia (“Kolmogorov microscales”), © its contributors, licensed under CC BY-SA 4.0. See the original article and its history for authorship.</span>
+</div>
+<div class="content" id="mw-content-text">
+<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha21" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="shortdescription nomobile noexcerpt noprint searchaux" style="display:none" about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw='{"parts":[{"template":{"target":{"wt":"short description","href":"./Template:Short_description"},"params":{"1":{"wt":"Smallest length scales in turbulent fluid flow"}},"i":0}}]}'>Smallest length scales in turbulent fluid flow</div><span class="mw-empty-elt" about="#mwt1"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_with_short_description"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Short_description_matches_Wikidata"/></span>
+<p id="mwAw">In <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Fluid_dynamics" title="Fluid dynamics" id="mwBA">fluid dynamics</a>, <b id="mwBQ">Kolmogorov microscales</b> are the smallest <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Length_scale" title="Length scale" id="mwBg">scales</a> in  <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Turbulence" title="Turbulence" id="mwBw">turbulent flow</a>. At the Kolmogorov scale, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Viscosity" title="Viscosity" id="mwCA">viscosity</a> dominates and the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Turbulence_kinetic_energy" title="Turbulence kinetic energy" id="mwCQ">turbulence kinetic energy</a> is <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dissipated" title="Dissipated" class="mw-redirect" id="mwCg">dissipated</a> into <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Internal_Energy" title="Internal Energy" class="mw-redirect" id="mwCw">thermal energy</a>. They are defined<sup about="#mwt4" class="mw-ref reference" id="cite_ref-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-1"}}'><a href="#cite_note-1" id="mwDA"><span class="mw-reflink-text" id="mwDQ"><span class="cite-bracket" id="mwDg">[</span>1<span class="cite-bracket" id="mwDw">]</span></span></a></sup> by</p>
+<table class="wikitable" id="mwEA">
+<tbody id="mwEQ"><tr id="mwEg"><td id="mwEw">Kolmogorov length scale</td>
+<td id="mwFA"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt5" id="mwFQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\eta = \\left( \\frac{\\nu^3}{\\varepsilon} \\right)^{1/4}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \eta =\left({\frac {\nu ^{3}}{\varepsilon }}\right)^{1/4}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>η<!-- η --></mi>
+        <mo>=</mo>
+        <msup>
+          <mrow>
+            <mo>(</mo>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <msup>
+                  <mi>ν<!-- ν --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mn>3</mn>
+                  </mrow>
+                </msup>
+                <mi>ε<!-- ε --></mi>
+              </mfrac>
+            </mrow>
+            <mo>)</mo>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>1</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>4</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \eta =\left({\frac {\nu ^{3}}{\varepsilon }}\right)^{1/4}}</annotation>
+  </semantics>
+</math></span><img src="img/3ac84fe302354517.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.505ex; width:13.535ex; height:6.843ex;" alt="{\displaystyle \eta =\left({\frac {\nu ^{3}}{\varepsilon }}\right)^{1/4}}"/></span></td></tr>
+<tr id="mwFg">
+<td id="mwFw">Kolmogorov time scale</td>
+<td id="mwGA"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt6" id="mwGQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\tau_\\eta = \\sqrt{ \\frac{\\nu}{\\varepsilon} }"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \tau _{\eta }={\sqrt {\frac {\nu }{\varepsilon }}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>τ<!-- τ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>η<!-- η --></mi>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <msqrt>
+            <mfrac>
+              <mi>ν<!-- ν --></mi>
+              <mi>ε<!-- ε --></mi>
+            </mfrac>
+          </msqrt>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \tau _{\eta }={\sqrt {\frac {\nu }{\varepsilon }}}}</annotation>
+  </semantics>
+</math></span><img src="img/e4f9f2e17efd82dd.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.671ex; width:9.566ex; height:6.343ex;" alt="{\displaystyle \tau _{\eta }={\sqrt {\frac {\nu }{\varepsilon }}}}"/></span></td></tr>
+<tr id="mwGg">
+<td id="mwGw">Kolmogorov velocity scale</td>
+<td id="mwHA"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt7" id="mwHQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"u_\\eta = \\left( \\nu \\varepsilon \\right)^{1/4}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u_{\eta }=\left(\nu \varepsilon \right)^{1/4}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>η<!-- η --></mi>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <msup>
+          <mrow>
+            <mo>(</mo>
+            <mrow>
+              <mi>ν<!-- ν --></mi>
+              <mi>ε<!-- ε --></mi>
+            </mrow>
+            <mo>)</mo>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>1</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>4</mn>
+          </mrow>
+        </msup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{\eta }=\left(\nu \varepsilon \right)^{1/4}}</annotation>
+  </semantics>
+</math></span><img src="img/19446640b2ae3e16.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.005ex; width:12.31ex; height:3.676ex;" alt="{\displaystyle u_{\eta }=\left(\nu \varepsilon \right)^{1/4}}"/></span></td></tr>
+</tbody></table>
+<p id="mwHg">where </p>
+<ul id="mwHw"><li id="mwIA"><span class="texhtml mvar" style="font-style:italic;" about="#mwt8" typeof="mw:Transclusion" id="mwIQ" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"ε"}},"i":0}}]}'>ε</span> is the average rate of dissipation of turbulence kinetic energy per unit mass, and</li>
+<li id="mwIg"><span class="texhtml mvar" style="font-style:italic;" about="#mwt9" typeof="mw:Transclusion" id="mwIw" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"ν"}},"i":0}}]}'>ν</span> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Kinematic_viscosity" title="Kinematic viscosity" class="mw-redirect" id="mwJA">kinematic viscosity</a> of the fluid.</li></ul>
+<p id="mwJQ">Typical values of the Kolmogorov length scale, for <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Atmospheric_circulation" title="Atmospheric circulation" id="mwJg">atmospheric motion</a> in which the large eddies have length scales on the order of kilometers, range from 0.1 to 10 millimeters; for smaller flows such as in laboratory systems, <span class="texhtml mvar" style="font-style:italic;" about="#mwt10" typeof="mw:Transclusion" id="mwJw" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"η"}},"i":0}}]}'>η</span> may be much smaller.<sup about="#mwt11" class="mw-ref reference" id="cite_ref-2" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-2"}}'><a href="#cite_note-2" id="mwKA"><span class="mw-reflink-text" id="mwKQ"><span class="cite-bracket" id="mwKg">[</span>2<span class="cite-bracket" id="mwKw">]</span></span></a></sup></p>
+
+<p id="mwLA">In 1941, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Andrey_Kolmogorov" title="Andrey Kolmogorov" id="mwLQ">Andrey Kolmogorov</a> introduced the hypothesis that the smallest scales of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Turbulence" title="Turbulence" id="mwLg">turbulence</a> are universal (similar for every <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Turbulent_flow" title="Turbulent flow" class="mw-redirect" id="mwLw">turbulent flow</a>) and that they depend only on <span class="texhtml mvar" style="font-style:italic;" about="#mwt12" typeof="mw:Transclusion" id="mwMA" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"ε"}},"i":0}}]}'>ε</span> and <span class="texhtml mvar" style="font-style:italic;" about="#mwt13" typeof="mw:Transclusion" id="mwMQ" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"ν"}},"i":0}}]}'>ν</span>.<sup about="#mwt18" class="mw-ref reference" id="cite_ref-3" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-3"}}'><a href="#cite_note-3" id="mwMg"><span class="mw-reflink-text" id="mwMw"><span class="cite-bracket" id="mwNA">[</span>3<span class="cite-bracket" id="mwNQ">]</span></span></a></sup> The definitions of the Kolmogorov microscales can be obtained using this idea and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dimensional_analysis" title="Dimensional analysis" id="mwNg">dimensional analysis</a>.  Since the dimension of kinematic viscosity is length<sup id="mwNw">2</sup>/time, and the dimension of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Energy_dissipation" title="Energy dissipation" class="mw-redirect" id="mwOA">energy dissipation</a> rate per unit mass is length<sup id="mwOQ">2</sup>/time<sup id="mwOg">3</sup>, the only combination that has the dimension of time is <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt19" id="mwOw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" \\tau_\\eta=\\sqrt{ \\tfrac \\nu \\varepsilon }"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \tau _{\eta }={\sqrt {\tfrac {\nu }{\varepsilon }}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>τ<!-- τ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>η<!-- η --></mi>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <msqrt>
+            <mstyle displaystyle="false" scriptlevel="0">
+              <mfrac>
+                <mi>ν<!-- ν --></mi>
+                <mi>ε<!-- ε --></mi>
+              </mfrac>
+            </mstyle>
+          </msqrt>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \tau _{\eta }={\sqrt {\tfrac {\nu }{\varepsilon }}}}</annotation>
+  </semantics>
+</math></span><img src="img/610befc818d79fcd.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:9.205ex; height:4.843ex;" alt="{\displaystyle \tau _{\eta }={\sqrt {\tfrac {\nu }{\varepsilon }}}}"/></span> which is the Kolmogorov time scale.  Similarly, the Kolmogorov length scale is the only combination of <span class="texhtml mvar" style="font-style:italic;" about="#mwt14" typeof="mw:Transclusion" id="mwPA" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"ε"}},"i":0}}]}'>ε</span> and <span class="texhtml mvar" style="font-style:italic;" about="#mwt15" typeof="mw:Transclusion" id="mwPQ" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"ν"}},"i":0}}]}'>ν</span> that has dimension of length.</p>
+
+<p id="mwPg">Alternatively, the definition of the Kolmogorov time scale can be obtained from the inverse of the mean square <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Strain_rate_tensor" title="Strain rate tensor" class="mw-redirect" id="mwPw">strain rate tensor</a>, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt21" id="mwQA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" \\tau_\\eta = \\tfrac{1}{\\sqrt{2 \\langle E_{ij} E_{ij} \\rangle}},"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \tau _{\eta }={\tfrac {1}{\sqrt {2\langle E_{ij}E_{ij}\rangle }}},}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>τ<!-- τ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>η<!-- η --></mi>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mstyle displaystyle="false" scriptlevel="0">
+            <mfrac>
+              <mn>1</mn>
+              <msqrt>
+                <mn>2</mn>
+                <mo fence="false" stretchy="false">⟨<!-- ⟨ --></mo>
+                <msub>
+                  <mi>E</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                    <mi>j</mi>
+                  </mrow>
+                </msub>
+                <msub>
+                  <mi>E</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                    <mi>j</mi>
+                  </mrow>
+                </msub>
+                <mo fence="false" stretchy="false">⟩<!-- ⟩ --></mo>
+              </msqrt>
+            </mfrac>
+          </mstyle>
+        </mrow>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \tau _{\eta }={\tfrac {1}{\sqrt {2\langle E_{ij}E_{ij}\rangle }}},}</annotation>
+  </semantics>
+</math></span><img src="img/7fff876ae2fe2240.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -3.171ex; width:15.177ex; height:5.509ex;" alt="{\displaystyle \tau _{\eta }={\tfrac {1}{\sqrt {2\langle E_{ij}E_{ij}\rangle }}},}"/></span> which also gives <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt22" id="mwQQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" \\tau_\\eta = \\sqrt{ \\tfrac \\nu \\varepsilon }"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \tau _{\eta }={\sqrt {\tfrac {\nu }{\varepsilon }}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>τ<!-- τ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>η<!-- η --></mi>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <msqrt>
+            <mstyle displaystyle="false" scriptlevel="0">
+              <mfrac>
+                <mi>ν<!-- ν --></mi>
+                <mi>ε<!-- ε --></mi>
+              </mfrac>
+            </mstyle>
+          </msqrt>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \tau _{\eta }={\sqrt {\tfrac {\nu }{\varepsilon }}}}</annotation>
+  </semantics>
+</math></span><img src="img/610befc818d79fcd.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:9.205ex; height:4.843ex;" alt="{\displaystyle \tau _{\eta }={\sqrt {\tfrac {\nu }{\varepsilon }}}}"/></span> using the definition of the energy dissipation rate per unit mass <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt23" id="mwQg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" \\varepsilon = 2 \\nu \\langle E_{ij} E_{ij} \\rangle ."}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \varepsilon =2\nu \langle E_{ij}E_{ij}\rangle .}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ε<!-- ε --></mi>
+        <mo>=</mo>
+        <mn>2</mn>
+        <mi>ν<!-- ν --></mi>
+        <mo fence="false" stretchy="false">⟨<!-- ⟨ --></mo>
+        <msub>
+          <mi>E</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mi>j</mi>
+          </mrow>
+        </msub>
+        <msub>
+          <mi>E</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mi>j</mi>
+          </mrow>
+        </msub>
+        <mo fence="false" stretchy="false">⟩<!-- ⟩ --></mo>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \varepsilon =2\nu \langle E_{ij}E_{ij}\rangle .}</annotation>
+  </semantics>
+</math></span><img src="img/b53c897ccdb34335.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.005ex; width:15.417ex; height:3.009ex;" alt="{\displaystyle \varepsilon =2\nu \langle E_{ij}E_{ij}\rangle .}"/></span> Then the Kolmogorov length scale can be obtained as the scale at which the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Reynolds_number" title="Reynolds number" id="mwQw">Reynolds number</a> (<span class="texhtml " about="#mwt20" typeof="mw:Transclusion" id="mwRA" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"Re"}},"i":0}}]}'>Re</span>) is equal to 1, </p>
+<dl id="mwRQ"><dd id="mwRg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt24" id="mwRw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" \\mathrm{Re} = \\frac{UL}{\\nu} = \\frac{(\\eta/\\tau_\\eta) \\eta}{\\nu} = 1."}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathrm {Re} ={\frac {UL}{\nu }}={\frac {(\eta /\tau _{\eta })\eta }{\nu }}=1.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="normal">R</mi>
+          <mi mathvariant="normal">e</mi>
+        </mrow>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi>U</mi>
+              <mi>L</mi>
+            </mrow>
+            <mi>ν<!-- ν --></mi>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mo stretchy="false">(</mo>
+              <mi>η<!-- η --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mo>/</mo>
+              </mrow>
+              <msub>
+                <mi>τ<!-- τ --></mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>η<!-- η --></mi>
+                </mrow>
+              </msub>
+              <mo stretchy="false">)</mo>
+              <mi>η<!-- η --></mi>
+            </mrow>
+            <mi>ν<!-- ν --></mi>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mn>1.</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathrm {Re} ={\frac {UL}{\nu }}={\frac {(\eta /\tau _{\eta })\eta }{\nu }}=1.}</annotation>
+  </semantics>
+</math></span><img src="img/9ac73d0575a67365.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.838ex; width:26.271ex; height:5.676ex;" alt="{\displaystyle \mathrm {Re} ={\frac {UL}{\nu }}={\frac {(\eta /\tau _{\eta })\eta }{\nu }}=1.}"/></span></dd></dl>
+
+<p id="mwSA">Kolmogorov's 1941 theory is a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Mean_field_theory" title="Mean field theory" class="mw-redirect" id="mwSQ">mean field theory</a> since it assumes that the relevant dynamical parameter is the mean energy dissipation rate.  In <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Fluid_turbulence" title="Fluid turbulence" class="mw-redirect" id="mwSg">fluid turbulence</a>, the energy dissipation rate fluctuates in space and time, so it is possible to think of the microscales as quantities that also vary in space and time.  However, standard practice is to use mean field values since they represent the typical values of the smallest scales in a given flow. In 1961, Kolomogorov published a refined version of the similarity hypotheses that accounts for the log-normal distribution of the dissipation rate.<sup about="#mwt27" class="mw-ref reference" id="cite_ref-4" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-4"}}'><a href="#cite_note-4" id="mwSw"><span class="mw-reflink-text" id="mwTA"><span class="cite-bracket" id="mwTQ">[</span>4<span class="cite-bracket" id="mwTg">]</span></span></a></sup></p>
+
+</section><section data-mw-section-id="1" id="mwTw" aria-labelledby="See_also"><div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul id="mwUA"><li id="mwUQ"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Taylor_microscale" title="Taylor microscale" id="mwUg">Taylor microscale</a></li>
+<li id="mwUw"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Integral_length_scale" title="Integral length scale" id="mwVA">Integral length scale</a></li>
+<li id="mwVQ"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Batchelor_scale" title="Batchelor scale" id="mwVg">Batchelor scale</a></li></ul>
+
+</section><section data-mw-section-id="2" id="mwVw" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<span class="mw-empty-elt" about="#mwt28" typeof="mw:Transclusion" id="mwWA" data-mw='{"parts":[{"template":{"target":{"wt":"reflist","href":"./Template:Reflist"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1327269900" typeof="mw:Extension/templatestyles" about="#mwt29" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt28" id="mwWQ">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt30" id="mwWg" data-mw='{"name":"references","attrs":{"group":"","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" id="mwWw"><li about="#cite_note-1" id="cite_note-1" data-mw-footnote-number="1"><span class="mw-cite-backlink" id="mwXA"><a href="#cite_ref-1" rel="mw:referencedBy" id="mwXQ"><span class="mw-linkback-text" id="mwXg">↑</span></a></span> <span id="mw-reference-text-cite_note-1" class="mw-reference-text reference-text"><style data-mw-deduplicate="TemplateStyles:r1333433106" typeof="mw:Extension/templatestyles mw:Transclusion" about="#mwt2" id="mwXw" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite book","href":"./Template:Cite_book"},"params":{"title":{"wt":"Turbulence and Random Processes in Fluid Mechanics"},"year":{"wt":"1992"},"publisher":{"wt":"Cambridge University Press"},"isbn":{"wt":"978-0521422130"},"author":{"wt":"M. T. Landahl"},"edition":{"wt":"2nd"},"author2":{"wt":"E. Mollo-Christensen"},"page":{"wt":"10"}},"i":0}}]}'>.mw-parser-output cite.citation{font-style:inherit;word-wrap:break-word}.mw-parser-output .citation q{quotes:"\"""\"""'""'"}.mw-parser-output .citation:target{background-color:rgba(0,127,255,0.133)}.mw-parser-output .id-lock-free.id-lock-free a{background:url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-limited.id-lock-limited a,.mw-parser-output .id-lock-registration.id-lock-registration a{background:url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-subscription.id-lock-subscription a{background:url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .cs1-ws-icon a{background:url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")right 0.1em center/12px no-repeat}body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-free a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-limited a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-registration a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-subscription a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .cs1-ws-icon a{background-size:contain;padding:0 1em 0 0}.mw-parser-output .cs1-code{color:inherit;background:inherit;border:none;padding:inherit}.mw-parser-output .cs1-hidden-error{display:none;color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-visible-error{color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-maint{display:none;color:#085;margin-left:0.3em}.mw-parser-output .cs1-kern-left{padding-left:0.2em}.mw-parser-output .cs1-kern-right{padding-right:0.2em}.mw-parser-output .citation .mw-selflink{font-weight:inherit}@media screen{.mw-parser-output .cs1-format{font-size:95%}html.skin-theme-clientpref-night .mw-parser-output .cs1-maint{color:#18911f}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .cs1-maint{color:#18911f}}</style><cite id="CITEREFM._T._LandahlE._Mollo-Christensen1992" class="citation book cs1" about="#mwt2">M. T. Landahl; E. Mollo-Christensen (1992). <i id="mwYA">Turbulence and Random Processes in Fluid Mechanics</i> (2nd<span typeof="mw:Entity" id="mwYQ"> </span>ed.). Cambridge University Press. p.<span typeof="mw:Entity" id="mwYg"> </span>10. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect" id="mwYw">ISBN</a><span typeof="mw:Entity" id="mwZA"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/978-0521422130" title="Special:BookSources/978-0521422130" id="mwZQ"><bdi id="mwZg">978-0521422130</bdi></a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Turbulence+and+Random+Processes+in+Fluid+Mechanics&amp;rft.pages=10&amp;rft.edition=2nd&amp;rft.pub=Cambridge+University+Press&amp;rft.date=1992&amp;rft.isbn=978-0521422130&amp;rft.au=M.+T.+Landahl&amp;rft.au=E.+Mollo-Christensen&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AKolmogorov+microscales" class="Z3988" about="#mwt2" id="mwZw"></span></span></li>
+<li about="#cite_note-2" id="cite_note-2" data-mw-footnote-number="2"><span class="mw-cite-backlink" id="mwaA"><a href="#cite_ref-2" rel="mw:referencedBy" id="mwaQ"><span class="mw-linkback-text" id="mwag">↑</span></a></span> <span id="mw-reference-text-cite_note-2" class="mw-reference-text reference-text">George, William K. "Lectures in Turbulence for the 21st Century." Department of Thermo and Fluid Engineering, Chalmers University of Technology, Göteborg, Sweden (2005).p 64 [online] <a rel="mw:ExtLink nofollow" href="http://www.turbulence-online.com/Publications/Lecture_Notes/Turbulence_Lille/TB_16January2013.pdf" class="external free" id="mwaw">http://www.turbulence-online.com/Publications/Lecture_Notes/Turbulence_Lille/TB_16January2013.pdf</a></span></li>
+<li about="#cite_note-3" id="cite_note-3" data-mw-footnote-number="3"><span class="mw-cite-backlink" id="mwbA"><a href="#cite_ref-3" rel="mw:referencedBy" id="mwbQ"><span class="mw-linkback-text" id="mwbg">↑</span></a></span> <span id="mw-reference-text-cite_note-3" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt16" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwbw" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal ","href":"./Template:Cite_journal"},"params":{"last1":{"wt":"Kolmogorov"},"first1":{"wt":"A. N."},"title":{"wt":"Local structure of turbulence in an incompressible fluid at very high Reynolds numbers"},"journal":{"wt":"Dokl. Akad. Nauk SSSR"},"date":{"wt":"1941"},"volume":{"wt":"31"},"pages":{"wt":"99–101"}},"i":0}}]}'/><cite id="CITEREFKolmogorov1941" class="citation journal cs1" about="#mwt16">Kolmogorov, A. N. (1941). "Local structure of turbulence in an incompressible fluid at very high Reynolds numbers". <i id="mwcA">Dokl. Akad. Nauk SSSR</i>. <b id="mwcQ">31</b>: <span class="nowrap" id="mwcg">99–</span>101.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Dokl.+Akad.+Nauk+SSSR&amp;rft.atitle=Local+structure+of+turbulence+in+an+incompressible+fluid+at+very+high+Reynolds+numbers&amp;rft.volume=31&amp;rft.pages=99-101&amp;rft.date=1941&amp;rft.aulast=Kolmogorov&amp;rft.aufirst=A.+N.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AKolmogorov+microscales" class="Z3988" about="#mwt16" id="mwcw"></span></span></li>
+<li about="#cite_note-4" id="cite_note-4" data-mw-footnote-number="4"><span class="mw-cite-backlink" id="mwdA"><a href="#cite_ref-4" rel="mw:referencedBy" id="mwdQ"><span class="mw-linkback-text" id="mwdg">↑</span></a></span> <span id="mw-reference-text-cite_note-4" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt25" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwdw" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal ","href":"./Template:Cite_journal"},"params":{"last1":{"wt":"Kolmogorov"},"first1":{"wt":"A. N."},"title":{"wt":"A refinement of previous hypotheses concerning the local structure of turbulence in a viscous incompressible fluid at high Reynolds number"},"journal":{"wt":"Journal of Fluid Mechanics"},"date":{"wt":"1961"},"volume":{"wt":"13"},"issue":{"wt":"1"},"pages":{"wt":"82–85"},"doi":{"wt":"10.1017/S0022112062000518"}},"i":0}}]}'/><cite id="CITEREFKolmogorov1961" class="citation journal cs1" about="#mwt25">Kolmogorov, A. N. (1961). "A refinement of previous hypotheses concerning the local structure of turbulence in a viscous incompressible fluid at high Reynolds number". <i id="mweA">Journal of Fluid Mechanics</i>. <b id="mweQ">13</b> (1): <span class="nowrap" id="mweg">82–</span>85. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mwew">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1017%2FS0022112062000518" class="external text" id="mwfA">10.1017/S0022112062000518</a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Journal+of+Fluid+Mechanics&amp;rft.atitle=A+refinement+of+previous+hypotheses+concerning+the+local+structure+of+turbulence+in+a+viscous+incompressible+fluid+at+high+Reynolds+number&amp;rft.volume=13&amp;rft.issue=1&amp;rft.pages=82-85&amp;rft.date=1961&amp;rft_id=info%3Adoi%2F10.1017%2FS0022112062000518&amp;rft.aulast=Kolmogorov&amp;rft.aufirst=A.+N.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AKolmogorov+microscales" class="Z3988" about="#mwt25" id="mwfQ"></span></span></li>
+</ol></div></div>
+
+<figure class="mw-halign-right" typeof="mw:File" id="mwfg"><span id="mwfw"><video poster="//upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Kolmogorov_Scaled_Scalar_Transport.webm/20px--Kolmogorov_Scaled_Scalar_Transport.webm.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=parser" controls="" preload="none" data-mw-tmh="" height="1" width="1" resource="https://en.wikipedia.org/wiki/File:Kolmogorov_Scaled_Scalar_Transport.webm" data-durationhint="10" class="mw-file-element" id="mwgA"><source src="https://upload.wikimedia.org/wikipedia/commons/1/1f/Kolmogorov_Scaled_Scalar_Transport.webm?utm_source=en.wikipedia.org&amp;utm_campaign=job&amp;utm_content=original" type='video/webm; codecs="vp9"' data-file-width="1920" data-file-height="1492" id="mwgQ"/><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1f/Kolmogorov_Scaled_Scalar_Transport.webm/Kolmogorov_Scaled_Scalar_Transport.webm.240p.vp9.webm" type='video/webm; codecs="vp9, opus"' data-width="308" data-height="240" data-transcodekey="240p.vp9.webm" id="mwgg"/><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1f/Kolmogorov_Scaled_Scalar_Transport.webm/Kolmogorov_Scaled_Scalar_Transport.webm.480p.vp9.webm" type='video/webm; codecs="vp9, opus"' data-width="618" data-height="480" data-transcodekey="480p.vp9.webm" id="mwgw"/><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1f/Kolmogorov_Scaled_Scalar_Transport.webm/Kolmogorov_Scaled_Scalar_Transport.webm.1080p.vp9.webm" type='video/webm; codecs="vp9, opus"' data-width="1390" data-height="1080" data-transcodekey="1080p.vp9.webm" id="mwhA"/></video></span><figcaption id="mwhQ"></figcaption></figure>
+
+<span about="#mwt31" typeof="mw:Transclusion" id="mwhg" data-mw='{"parts":[{"template":{"target":{"wt":"DEFAULTSORT:Kolmogorov Microscales","function":"defaultsort"},"params":{},"i":0}}]}'></span>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Andrey_Kolmogorov" id="mwhw"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Orders_of_magnitude_(length)" id="mwiA"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Turbulence" id="mwiQ"/></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐jobrunner.eqiad.main‐68b68596d7‐c2cm6
+Cached time: 20260902165014
+Cache expiry: 2592000
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: false
+Complications: [vary‐revision‐sha1, use‐parsoid]
+CPU time usage: 0.380 seconds
+Real time usage: 0.747 seconds
+Preprocessor visited node count: 410/1000000
+Revision size: 4481/2097152 bytes
+Post‐expand include size: 6907/2097152 bytes
+Template argument size: 675/2097152 bytes
+Highest expansion depth: 8/100
+Expensive parser function count: 1/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 8465/5000000 bytes
+Lua time usage: 0.095/10.000 seconds
+Lua memory usage: 4055047/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%  600.271      1 -total
+ 16.86%  101.211      1 Template:Short_description
+ 12.04%   72.260      1 Template:Cite_book
+  8.48%   50.882      2 Template:Pagetype
+  5.17%   31.027      4 Template:Main_other
+  4.63%   27.784      1 Template:SDcat
+  2.25%   13.487      2 Template:Cite_journal
+  0.98%    5.870      1 Template:Reflist
+  0.73%    4.395      1 Template:Math
+  0.53%    3.191      1 Template:Short_description/lowercasecheck
+-->
+
+<!-- Render ID 5e513590-a6ee-11f1-a2e3-8ffbb77a448a -->
+
+<!-- Saved in parser cache with key enwiki:parsoid-pcache:2092749:|#|:idhash:useParsoid=1 and timestamp 20260902165014 and revision id 1351170993. Rendering was triggered because: view
+ -->
+
+<!-- Parsoid 0.24.0.0-alpha21 -->
+</div><!--
+Post‐processing cache key enwiki:postproc‐parsoid‐pcache:2092749:|#|:idhash:enableSectionEditLinks=0!injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1!visibleLinks=wtsingle, generated at 20260904070522
+-->
+</div>
+<div class="footbanner">内容来源：英文 Wikipedia《Kolmogorov microscales》（CC BY-SA 4.0）· 镜像生成日期 2026-09-04 · <a href="../index.html">返回课程网页</a></div>
+</div>
+</body>
+</html>

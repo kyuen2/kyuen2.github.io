@@ -1,0 +1,115 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="42.521ex" height="15.176ex" style="vertical-align: -7.005ex;" viewBox="0 -3518.2 18307.5 6534.1" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" aria-labelledby="MathJax-SVG-1-Title">
+<title id="MathJax-SVG-1-Title">{\displaystyle {\begin{aligned}-\int \limits _{\Omega }\mu \Delta \mathbf {u} \cdot \mathbf {v} &amp;=\int \limits _{\Omega }\mu \nabla \mathbf {u} \cdot \nabla \mathbf {v} -\int \limits _{\partial \Omega }\mu {\frac {\partial \mathbf {u} }{\partial {\hat {\mathbf {n} }}}}\cdot \mathbf {v} \\\int \limits _{\Omega }\nabla p\cdot \mathbf {v} &amp;=-\int \limits _{\Omega }p\nabla \cdot \mathbf {v} +\int \limits _{\partial \Omega }p\mathbf {v} \cdot {\hat {\mathbf {n} }}\end{aligned}}}</title>
+<defs aria-hidden="true">
+<path stroke-width="1" id="E1-MJMAIN-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path>
+<path stroke-width="1" id="E1-MJSZ2-222B" d="M114 -798Q132 -824 165 -824H167Q195 -824 223 -764T275 -600T320 -391T362 -164Q365 -143 367 -133Q439 292 523 655T645 1127Q651 1145 655 1157T672 1201T699 1257T733 1306T777 1346T828 1360Q884 1360 912 1325T944 1245Q944 1220 932 1205T909 1186T887 1183Q866 1183 849 1198T832 1239Q832 1287 885 1296L882 1300Q879 1303 874 1307T866 1313Q851 1323 833 1323Q819 1323 807 1311T775 1255T736 1139T689 936T633 628Q574 293 510 -5T410 -437T355 -629Q278 -862 165 -862Q125 -862 92 -831T55 -746Q55 -711 74 -698T112 -685Q133 -685 150 -700T167 -741Q167 -789 114 -798Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-3A9" d="M55 454Q55 503 75 546T127 617T197 665T272 695T337 704H352Q396 704 404 703Q527 687 596 615T666 454Q666 392 635 330T559 200T499 83V80H543Q589 81 600 83T617 93Q622 102 629 135T636 172L637 177H677V175L660 89Q645 3 644 2V0H552H488Q461 0 456 3T451 20Q451 89 499 235T548 455Q548 512 530 555T483 622T424 656T361 668Q332 668 303 658T243 626T193 560T174 456Q174 380 222 233T270 20Q270 7 263 0H77V2Q76 3 61 89L44 175V177H84L85 172Q85 171 88 155T96 119T104 93Q109 86 120 84T178 80H222V83Q206 132 162 199T87 329T55 454Z"></path>
+<path stroke-width="1" id="E1-MJMATHI-3BC" d="M58 -216Q44 -216 34 -208T23 -186Q23 -176 96 116T173 414Q186 442 219 442Q231 441 239 435T249 423T251 413Q251 401 220 279T187 142Q185 131 185 107V99Q185 26 252 26Q261 26 270 27T287 31T302 38T315 45T327 55T338 65T348 77T356 88T365 100L372 110L408 253Q444 395 448 404Q461 431 491 431Q504 431 512 424T523 412T525 402L449 84Q448 79 448 68Q448 43 455 35T476 26Q485 27 496 35Q517 55 537 131Q543 151 547 152Q549 153 557 153H561Q580 153 580 144Q580 138 575 117T555 63T523 13Q510 0 491 -8Q483 -10 467 -10Q446 -10 429 -4T402 11T385 29T376 44T374 51L368 45Q362 39 350 30T324 12T288 -4T246 -11Q199 -11 153 12L129 -85Q108 -167 104 -180T92 -202Q76 -216 58 -216Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-394" d="M51 0Q46 4 46 7Q46 9 215 357T388 709Q391 716 416 716Q439 716 444 709Q447 705 616 357T786 7Q786 4 781 0H51ZM507 344L384 596L137 92L383 91H630Q630 93 507 344Z"></path>
+<path stroke-width="1" id="E1-MJMAINB-75" d="M40 442L134 446Q228 450 229 450H235V273V165Q235 90 238 74T254 52Q268 46 304 46H319Q352 46 380 67T419 121L420 123Q424 135 425 199Q425 201 425 207Q425 233 425 249V316Q425 354 423 363T410 376Q396 380 369 380H356V442L554 450V267Q554 84 556 79Q561 62 610 62H623V31Q623 0 622 0Q603 0 527 -3T432 -6Q431 -6 431 25V56L420 45Q373 6 332 -1Q313 -6 281 -6Q208 -6 165 14T109 87L107 98L106 230Q106 358 104 366Q96 380 50 380H37V442H40Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-22C5" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z"></path>
+<path stroke-width="1" id="E1-MJMAINB-76" d="M401 444Q413 441 495 441Q568 441 574 444H580V382H510L409 156Q348 18 339 6Q331 -4 320 -4Q318 -4 313 -4T303 -3H288Q273 -3 264 12T221 102Q206 135 197 156L96 382H26V444H34Q49 441 145 441Q252 441 270 444H279V382H231L284 264Q335 149 338 149Q338 150 389 264T442 381Q442 382 418 382H394V444H401Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-2207" d="M46 676Q46 679 51 683H781Q786 679 786 676Q786 674 617 326T444 -26Q439 -33 416 -33T388 -26Q385 -22 216 326T46 676ZM697 596Q697 597 445 597T193 596Q195 591 319 336T445 80L697 596Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-2202" d="M202 508Q179 508 169 520T158 547Q158 557 164 577T185 624T230 675T301 710L333 715H345Q378 715 384 714Q447 703 489 661T549 568T566 457Q566 362 519 240T402 53Q321 -22 223 -22Q123 -22 73 56Q42 102 42 148V159Q42 276 129 370T322 465Q383 465 414 434T455 367L458 378Q478 461 478 515Q478 603 437 639T344 676Q266 676 223 612Q264 606 264 572Q264 547 246 528T202 508ZM430 306Q430 372 401 400T333 428Q270 428 222 382Q197 354 183 323T150 221Q132 149 132 116Q132 21 232 21Q244 21 250 22Q327 35 374 112Q389 137 409 196T430 306Z"></path>
+<path stroke-width="1" id="E1-MJMAINB-6E" d="M40 442Q217 450 218 450H224V407L225 365Q233 378 245 391T289 422T362 448Q374 450 398 450Q428 450 448 447T491 434T529 402T551 346Q553 335 554 198V62H623V0H614Q596 3 489 3Q374 3 365 0H356V62H425V194V275Q425 348 416 373T371 399Q326 399 288 370T238 290Q236 281 235 171V62H304V0H295Q277 3 171 3Q64 3 46 0H37V62H106V210V303Q106 353 104 363T91 376Q77 380 50 380H37V442H40Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-5E" d="M112 560L249 694L257 686Q387 562 387 560L361 531Q359 532 303 581L250 627L195 580Q182 569 169 557T148 538L140 532Q138 530 125 546L112 560Z"></path>
+<path stroke-width="1" id="E1-MJMATHI-70" d="M23 287Q24 290 25 295T30 317T40 348T55 381T75 411T101 433T134 442Q209 442 230 378L240 387Q302 442 358 442Q423 442 460 395T497 281Q497 173 421 82T249 -10Q227 -10 210 -4Q199 1 187 11T168 28L161 36Q160 35 139 -51T118 -138Q118 -144 126 -145T163 -148H188Q194 -155 194 -157T191 -175Q188 -187 185 -190T172 -194Q170 -194 161 -194T127 -193T65 -192Q-5 -192 -24 -194H-32Q-39 -187 -39 -183Q-37 -156 -26 -148H-6Q28 -147 33 -136Q36 -130 94 103T155 350Q156 355 156 364Q156 405 131 405Q109 405 94 377T71 316T59 280Q57 278 43 278H29Q23 284 23 287ZM178 102Q200 26 252 26Q282 26 310 49T356 107Q374 141 392 215T411 325V331Q411 405 350 405Q339 405 328 402T306 393T286 380T269 365T254 350T243 336T235 326L232 322Q232 321 229 308T218 264T204 212Q178 106 178 102Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path>
+</defs>
+<g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)" aria-hidden="true">
+<g transform="translate(167,0)">
+<g transform="translate(-11,0)">
+<g transform="translate(0,2036)">
+ <use xlink:href="#E1-MJMAIN-2212" x="0" y="0"></use>
+<g transform="translate(945,0)">
+ <use xlink:href="#E1-MJSZ2-222B" x="0" y="0"></use>
+ <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-3A9" x="-51" y="-2162"></use>
+</g>
+ <use xlink:href="#E1-MJMATHI-3BC" x="2056" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-394" x="2659" y="0"></use>
+ <use xlink:href="#E1-MJMAINB-75" x="3493" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-22C5" x="4355" y="0"></use>
+ <use xlink:href="#E1-MJMAINB-76" x="4855" y="0"></use>
+</g>
+<g transform="translate(1684,-1278)">
+ <use xlink:href="#E1-MJSZ2-222B" x="0" y="0"></use>
+ <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-3A9" x="-51" y="-2162"></use>
+ <use xlink:href="#E1-MJMAIN-2207" x="1111" y="0"></use>
+ <use xlink:href="#E1-MJMATHI-70" x="1944" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-22C5" x="2670" y="0"></use>
+ <use xlink:href="#E1-MJMAINB-76" x="3171" y="0"></use>
+</g>
+</g>
+<g transform="translate(5452,0)">
+<g transform="translate(0,2036)">
+ <use xlink:href="#E1-MJMAIN-3D" x="277" y="0"></use>
+<g transform="translate(1334,0)">
+ <use xlink:href="#E1-MJSZ2-222B" x="0" y="0"></use>
+ <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-3A9" x="-51" y="-2162"></use>
+</g>
+ <use xlink:href="#E1-MJMATHI-3BC" x="2445" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-2207" x="3048" y="0"></use>
+ <use xlink:href="#E1-MJMAINB-75" x="3882" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-22C5" x="4743" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-2207" x="5244" y="0"></use>
+ <use xlink:href="#E1-MJMAINB-76" x="6078" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-2212" x="6907" y="0"></use>
+<g transform="translate(7908,0)">
+ <use xlink:href="#E1-MJSZ2-222B" x="0" y="0"></use>
+<g transform="translate(-237,-1536)">
+ <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-2202" x="0" y="0"></use>
+ <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-3A9" x="567" y="0"></use>
+</g>
+</g>
+ <use xlink:href="#E1-MJMATHI-3BC" x="9019" y="0"></use>
+<g transform="translate(9623,0)">
+<g transform="translate(120,0)">
+<rect stroke="none" width="1327" height="60" x="0" y="220"></rect>
+<g transform="translate(60,676)">
+ <use xlink:href="#E1-MJMAIN-2202" x="0" y="0"></use>
+ <use xlink:href="#E1-MJMAINB-75" x="567" y="0"></use>
+</g>
+<g transform="translate(60,-744)">
+ <use xlink:href="#E1-MJMAIN-2202" x="0" y="0"></use>
+<g transform="translate(567,0)">
+ <use xlink:href="#E1-MJMAINB-6E" x="0" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-5E" x="69" y="28"></use>
+</g>
+</g>
+</g>
+</g>
+ <use xlink:href="#E1-MJMAIN-22C5" x="11412" y="0"></use>
+ <use xlink:href="#E1-MJMAINB-76" x="11913" y="0"></use>
+</g>
+<g transform="translate(0,-1278)">
+ <use xlink:href="#E1-MJMAIN-3D" x="277" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-2212" x="1334" y="0"></use>
+<g transform="translate(2279,0)">
+ <use xlink:href="#E1-MJSZ2-222B" x="0" y="0"></use>
+ <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-3A9" x="-51" y="-2162"></use>
+</g>
+ <use xlink:href="#E1-MJMATHI-70" x="3390" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-2207" x="3893" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-22C5" x="4949" y="0"></use>
+ <use xlink:href="#E1-MJMAINB-76" x="5450" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-2B" x="6280" y="0"></use>
+<g transform="translate(7280,0)">
+ <use xlink:href="#E1-MJSZ2-222B" x="0" y="0"></use>
+<g transform="translate(-237,-1536)">
+ <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-2202" x="0" y="0"></use>
+ <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-3A9" x="567" y="0"></use>
+</g>
+</g>
+ <use xlink:href="#E1-MJMATHI-70" x="8391" y="0"></use>
+ <use xlink:href="#E1-MJMAINB-76" x="8895" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-22C5" x="9725" y="0"></use>
+<g transform="translate(10225,0)">
+ <use xlink:href="#E1-MJMAINB-6E" x="0" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-5E" x="69" y="28"></use>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

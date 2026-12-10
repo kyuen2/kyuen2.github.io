@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reynolds stress · Wikipedia 镜像 · AI 驱动的计算流体力学</title>
+<style>
+:root{--navy:#3A0073;--blue:#4D0099}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#22303f;font:16px/1.8 "LXGW WenKai","Noto Sans SC","Microsoft YaHei",Georgia,serif}
+a{color:var(--blue)}
+.topbar{background:var(--navy);color:#fff;font-size:.85rem;padding:8px 16px;text-align:center}
+.topbar a{color:#d9c8f0}
+.wrap{max-width:920px;margin:0 auto;padding:22px 22px 40px}
+.banner{background:#fff8e1;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:.9rem;color:#5c4a1e;margin-bottom:22px;line-height:1.7}
+.banner .en{color:#8a7a4a;font-style:italic;font-size:.85em}
+.content{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:28px 34px;box-shadow:0 2px 8px rgba(58,0,115,.06);overflow-wrap:break-word}
+.content h1{font-size:1.7rem;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:.4rem;margin-bottom:1rem}
+.content h2{font-size:1.3rem;color:var(--navy);margin-top:1.6rem;border-bottom:1px solid #dde;padding-bottom:.2rem}
+.content h3{font-size:1.1rem;color:#33475e;margin-top:1.3rem}
+.content p{margin:.8rem 0}
+.content img{max-width:100%;height:auto}
+.content table{border-collapse:collapse;margin:1rem 0;max-width:100%}
+.content table td,.content table th{border:1px solid #cdd5e0;padding:6px 10px;vertical-align:top}
+.content .infobox{float:right;clear:right;margin:0 0 16px 18px;border:1px solid #cdd5e0;background:#f8f9fa;font-size:.85rem;max-width:320px}
+.content .infobox img{max-width:240px;height:auto}
+.content .thumb{float:right;clear:right;margin:6px 0 12px 18px;background:#f8f9fa;border:1px solid #cdd5e0;padding:4px}
+.content .thumb img{display:block;max-width:280px}
+.content .thumbcaption,.content .gallerytext{font-size:.8rem;color:#666;padding:3px 2px}
+.content .hatnote,.content .rellink,.content .dablink{font-style:italic;color:#666;font-size:.92em}
+.content .toc,.content #toc{background:#f8f9fa;border:1px solid #d8dde5;border-radius:8px;padding:10px 18px;display:table;font-size:.9rem}
+.content blockquote{border-left:3px solid #dde;padding-left:12px;color:#444;margin:.8rem 0}
+.content sup.reference{font-size:.72rem}
+.content .navbox{font-size:.82rem}
+.footbanner{margin-top:24px;font-size:.82rem;color:#666;text-align:center;line-height:1.7}
+@media (max-width:640px){.wrap{padding:12px}.content{padding:18px 16px}.content .infobox,.content .thumb{float:none;margin:12px auto;display:table}}
+</style>
+</head>
+<body>
+<div class="topbar">AI 驱动的计算流体力学 · 课程资料镜像&nbsp;&nbsp;<a href="../index.html">课程首页</a> · <a href="https://en.wikipedia.org/wiki/Reynolds%20stress" target="_blank" rel="noopener">Wikipedia 原始條目</a></div>
+<div class="wrap">
+<div class="banner" lang="zh-CN">
+<strong>本页内容取自英文 Wikipedia《Reynolds stress》条目</strong>（快照日期 2026-09-04），原作者为 Wikipedia 贡献者，
+内容以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授权分享，
+作者名单见<a href="https://en.wikipedia.org/w/index.php?title=Reynolds%20stress&action=history" target="_blank" rel="noopener">条目修订历史</a>。本镜像页仅供本课程教学使用，同样以 CC BY-SA 4.0 提供。
+如需引用，请遵循授权条款并优先核对<a href="https://en.wikipedia.org/wiki/Reynolds%20stress" target="_blank" rel="noopener">原始条目</a>的最新版本。<br>
+<span class="en">Content mirrored from English Wikipedia (“Reynolds stress”), © its contributors, licensed under CC BY-SA 4.0. See the original article and its history for authorship.</span>
+</div>
+<div class="content" id="mw-content-text">
+<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha21" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="shortdescription nomobile noexcerpt noprint searchaux" style="display:none" about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw='{"parts":[{"template":{"target":{"wt":"Short description","href":"./Template:Short_description"},"params":{"1":{"wt":"Concept in fluid mechanics"}},"i":0}}]}'>Concept in fluid mechanics</div><span class="mw-empty-elt" about="#mwt1"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_with_short_description"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Short_description_is_different_from_Wikidata"/></span>
+<span class="mw-empty-elt" about="#mwt2" typeof="mw:Transclusion" id="mwAw" data-mw='{"parts":[{"template":{"target":{"wt":"More footnotes","href":"./Template:More_footnotes"},"params":{"date":{"wt":"July 2021"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1364180890" typeof="mw:Extension/templatestyles" about="#mwt3" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Message box/ambox.css"},"body":{"extsrc":""}}'>.mw-parser-output .ambox{border:1px solid #a2a9b1;border-left:10px solid #36c;background-color:#fbfbfb;box-sizing:border-box}.mw-parser-output .ambox+.mw-empty-elt+.ambox,.mw-parser-output .ambox+.mw-empty-elt+.mw-empty-elt+.ambox,.mw-parser-output .ambox+.mw-empty-elt+.mw-empty-elt+.mw-empty-elt+.ambox{margin-top:-1px}html body.mediawiki .mw-parser-output .ambox.mbox-small-left{margin:4px 1em 4px 0;overflow:hidden;width:238px;border-collapse:collapse;font-size:88%;line-height:1.25em}.mw-parser-output .ambox-speedy{border-left:10px solid #b32424;background-color:#fee7e6}.mw-parser-output .ambox-delete{border-left:10px solid #b32424}.mw-parser-output .ambox-content{border-left:10px solid #f28500}.mw-parser-output .ambox-style{border-left:10px solid #fc3}.mw-parser-output .ambox-move{border-left:10px solid #9932cc}.mw-parser-output .ambox-protection{border-left:10px solid #a2a9b1}.mw-parser-output .ambox .mbox-text{border:none;padding:0.25em 0.5em;width:100%}.mw-parser-output .ambox .mbox-image{border:none;padding:2px 0 2px 0.5em;text-align:center}.mw-parser-output .ambox .mbox-imageright{border:none;padding:2px 0.5em 2px 0;text-align:center}.mw-parser-output .ambox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ambox .mbox-image-div{width:52px}@media(min-width:720px){.mw-parser-output .ambox{margin:0 10%}}@media print{body.ns-0 .mw-parser-output .ambox{display:none!important}}</style></span><table class="box-More_footnotes_needed plainlinks metadata ambox ambox-style ambox-More_footnotes_needed" role="presentation" about="#mwt2"><tbody><tr><td class="mbox-image"><div class="mbox-image-div"><span typeof="mw:File"><span></span></span></div></td><td class="mbox-text"><div class="mbox-text-span">This article includes a list of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Citing_sources#General_references" title="Wikipedia:Citing sources">general references</a> <b>but lacks sufficient corresponding <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Citing_sources#Inline_citations" title="Wikipedia:Citing sources">inline citations</a></b>.<span class="hide-when-compact"> Please help <a rel="mw:ExtLink" href="https://en.wikipedia.org/w/index.php?title=Reynolds_stress&amp;action=edit" class="external text" data-mw-original-href="https://en.wikipedia.org/w/index.php?title=Reynolds_stress&amp;action=edit">improve this article</a> by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:When_to_cite" title="Wikipedia:When to cite">introducing</a> more precise citations.</span>  <span class="date-container"><i>(<span class="date">July 2021</span>)</i></span><span class="hide-when-compact"><i> (<small><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Maintenance_template_removal" title="Help:Maintenance template removal">Learn how and when to remove this message</a></small>)</i></span></div></td></tr></tbody></table><span class="mw-empty-elt" about="#mwt2"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_lacking_in-text_citations_from_July_2021"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:All_articles_lacking_in-text_citations"/></span>
+<p id="mwBA">In <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Fluid_dynamics" title="Fluid dynamics" id="mwBQ">fluid dynamics</a>, the <b id="mwBg">Reynolds stress</b> is the component of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Cauchy_stress_tensor" title="Cauchy stress tensor" id="mwBw">total stress tensor</a> in a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Fluid" title="Fluid" id="mwCA">fluid</a> obtained from the averaging operation over the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Navier–Stokes_equations" title="Navier–Stokes equations" id="mwCQ">Navier–Stokes equations</a> to account for <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Turbulence" title="Turbulence" id="mwCg">turbulent</a> fluctuations in fluid <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Momentum" title="Momentum" id="mwCw">momentum</a>.</p>
+
+<meta property="mw:PageProp/toc" id="mwDA" data-mw='{"autoGenerated":true}'/></section><section data-mw-section-id="1" id="mwDQ" aria-labelledby="Definition"><div class="mw-heading mw-heading2"><h2 id="Definition">Definition</h2></div>
+<p id="mwDg">The <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Flow_velocity" title="Flow velocity" id="mwDw">velocity field of a flow</a> can be split into a mean part and a fluctuating part using <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Reynolds_decomposition" title="Reynolds decomposition" id="mwEA">Reynolds decomposition</a>. We write</p>
+
+<dl id="mwEQ"><dd id="mwEg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt4" id="mwEw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"u_i = \\overline{u_{i}} + u_{i}&apos;,\\,"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u_{i}={\overline {u_{i}}}+u_{i}',\,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <msub>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+              </mrow>
+            </msub>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+        <mo>+</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mo>′</mo>
+        </msubsup>
+        <mo>,</mo>
+        <mspace width="thinmathspace"></mspace>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i}={\overline {u_{i}}}+u_{i}',\,}</annotation>
+  </semantics>
+</math></span><img src="img/cae84f3242132272.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.005ex; width:13.476ex; height:3.009ex;" alt="{\displaystyle u_{i}={\overline {u_{i}}}+u_{i}',\,}"/></span></dd></dl>
+
+<p id="mwFA">with <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt5" id="mwFQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{u}(\\mathbf{x},t)"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {u} (\mathbf {x} ,t)}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">u</mi>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">x</mi>
+        </mrow>
+        <mo>,</mo>
+        <mi>t</mi>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {u} (\mathbf {x} ,t)}</annotation>
+  </semantics>
+</math></span><img src="img/f5adefb7c29acc8c.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:6.579ex; height:2.843ex;" alt="{\displaystyle \mathbf {u} (\mathbf {x} ,t)}"/></span> being the flow velocity vector having components <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt6" id="mwFg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"u_i"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u_{i}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i}}</annotation>
+  </semantics>
+</math></span><img src="img/1d06a893be51f5c8.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:2.129ex; height:2.009ex;" alt="{\displaystyle u_{i}}"/></span> in the <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt7" id="mwFw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"x_i"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle x_{i}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>x</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle x_{i}}</annotation>
+  </semantics>
+</math></span><img src="img/6cecf47c6ef43876.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:2.129ex; height:2.009ex;" alt="{\displaystyle x_{i}}"/></span> coordinate direction (with <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt8" id="mwGA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"x_i"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle x_{i}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>x</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle x_{i}}</annotation>
+  </semantics>
+</math></span><img src="img/6cecf47c6ef43876.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:2.129ex; height:2.009ex;" alt="{\displaystyle x_{i}}"/></span> denoting the components of the coordinate vector <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt9" id="mwGQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathbf{x}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mathbf {x} }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold">x</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mathbf {x} }</annotation>
+  </semantics>
+</math></span><img src="img/4f3058e7ecd187ce.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.411ex; height:1.676ex;" alt="{\displaystyle \mathbf {x} }"/></span>). The mean velocities <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt10" id="mwGg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\overline{u_i}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\overline {u_{i}}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <msub>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+              </mrow>
+            </msub>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\overline {u_{i}}}}</annotation>
+  </semantics>
+</math></span><img src="img/d2471a557ace77b0.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:2.244ex; height:2.676ex;" alt="{\displaystyle {\overline {u_{i}}}}"/></span> are determined by either time <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Average" title="Average" id="mwGw">averaging</a>, spatial averaging or <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Ensemble_average" title="Ensemble average" class="mw-redirect" id="mwHA">ensemble averaging</a>, depending on the flow under study. Further <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt11" id="mwHQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"u&apos;_i"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u'_{i}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mo>′</mo>
+        </msubsup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u'_{i}}</annotation>
+  </semantics>
+</math></span><img src="img/5b7d02b393b2ac30.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.005ex; width:2.129ex; height:2.843ex;" alt="{\displaystyle u'_{i}}"/></span> denotes the fluctuating (turbulence) part of the velocity.</p>
+
+<p id="mwHg">We consider a homogeneous fluid, whose <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Density" title="Density" id="mwHw">density</a> <i id="mwIA">ρ</i> is taken to be a constant. For such a fluid, the components <i id="mwIQ">τ'</i><sub id="mwIg"><i id="mwIw">ij</i></sub> of the Reynolds stress tensor are defined as:</p>
+
+<dl id="mwJA"><dd id="mwJQ"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt12" id="mwJg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\tau&apos;_{ij} \\equiv \\rho\\,\\overline{ u&apos;_i\\, u&apos;_j},\\,"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \tau '_{ij}\equiv \rho \,{\overline {u'_{i}\,u'_{j}}},\,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>τ<!-- τ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mi>j</mi>
+          </mrow>
+          <mo>′</mo>
+        </msubsup>
+        <mo>≡<!-- ≡ --></mo>
+        <mi>ρ<!-- ρ --></mi>
+        <mspace width="thinmathspace"></mspace>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <mrow>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+              <mspace width="thinmathspace"></mspace>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+            </mrow>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+        <mo>,</mo>
+        <mspace width="thinmathspace"></mspace>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \tau '_{ij}\equiv \rho \,{\overline {u'_{i}\,u'_{j}}},\,}</annotation>
+  </semantics>
+</math></span><img src="img/b6f38e34a2cc18a4.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:13.086ex; height:4.009ex;" alt="{\displaystyle \tau '_{ij}\equiv \rho \,{\overline {u'_{i}\,u'_{j}}},\,}"/></span></dd></dl>
+
+<p id="mwJw">Another – often used – definition, for constant density, of the Reynolds stress components is:</p>
+
+<dl id="mwKA"><dd id="mwKQ"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt13" id="mwKg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\tau&apos;&apos;_{ij} \\equiv \\overline{u&apos;_i\\, u&apos;_j},\\,"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \tau ''_{ij}\equiv {\overline {u'_{i}\,u'_{j}}},\,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>τ<!-- τ --></mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mi>j</mi>
+          </mrow>
+          <mo>″</mo>
+        </msubsup>
+        <mo>≡<!-- ≡ --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <mrow>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+              <mspace width="thinmathspace"></mspace>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+            </mrow>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+        <mo>,</mo>
+        <mspace width="thinmathspace"></mspace>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \tau ''_{ij}\equiv {\overline {u'_{i}\,u'_{j}}},\,}</annotation>
+  </semantics>
+</math></span><img src="img/81dd2421c9d2d20d.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:11.496ex; height:4.009ex;" alt="{\displaystyle \tau ''_{ij}\equiv {\overline {u'_{i}\,u'_{j}}},\,}"/></span></dd></dl>
+
+<p id="mwKw">which has the dimensions of velocity squared, instead of stress.</p>
+
+</section><section data-mw-section-id="2" id="mwLA" aria-labelledby="Averaging_and_the_Reynolds_stress"><div class="mw-heading mw-heading2"><h2 id="Averaging_and_the_Reynolds_stress">Averaging and the Reynolds stress</h2></div>
+
+<p id="mwLQ">To illustrate, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Cartesian_coordinates" title="Cartesian coordinates" class="mw-redirect" id="mwLg">Cartesian</a> <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Euclidean_vector" title="Euclidean vector" id="mwLw">vector</a> index notation is used. For simplicity, consider an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Incompressible_flow" title="Incompressible flow" id="mwMA">incompressible fluid</a>:</p>
+
+<p id="mwMQ">Given the fluid velocity <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt14" id="mwMg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" u_i "}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u_{i}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i}}</annotation>
+  </semantics>
+</math></span><img src="img/1d06a893be51f5c8.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:2.129ex; height:2.009ex;" alt="{\displaystyle u_{i}}"/></span> as a function of position and time, write the average fluid velocity as <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt15" id="mwMw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\overline{u_i}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\overline {u_{i}}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <msub>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+              </mrow>
+            </msub>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\overline {u_{i}}}}</annotation>
+  </semantics>
+</math></span><img src="img/d2471a557ace77b0.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:2.244ex; height:2.676ex;" alt="{\displaystyle {\overline {u_{i}}}}"/></span>, and the velocity fluctuation is <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt16" id="mwNA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"u&apos;_i"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u'_{i}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mo>′</mo>
+        </msubsup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u'_{i}}</annotation>
+  </semantics>
+</math></span><img src="img/5b7d02b393b2ac30.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.005ex; width:2.129ex; height:2.843ex;" alt="{\displaystyle u'_{i}}"/></span>. Then <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt17" id="mwNQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"u_i = \\overline{u_i} + u&apos;_i"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle u_{i}={\overline {u_{i}}}+u'_{i}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <msub>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+              </mrow>
+            </msub>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+        <mo>+</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mo>′</mo>
+        </msubsup>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i}={\overline {u_{i}}}+u'_{i}}</annotation>
+  </semantics>
+</math></span><img src="img/e3ba51cc9130ef82.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.005ex; width:12.442ex; height:3.009ex;" alt="{\displaystyle u_{i}={\overline {u_{i}}}+u'_{i}}"/></span>.</p>
+
+<p id="mwNg">The conventional <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Ensemble_average" title="Ensemble average" class="mw-redirect" id="mwNw">ensemble</a> rules of averaging are that</p>
+
+<dl id="mwOA"><dd id="mwOQ"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt18" id="mwOg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n  \\begin{align}\n    \\overline{\\bar a}   &amp;= \\bar a, \\\\\n    \\overline{a + b}    &amp;= \\bar a + \\bar b, \\\\\n    \\overline{a \\bar b} &amp;= \\bar a \\bar b.\n  \\end{align}\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\begin{aligned}{\overline {\bar {a}}}&amp;={\bar {a}},\\{\overline {a+b}}&amp;={\bar {a}}+{\bar {b}},\\{\overline {a{\bar {b}}}}&amp;={\bar {a}}{\bar {b}}.\end{aligned}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mtable columnalign="right left right left right left right left right left right left" rowspacing="3pt" columnspacing="0em 2em 0em 2em 0em 2em 0em 2em 0em 2em 0em" displaystyle="true">
+            <mtr>
+              <mtd>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mover>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mover>
+                        <mi>a</mi>
+                        <mo stretchy="false">¯<!-- ¯ --></mo>
+                      </mover>
+                    </mrow>
+                    <mo accent="false">¯<!-- ¯ --></mo>
+                  </mover>
+                </mrow>
+              </mtd>
+              <mtd>
+                <mi></mi>
+                <mo>=</mo>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <mi>a</mi>
+                      <mo stretchy="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mo>,</mo>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mover>
+                    <mrow>
+                      <mi>a</mi>
+                      <mo>+</mo>
+                      <mi>b</mi>
+                    </mrow>
+                    <mo accent="false">¯<!-- ¯ --></mo>
+                  </mover>
+                </mrow>
+              </mtd>
+              <mtd>
+                <mi></mi>
+                <mo>=</mo>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <mi>a</mi>
+                      <mo stretchy="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mo>+</mo>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <mi>b</mi>
+                      <mo stretchy="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mo>,</mo>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mover>
+                    <mrow>
+                      <mi>a</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mover>
+                            <mi>b</mi>
+                            <mo stretchy="false">¯<!-- ¯ --></mo>
+                          </mover>
+                        </mrow>
+                      </mrow>
+                    </mrow>
+                    <mo accent="false">¯<!-- ¯ --></mo>
+                  </mover>
+                </mrow>
+              </mtd>
+              <mtd>
+                <mi></mi>
+                <mo>=</mo>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <mi>a</mi>
+                      <mo stretchy="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <mi>b</mi>
+                      <mo stretchy="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mo>.</mo>
+              </mtd>
+            </mtr>
+          </mtable>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\begin{aligned}{\overline {\bar {a}}}&amp;={\bar {a}},\\{\overline {a+b}}&amp;={\bar {a}}+{\bar {b}},\\{\overline {a{\bar {b}}}}&amp;={\bar {a}}{\bar {b}}.\end{aligned}}}</annotation>
+  </semantics>
+</math></span><img src="img/6556bf888a489756.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -4.671ex; width:14.912ex; height:10.509ex;" alt="{\displaystyle {\begin{aligned}{\overline {\bar {a}}}&amp;={\bar {a}},\\{\overline {a+b}}&amp;={\bar {a}}+{\bar {b}},\\{\overline {a{\bar {b}}}}&amp;={\bar {a}}{\bar {b}}.\end{aligned}}}"/></span></dd></dl>
+
+<p id="mwOw">One splits the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Euler_equations_(fluid_dynamics)" title="Euler equations (fluid dynamics)" id="mwPA">Euler equations (fluid dynamics)</a> or the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Navier-Stokes_equations" title="Navier-Stokes equations" class="mw-redirect" id="mwPQ">Navier-Stokes equations</a> into an average and a fluctuating part. One finds that upon averaging the fluid equations, a stress on the right hand side appears of the form <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt19" id="mwPg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" \\rho \\overline{ u&apos;_i u&apos;_j} "}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \rho {\overline {u'_{i}u'_{j}}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ρ<!-- ρ --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <mrow>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+            </mrow>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \rho {\overline {u'_{i}u'_{j}}}}</annotation>
+  </semantics>
+</math></span><img src="img/50020a8b21d737e6.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:5.686ex; height:4.009ex;" alt="{\displaystyle \rho {\overline {u'_{i}u'_{j}}}}"/></span>. This is the Reynolds stress, conventionally written <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt20" id="mwPw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" R_{ij} "}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle R_{ij}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>R</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mi>j</mi>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle R_{ij}}</annotation>
+  </semantics>
+</math></span><img src="img/081ae23cda5f6ad7.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.005ex; width:3.241ex; height:2.843ex;" alt="{\displaystyle R_{ij}}"/></span>:</p>
+
+<dl id="mwQA"><dd id="mwQQ"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt21" id="mwQg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" R_{ij} \\ \\equiv\\   \\rho \\overline{ u&apos;_i u&apos;_j} "}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle R_{ij}\ \equiv \ \rho {\overline {u'_{i}u'_{j}}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>R</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mi>j</mi>
+          </mrow>
+        </msub>
+        <mtext> </mtext>
+        <mo>≡<!-- ≡ --></mo>
+        <mtext> </mtext>
+        <mi>ρ<!-- ρ --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <mrow>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+            </mrow>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle R_{ij}\ \equiv \ \rho {\overline {u'_{i}u'_{j}}}}</annotation>
+  </semantics>
+</math></span><img src="img/31adc9e596cfee93.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:13.187ex; height:4.009ex;" alt="{\displaystyle R_{ij}\ \equiv \ \rho {\overline {u'_{i}u'_{j}}}}"/></span></dd></dl>
+
+<p id="mwQw">The <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Divergence" title="Divergence" id="mwRA">divergence</a> of this stress is the force density on the fluid due to the turbulent fluctuations.</p>
+
+</section><section data-mw-section-id="3" id="mwRQ" aria-labelledby="Reynolds_averaging_of_the_Navier–Stokes_equations"><div class="mw-heading mw-heading2"><h2 id="Reynolds_averaging_of_the_Navier–Stokes_equations"><span id="Reynolds_averaging_of_the_Navier.E2.80.93Stokes_equations" typeof="mw:FallbackId"></span>Reynolds averaging of the Navier–Stokes equations</h2></div>
+
+<span class="mw-empty-elt" about="#mwt22" typeof="mw:Transclusion" id="mwRg" data-mw='{"parts":[{"template":{"target":{"wt":"Main","href":"./Template:Main"},"params":{"1":{"wt":"Reynolds-averaged Navier–Stokes equations"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1368532237" typeof="mw:Extension/templatestyles" about="#mwt23" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Hatnote/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .hatnote{font-style:italic}.mw-parser-output div.hatnote{padding-left:1.6em;margin-bottom:0.5em}.mw-parser-output .hatnote i{font-style:normal}.mw-parser-output .hatnote+.mw-empty-elt+.hatnote{margin-top:-0.5em}@media print{body.ns-0 .mw-parser-output .hatnote{display:none!important}}</style></span><div role="note" class="hatnote navigation-not-searchable" about="#mwt22" id="mwRw">Main article: <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Reynolds-averaged_Navier–Stokes_equations" title="Reynolds-averaged Navier–Stokes equations">Reynolds-averaged Navier–Stokes equations</a></div>
+
+<p id="mwSA">For instance, for an incompressible, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Viscosity" title="Viscosity" id="mwSQ">viscous</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Newtonian_fluid" title="Newtonian fluid" id="mwSg">Newtonian fluid</a>, the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Continuity_equation#Fluid_dynamics" title="Continuity equation" id="mwSw">continuity</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Momentum" title="Momentum" id="mwTA">momentum</a> equations—the incompressible <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Navier–Stokes_equations" title="Navier–Stokes equations" id="mwTQ">Navier–Stokes equations</a>—can be written (in a non-conservative form) as</p>
+
+<dl id="mwTg"><dd id="mwTw"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt24" id="mwUA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\frac{\\partial u_i}{\\partial x_i}=0,"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\frac {\partial u_{i}}{\partial x_{i}}}=0,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+              </msub>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mn>0</mn>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial u_{i}}{\partial x_{i}}}=0,}</annotation>
+  </semantics>
+</math></span><img src="img/48d083f62d3313fd.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; width:9.191ex; height:5.843ex;" alt="{\displaystyle {\frac {\partial u_{i}}{\partial x_{i}}}=0,}"/></span></dd></dl>
+
+<p id="mwUQ">and</p>
+
+<dl id="mwUg"><dd id="mwUw"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt25" id="mwVA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\rho \\frac{Du_i}{Dt} = -\\frac{\\partial p}{\\partial x_i} + \\mu \\left(\n\\frac{\\partial^2 u_i}{\\partial x_j \\partial x_j} \\right),"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \rho {\frac {Du_{i}}{Dt}}=-{\frac {\partial p}{\partial x_{i}}}+\mu \left({\frac {\partial ^{2}u_{i}}{\partial x_{j}\partial x_{j}}}\right),}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ρ<!-- ρ --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi>D</mi>
+              <msub>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+              </msub>
+            </mrow>
+            <mrow>
+              <mi>D</mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>p</mi>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mi>μ<!-- μ --></mi>
+        <mrow>
+          <mo>(</mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mfrac>
+              <mrow>
+                <msup>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mn>2</mn>
+                  </mrow>
+                </msup>
+                <msub>
+                  <mi>u</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                  </mrow>
+                </msub>
+              </mrow>
+              <mrow>
+                <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                <msub>
+                  <mi>x</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                </msub>
+                <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                <msub>
+                  <mi>x</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                </msub>
+              </mrow>
+            </mfrac>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \rho {\frac {Du_{i}}{Dt}}=-{\frac {\partial p}{\partial x_{i}}}+\mu \left({\frac {\partial ^{2}u_{i}}{\partial x_{j}\partial x_{j}}}\right),}</annotation>
+  </semantics>
+</math></span><img src="img/030b6177eca6632a.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.671ex; width:32.317ex; height:6.509ex;" alt="{\displaystyle \rho {\frac {Du_{i}}{Dt}}=-{\frac {\partial p}{\partial x_{i}}}+\mu \left({\frac {\partial ^{2}u_{i}}{\partial x_{j}\partial x_{j}}}\right),}"/></span></dd></dl>
+
+<p id="mwVQ">where <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt26" id="mwVg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"D/Dt"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle D/Dt}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>D</mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mo>/</mo>
+        </mrow>
+        <mi>D</mi>
+        <mi>t</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle D/Dt}</annotation>
+  </semantics>
+</math></span><img src="img/4686c108b9ed4c4a.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:5.851ex; height:2.843ex;" alt="{\displaystyle D/Dt}"/></span> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lagrangian_derivative" title="Lagrangian derivative" class="mw-redirect" id="mwVw">Lagrangian derivative</a> or the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Substantial_derivative" title="Substantial derivative" class="mw-redirect" id="mwWA">substantial derivative</a>,</p>
+
+<dl id="mwWQ"><dd id="mwWg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt27" id="mwWw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\frac{D}{Dt} = \\frac{\\partial}{\\partial t} + u_j \\frac{\\partial}{\\partial x_j}."}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\frac {D}{Dt}}={\frac {\partial }{\partial t}}+u_{j}{\frac {\partial }{\partial x_{j}}}.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mi>D</mi>
+            <mrow>
+              <mi>D</mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mi mathvariant="normal">∂<!-- ∂ --></mi>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <msub>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>j</mi>
+          </mrow>
+        </msub>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mi mathvariant="normal">∂<!-- ∂ --></mi>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {D}{Dt}}={\frac {\partial }{\partial t}}+u_{j}{\frac {\partial }{\partial x_{j}}}.}</annotation>
+  </semantics>
+</math></span><img src="img/ab2fa330689a7ca4.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.671ex; width:19.813ex; height:6.176ex;" alt="{\displaystyle {\frac {D}{Dt}}={\frac {\partial }{\partial t}}+u_{j}{\frac {\partial }{\partial x_{j}}}.}"/></span></dd></dl>
+
+<p id="mwXA">Defining the flow variables above with a time-averaged component and a fluctuating component, the continuity and momentum equations become</p>
+
+<dl id="mwXQ"><dd id="mwXg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt28" id="mwXw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\frac{\\partial \\left( \\overline{u_i} + u_i&apos; \\right)}{\\partial x_i} = 0,"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{i}}}=0,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <msub>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                      </msub>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                  <mo>+</mo>
+                  <msubsup>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>i</mi>
+                    </mrow>
+                    <mo>′</mo>
+                  </msubsup>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mn>0</mn>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{i}}}=0,}</annotation>
+  </semantics>
+</math></span><img src="img/905a1b0be6325fe1.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; width:16.793ex; height:6.509ex;" alt="{\displaystyle {\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{i}}}=0,}"/></span></dd></dl>
+
+<p id="mwYA">and</p>
+
+<dl id="mwYQ"><dd id="mwYg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt29" id="mwYw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\rho \\left[ \\frac{\\partial \\left( \\overline{u_i} + u_i&apos; \\right)}{\\partial t} + \\left( \\overline{u_j} + u_j&apos; \\right) \\frac{\\partial \\left( \\overline{u_i} + u_i&apos; \\right)}{\\partial x_j} \\right] = -\\frac{\\partial \\left( \\bar{p} + p&apos; \\right) }{\\partial x_i} + \\mu \\left[ \\frac{\\partial^2 \\left( \\overline{u_i} + u_i&apos; \\right)}{\\partial x_j \\partial x_j} \\right]."}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \rho \left[{\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial t}}+\left({\overline {u_{j}}}+u_{j}'\right){\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}}}\right]=-{\frac {\partial \left({\bar {p}}+p'\right)}{\partial x_{i}}}+\mu \left[{\frac {\partial ^{2}\left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}\partial x_{j}}}\right].}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ρ<!-- ρ --></mi>
+        <mrow>
+          <mo>[</mo>
+          <mrow>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mover>
+                          <msub>
+                            <mi>u</mi>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi>i</mi>
+                            </mrow>
+                          </msub>
+                          <mo accent="false">¯<!-- ¯ --></mo>
+                        </mover>
+                      </mrow>
+                      <mo>+</mo>
+                      <msubsup>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                        <mo>′</mo>
+                      </msubsup>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mi>t</mi>
+                </mrow>
+              </mfrac>
+            </mrow>
+            <mo>+</mo>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mover>
+                    <msub>
+                      <mi>u</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>j</mi>
+                      </mrow>
+                    </msub>
+                    <mo accent="false">¯<!-- ¯ --></mo>
+                  </mover>
+                </mrow>
+                <mo>+</mo>
+                <msubsup>
+                  <mi>u</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                  <mo>′</mo>
+                </msubsup>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mover>
+                          <msub>
+                            <mi>u</mi>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi>i</mi>
+                            </mrow>
+                          </msub>
+                          <mo accent="false">¯<!-- ¯ --></mo>
+                        </mover>
+                      </mrow>
+                      <mo>+</mo>
+                      <msubsup>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                        <mo>′</mo>
+                      </msubsup>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <msub>
+                    <mi>x</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>j</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+              </mfrac>
+            </mrow>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>=</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mover>
+                        <mi>p</mi>
+                        <mo stretchy="false">¯<!-- ¯ --></mo>
+                      </mover>
+                    </mrow>
+                  </mrow>
+                  <mo>+</mo>
+                  <msup>
+                    <mi>p</mi>
+                    <mo>′</mo>
+                  </msup>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mi>μ<!-- μ --></mi>
+        <mrow>
+          <mo>[</mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mfrac>
+              <mrow>
+                <msup>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mn>2</mn>
+                  </mrow>
+                </msup>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mover>
+                        <msub>
+                          <mi>u</mi>
+                          <mrow class="MJX-TeXAtom-ORD">
+                            <mi>i</mi>
+                          </mrow>
+                        </msub>
+                        <mo accent="false">¯<!-- ¯ --></mo>
+                      </mover>
+                    </mrow>
+                    <mo>+</mo>
+                    <msubsup>
+                      <mi>u</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>i</mi>
+                      </mrow>
+                      <mo>′</mo>
+                    </msubsup>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </mrow>
+              <mrow>
+                <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                <msub>
+                  <mi>x</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                </msub>
+                <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                <msub>
+                  <mi>x</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                </msub>
+              </mrow>
+            </mfrac>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \rho \left[{\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial t}}+\left({\overline {u_{j}}}+u_{j}'\right){\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}}}\right]=-{\frac {\partial \left({\bar {p}}+p'\right)}{\partial x_{i}}}+\mu \left[{\frac {\partial ^{2}\left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}\partial x_{j}}}\right].}</annotation>
+  </semantics>
+</math></span><img src="img/6a70d4c24bd42f25.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -3.171ex; width:78.156ex; height:7.509ex;" alt="{\displaystyle \rho \left[{\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial t}}+\left({\overline {u_{j}}}+u_{j}'\right){\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}}}\right]=-{\frac {\partial \left({\bar {p}}+p'\right)}{\partial x_{i}}}+\mu \left[{\frac {\partial ^{2}\left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}\partial x_{j}}}\right].}"/></span></dd></dl>
+
+<p id="mwZA">Examining one of the terms on the left hand side of the momentum equation, it is seen that</p>
+
+<dl id="mwZQ"><dd id="mwZg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt30" id="mwZw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\left( \\overline{u_j} + u_j&apos; \\right) \\frac{\\partial \\left( \\overline{u_i} + u_i&apos; \\right)}{\\partial x_j} = \\frac{\\partial \\left( \\overline{u_i} + u_i&apos; \\right) \\left( \\overline{u_j} +\nu_j&apos; \\right)}{\\partial x_j} - \\left( \\overline{u_i} + u_i&apos; \\right) \\frac{\\partial \\left( \\overline{u_j} + u_j&apos; \\right)}{\\partial x_j}, "}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \left({\overline {u_{j}}}+u_{j}'\right){\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}}}={\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)\left({\overline {u_{j}}}+u_{j}'\right)}{\partial x_{j}}}-\left({\overline {u_{i}}}+u_{i}'\right){\frac {\partial \left({\overline {u_{j}}}+u_{j}'\right)}{\partial x_{j}}},}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow>
+          <mo>(</mo>
+          <mrow>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mover>
+                <msub>
+                  <mi>u</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                </msub>
+                <mo accent="false">¯<!-- ¯ --></mo>
+              </mover>
+            </mrow>
+            <mo>+</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>j</mi>
+              </mrow>
+              <mo>′</mo>
+            </msubsup>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <msub>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                      </msub>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                  <mo>+</mo>
+                  <msubsup>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>i</mi>
+                    </mrow>
+                    <mo>′</mo>
+                  </msubsup>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <msub>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                      </msub>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                  <mo>+</mo>
+                  <msubsup>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>i</mi>
+                    </mrow>
+                    <mo>′</mo>
+                  </msubsup>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <msub>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>j</mi>
+                        </mrow>
+                      </msub>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                  <mo>+</mo>
+                  <msubsup>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>j</mi>
+                    </mrow>
+                    <mo>′</mo>
+                  </msubsup>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>−<!-- − --></mo>
+        <mrow>
+          <mo>(</mo>
+          <mrow>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mover>
+                <msub>
+                  <mi>u</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                  </mrow>
+                </msub>
+                <mo accent="false">¯<!-- ¯ --></mo>
+              </mover>
+            </mrow>
+            <mo>+</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+              </mrow>
+              <mo>′</mo>
+            </msubsup>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <msub>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>j</mi>
+                        </mrow>
+                      </msub>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                  <mo>+</mo>
+                  <msubsup>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>j</mi>
+                    </mrow>
+                    <mo>′</mo>
+                  </msubsup>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \left({\overline {u_{j}}}+u_{j}'\right){\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}}}={\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)\left({\overline {u_{j}}}+u_{j}'\right)}{\partial x_{j}}}-\left({\overline {u_{i}}}+u_{i}'\right){\frac {\partial \left({\overline {u_{j}}}+u_{j}'\right)}{\partial x_{j}}},}</annotation>
+  </semantics>
+</math></span><img src="img/d33607a686be8e0c.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.671ex; width:74.032ex; height:8.343ex;" alt="{\displaystyle \left({\overline {u_{j}}}+u_{j}'\right){\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}}}={\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)\left({\overline {u_{j}}}+u_{j}'\right)}{\partial x_{j}}}-\left({\overline {u_{i}}}+u_{i}'\right){\frac {\partial \left({\overline {u_{j}}}+u_{j}'\right)}{\partial x_{j}}},}"/></span></dd></dl>
+
+<p id="mwaA">where the last term on the right hand side vanishes as a result of the continuity equation. Accordingly, the momentum equation becomes</p>
+
+<dl id="mwaQ"><dd id="mwag"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt31" id="mwaw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\rho \\left[ \\frac{\\partial \\left( \\overline{u_i} + u_i&apos; \\right)}{\\partial t} + \\frac{\\partial \\left( \\overline{u_i} + u_i&apos; \\right) \\left( \\overline{u_j} + u_j&apos; \\right) }{\\partial x_j} \\right] = \n-\\frac{\\partial \\left( \\bar{p} + p&apos; \\right) }{\\partial x_i} + \\mu \\left[ \\frac{\\partial^2 \\left( \\overline{u_i} + u_i&apos; \\right)}{\\partial x_j \\partial x_j} \\right]."}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \rho \left[{\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial t}}+{\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)\left({\overline {u_{j}}}+u_{j}'\right)}{\partial x_{j}}}\right]=-{\frac {\partial \left({\bar {p}}+p'\right)}{\partial x_{i}}}+\mu \left[{\frac {\partial ^{2}\left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}\partial x_{j}}}\right].}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ρ<!-- ρ --></mi>
+        <mrow>
+          <mo>[</mo>
+          <mrow>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mover>
+                          <msub>
+                            <mi>u</mi>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi>i</mi>
+                            </mrow>
+                          </msub>
+                          <mo accent="false">¯<!-- ¯ --></mo>
+                        </mover>
+                      </mrow>
+                      <mo>+</mo>
+                      <msubsup>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                        <mo>′</mo>
+                      </msubsup>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mi>t</mi>
+                </mrow>
+              </mfrac>
+            </mrow>
+            <mo>+</mo>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mover>
+                          <msub>
+                            <mi>u</mi>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi>i</mi>
+                            </mrow>
+                          </msub>
+                          <mo accent="false">¯<!-- ¯ --></mo>
+                        </mover>
+                      </mrow>
+                      <mo>+</mo>
+                      <msubsup>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                        <mo>′</mo>
+                      </msubsup>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mover>
+                          <msub>
+                            <mi>u</mi>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi>j</mi>
+                            </mrow>
+                          </msub>
+                          <mo accent="false">¯<!-- ¯ --></mo>
+                        </mover>
+                      </mrow>
+                      <mo>+</mo>
+                      <msubsup>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>j</mi>
+                        </mrow>
+                        <mo>′</mo>
+                      </msubsup>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <msub>
+                    <mi>x</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>j</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+              </mfrac>
+            </mrow>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>=</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mover>
+                        <mi>p</mi>
+                        <mo stretchy="false">¯<!-- ¯ --></mo>
+                      </mover>
+                    </mrow>
+                  </mrow>
+                  <mo>+</mo>
+                  <msup>
+                    <mi>p</mi>
+                    <mo>′</mo>
+                  </msup>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mi>μ<!-- μ --></mi>
+        <mrow>
+          <mo>[</mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mfrac>
+              <mrow>
+                <msup>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mn>2</mn>
+                  </mrow>
+                </msup>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mover>
+                        <msub>
+                          <mi>u</mi>
+                          <mrow class="MJX-TeXAtom-ORD">
+                            <mi>i</mi>
+                          </mrow>
+                        </msub>
+                        <mo accent="false">¯<!-- ¯ --></mo>
+                      </mover>
+                    </mrow>
+                    <mo>+</mo>
+                    <msubsup>
+                      <mi>u</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>i</mi>
+                      </mrow>
+                      <mo>′</mo>
+                    </msubsup>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </mrow>
+              <mrow>
+                <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                <msub>
+                  <mi>x</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                </msub>
+                <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                <msub>
+                  <mi>x</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                </msub>
+              </mrow>
+            </mfrac>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \rho \left[{\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial t}}+{\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)\left({\overline {u_{j}}}+u_{j}'\right)}{\partial x_{j}}}\right]=-{\frac {\partial \left({\bar {p}}+p'\right)}{\partial x_{i}}}+\mu \left[{\frac {\partial ^{2}\left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}\partial x_{j}}}\right].}</annotation>
+  </semantics>
+</math></span><img src="img/8658de2d143b31e6.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -4.505ex; width:78.547ex; height:10.176ex;" alt="{\displaystyle \rho \left[{\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)}{\partial t}}+{\frac {\partial \left({\overline {u_{i}}}+u_{i}'\right)\left({\overline {u_{j}}}+u_{j}'\right)}{\partial x_{j}}}\right]=-{\frac {\partial \left({\bar {p}}+p'\right)}{\partial x_{i}}}+\mu \left[{\frac {\partial ^{2}\left({\overline {u_{i}}}+u_{i}'\right)}{\partial x_{j}\partial x_{j}}}\right].}"/></span></dd></dl>
+
+<p id="mwbA">Now the continuity and momentum equations will be averaged. The ensemble rules of averaging need to be employed, keeping in mind that the average of products of fluctuating quantities will not in general vanish. After averaging, the continuity and momentum equations become</p>
+
+<dl id="mwbQ"><dd id="mwbg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt32" id="mwbw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\frac{\\partial \\overline{u_i}}{\\partial x_i} = 0,"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\frac {\partial {\overline {u_{i}}}}{\partial x_{i}}}=0,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mover>
+                  <msub>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>i</mi>
+                    </mrow>
+                  </msub>
+                  <mo accent="false">¯<!-- ¯ --></mo>
+                </mover>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mn>0</mn>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial {\overline {u_{i}}}}{\partial x_{i}}}=0,}</annotation>
+  </semantics>
+</math></span><img src="img/07cc8503c402eef2.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.338ex; width:9.306ex; height:6.009ex;" alt="{\displaystyle {\frac {\partial {\overline {u_{i}}}}{\partial x_{i}}}=0,}"/></span></dd></dl>
+
+<p id="mwcA">and</p>
+
+<dl id="mwcQ"><dd id="mwcg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt33" id="mwcw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\rho \\left[ \\frac{\\partial \\overline{u_i}}{\\partial t} + \\frac{\\partial \\overline{u_i}\\, \\overline{u_j}}{\\partial x_j} + \\frac{\\partial \\overline{u_i&apos; u_j&apos;}}{\\partial x_j} \\right] =  -\\frac{\\partial \\bar{p}}{\\partial x_i} + \\mu \\frac{\\partial^2 \\overline{u_i}}{\\partial x_j \\partial\n  x_j}."}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \rho \left[{\frac {\partial {\overline {u_{i}}}}{\partial t}}+{\frac {\partial {\overline {u_{i}}}\,{\overline {u_{j}}}}{\partial x_{j}}}+{\frac {\partial {\overline {u_{i}'u_{j}'}}}{\partial x_{j}}}\right]=-{\frac {\partial {\bar {p}}}{\partial x_{i}}}+\mu {\frac {\partial ^{2}{\overline {u_{i}}}}{\partial x_{j}\partial x_{j}}}.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ρ<!-- ρ --></mi>
+        <mrow>
+          <mo>[</mo>
+          <mrow>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <msub>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                      </msub>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mi>t</mi>
+                </mrow>
+              </mfrac>
+            </mrow>
+            <mo>+</mo>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <msub>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                      </msub>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                  <mspace width="thinmathspace"></mspace>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <msub>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>j</mi>
+                        </mrow>
+                      </msub>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <msub>
+                    <mi>x</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>j</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+              </mfrac>
+            </mrow>
+            <mo>+</mo>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <mrow>
+                        <msubsup>
+                          <mi>u</mi>
+                          <mrow class="MJX-TeXAtom-ORD">
+                            <mi>i</mi>
+                          </mrow>
+                          <mo>′</mo>
+                        </msubsup>
+                        <msubsup>
+                          <mi>u</mi>
+                          <mrow class="MJX-TeXAtom-ORD">
+                            <mi>j</mi>
+                          </mrow>
+                          <mo>′</mo>
+                        </msubsup>
+                      </mrow>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <msub>
+                    <mi>x</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>j</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+              </mfrac>
+            </mrow>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>=</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mover>
+                    <mi>p</mi>
+                    <mo stretchy="false">¯<!-- ¯ --></mo>
+                  </mover>
+                </mrow>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mi>μ<!-- μ --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <msup>
+                <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mover>
+                  <msub>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>i</mi>
+                    </mrow>
+                  </msub>
+                  <mo accent="false">¯<!-- ¯ --></mo>
+                </mover>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+              </msub>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \rho \left[{\frac {\partial {\overline {u_{i}}}}{\partial t}}+{\frac {\partial {\overline {u_{i}}}\,{\overline {u_{j}}}}{\partial x_{j}}}+{\frac {\partial {\overline {u_{i}'u_{j}'}}}{\partial x_{j}}}\right]=-{\frac {\partial {\bar {p}}}{\partial x_{i}}}+\mu {\frac {\partial ^{2}{\overline {u_{i}}}}{\partial x_{j}\partial x_{j}}}.}</annotation>
+  </semantics>
+</math></span><img src="img/a85c462e7defc870.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -3.838ex; width:50.577ex; height:8.843ex;" alt="{\displaystyle \rho \left[{\frac {\partial {\overline {u_{i}}}}{\partial t}}+{\frac {\partial {\overline {u_{i}}}\,{\overline {u_{j}}}}{\partial x_{j}}}+{\frac {\partial {\overline {u_{i}'u_{j}'}}}{\partial x_{j}}}\right]=-{\frac {\partial {\bar {p}}}{\partial x_{i}}}+\mu {\frac {\partial ^{2}{\overline {u_{i}}}}{\partial x_{j}\partial x_{j}}}.}"/></span></dd></dl>
+
+<p id="mwdA">Using the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Product_rule" title="Product rule" id="mwdQ">product rule</a> on one of the terms of the left hand side, it is revealed that</p>
+
+<dl id="mwdg"><dd id="mwdw"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt34" id="mweA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\frac{\\partial \\overline{u_i}\\, \\overline{u_j}}{\\partial x_j} = \\overline{u_j} \\frac{\\partial \\overline{u_i}}{\\partial x_j} + \\overline{u_i} {\\frac{\\partial \\overline{u_j}}{\\partial x_j}},"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\frac {\partial {\overline {u_{i}}}\,{\overline {u_{j}}}}{\partial x_{j}}}={\overline {u_{j}}}{\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}+{\overline {u_{i}}}{\frac {\partial {\overline {u_{j}}}}{\partial x_{j}}},}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mover>
+                  <msub>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>i</mi>
+                    </mrow>
+                  </msub>
+                  <mo accent="false">¯<!-- ¯ --></mo>
+                </mover>
+              </mrow>
+              <mspace width="thinmathspace"></mspace>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mover>
+                  <msub>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>j</mi>
+                    </mrow>
+                  </msub>
+                  <mo accent="false">¯<!-- ¯ --></mo>
+                </mover>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <msub>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>j</mi>
+              </mrow>
+            </msub>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mover>
+                  <msub>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>i</mi>
+                    </mrow>
+                  </msub>
+                  <mo accent="false">¯<!-- ¯ --></mo>
+                </mover>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <msub>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+              </mrow>
+            </msub>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mover>
+                  <msub>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>j</mi>
+                    </mrow>
+                  </msub>
+                  <mo accent="false">¯<!-- ¯ --></mo>
+                </mover>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial {\overline {u_{i}}}\,{\overline {u_{j}}}}{\partial x_{j}}}={\overline {u_{j}}}{\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}+{\overline {u_{i}}}{\frac {\partial {\overline {u_{j}}}}{\partial x_{j}}},}</annotation>
+  </semantics>
+</math></span><img src="img/8de662c183e70647.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.671ex; width:27.231ex; height:6.676ex;" alt="{\displaystyle {\frac {\partial {\overline {u_{i}}}\,{\overline {u_{j}}}}{\partial x_{j}}}={\overline {u_{j}}}{\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}+{\overline {u_{i}}}{\frac {\partial {\overline {u_{j}}}}{\partial x_{j}}},}"/></span></dd></dl>
+
+<p id="mweQ">where the last term on the right hand side vanishes as a result of the averaged continuity equation. The averaged momentum equation now becomes, after a rearrangement:</p>
+
+<dl id="mweg"><dd id="mwew"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt35" id="mwfA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\rho \\left[ \\frac{\\partial \\overline{u_i}}{\\partial t} + \\overline{u_j} \\frac{\\partial \\overline{u_i}}{\\partial x_j} \\right] = - \\frac{\\partial \\bar{p}}{\\partial x_i} + \\frac{\\partial}{\\partial x_j} \\left( \\mu \\frac{\\partial \\overline{u_i}}{\\partial x_j} - \\rho \\overline{u_i&apos; u_j&apos;} \\right),"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \rho \left[{\frac {\partial {\overline {u_{i}}}}{\partial t}}+{\overline {u_{j}}}{\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}\right]=-{\frac {\partial {\bar {p}}}{\partial x_{i}}}+{\frac {\partial }{\partial x_{j}}}\left(\mu {\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}-\rho {\overline {u_{i}'u_{j}'}}\right),}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ρ<!-- ρ --></mi>
+        <mrow>
+          <mo>[</mo>
+          <mrow>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <msub>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                      </msub>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mi>t</mi>
+                </mrow>
+              </mfrac>
+            </mrow>
+            <mo>+</mo>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mover>
+                <msub>
+                  <mi>u</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                </msub>
+                <mo accent="false">¯<!-- ¯ --></mo>
+              </mover>
+            </mrow>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <msub>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                      </msub>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <msub>
+                    <mi>x</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>j</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+              </mfrac>
+            </mrow>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>=</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mover>
+                    <mi>p</mi>
+                    <mo stretchy="false">¯<!-- ¯ --></mo>
+                  </mover>
+                </mrow>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mi mathvariant="normal">∂<!-- ∂ --></mi>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mrow>
+          <mo>(</mo>
+          <mrow>
+            <mi>μ<!-- μ --></mi>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <msub>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                      </msub>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <msub>
+                    <mi>x</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>j</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+              </mfrac>
+            </mrow>
+            <mo>−<!-- − --></mo>
+            <mi>ρ<!-- ρ --></mi>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mover>
+                <mrow>
+                  <msubsup>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>i</mi>
+                    </mrow>
+                    <mo>′</mo>
+                  </msubsup>
+                  <msubsup>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>j</mi>
+                    </mrow>
+                    <mo>′</mo>
+                  </msubsup>
+                </mrow>
+                <mo accent="false">¯<!-- ¯ --></mo>
+              </mover>
+            </mrow>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \rho \left[{\frac {\partial {\overline {u_{i}}}}{\partial t}}+{\overline {u_{j}}}{\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}\right]=-{\frac {\partial {\bar {p}}}{\partial x_{i}}}+{\frac {\partial }{\partial x_{j}}}\left(\mu {\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}-\rho {\overline {u_{i}'u_{j}'}}\right),}</annotation>
+  </semantics>
+</math></span><img src="img/2bc83fc642f6f265.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.671ex; width:53.628ex; height:6.343ex;" alt="{\displaystyle \rho \left[{\frac {\partial {\overline {u_{i}}}}{\partial t}}+{\overline {u_{j}}}{\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}\right]=-{\frac {\partial {\bar {p}}}{\partial x_{i}}}+{\frac {\partial }{\partial x_{j}}}\left(\mu {\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}-\rho {\overline {u_{i}'u_{j}'}}\right),}"/></span></dd></dl>
+
+<p id="mwfQ">where the Reynolds stresses, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt36" id="mwfg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\rho \\overline{u_i&apos; u_j&apos;}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \rho {\overline {u_{i}'u_{j}'}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ρ<!-- ρ --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <mrow>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+            </mrow>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \rho {\overline {u_{i}'u_{j}'}}}</annotation>
+  </semantics>
+</math></span><img src="img/19d5bc7c1b4f0b75.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:5.686ex; height:4.009ex;" alt="{\displaystyle \rho {\overline {u_{i}'u_{j}'}}}"/></span>, are collected with the viscous normal and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Shear_stress" title="Shear stress" id="mwfw">shear stress</a> terms, <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt37" id="mwgA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mu \\frac{\\partial \\overline{u_i}}{\\partial x_j}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \mu {\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>μ<!-- μ --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mover>
+                  <msub>
+                    <mi>u</mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mi>i</mi>
+                    </mrow>
+                  </msub>
+                  <mo accent="false">¯<!-- ¯ --></mo>
+                </mover>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <msub>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \mu {\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}}</annotation>
+  </semantics>
+</math></span><img src="img/8c71ee013dfbce9f.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.671ex; width:5.8ex; height:6.343ex;" alt="{\displaystyle \mu {\frac {\partial {\overline {u_{i}}}}{\partial x_{j}}}}"/></span>.</p>
+
+</section><section data-mw-section-id="4" id="mwgQ" aria-labelledby="Discussion"><div class="mw-heading mw-heading2"><h2 id="Discussion">Discussion</h2></div>
+<span class="mw-empty-elt" about="#mwt38" typeof="mw:Transclusion" id="mwgg" data-mw='{"parts":[{"template":{"target":{"wt":"original research","href":"./Template:Original_research"},"params":{"date":{"wt":"March 2026"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1364180890" about="#mwt39" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Message box/ambox.css"},"body":{"extsrc":""}}'/></span><table class="box-Original_research plainlinks metadata ambox ambox-content ambox-Original_research" role="presentation" about="#mwt38"><tbody><tr><td class="mbox-image"><div class="mbox-image-div"><span typeof="mw:File"><span></span></span></div></td><td class="mbox-text"><div class="mbox-text-span">This article <b>may contain <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:No_original_research" title="Wikipedia:No original research">original research</a></b>.<span class="hide-when-compact"> Please <a rel="mw:ExtLink" href="https://en.wikipedia.org/w/index.php?title=Reynolds_stress&amp;action=edit" class="external text" data-mw-original-href="https://en.wikipedia.org/w/index.php?title=Reynolds_stress&amp;action=edit">improve it</a> by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Verifiability" title="Wikipedia:Verifiability">verifying</a> the claims made and adding <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Citing_sources#Inline_citations" title="Wikipedia:Citing sources">inline citations</a>. Statements consisting only of original research should be removed.</span>  <span class="date-container"><i>(<span class="date">March 2026</span>)</i></span><span class="hide-when-compact"><i> (<small><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Maintenance_template_removal" title="Help:Maintenance template removal">Learn how and when to remove this message</a></small>)</i></span></div></td></tr></tbody></table><span class="mw-empty-elt" about="#mwt38"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_that_may_contain_original_research_from_March_2026"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:All_articles_that_may_contain_original_research"/></span> <span class="mw-empty-elt" about="#mwt40" typeof="mw:Transclusion" id="mwgw" data-mw='{"parts":[{"template":{"target":{"wt":"confusing","href":"./Template:Confusing"},"params":{"date":{"wt":"March 2026"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1364180890" about="#mwt41" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Message box/ambox.css"},"body":{"extsrc":""}}'/></span><table class="box-Confusing plainlinks metadata ambox ambox-style ambox-confusing" role="presentation" about="#mwt40"><tbody><tr><td class="mbox-image"><div class="mbox-image-div"><span typeof="mw:File"><span></span></span></div></td><td class="mbox-text"><div class="mbox-text-span">This article <b>may be <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Vagueness" title="Wikipedia:Vagueness">confusing or unclear</a> to readers</b>.<span class="hide-when-compact"> Please help <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Please_clarify" title="Wikipedia:Please clarify">clarify the article</a>. There might be a discussion about this on <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Talk:Reynolds_stress" title="Talk:Reynolds stress">the talk page</a>.</span>  <span class="date-container"><i>(<span class="date">March 2026</span>)</i></span><span class="hide-when-compact"><i> (<small><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Maintenance_template_removal" title="Help:Maintenance template removal">Learn how and when to remove this message</a></small>)</i></span></div></td></tr></tbody></table><span class="mw-empty-elt" about="#mwt40"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Wikipedia_articles_needing_clarification_from_March_2026"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:All_Wikipedia_articles_needing_clarification"/></span>
+<p id="mwhA">The time evolution equation of Reynolds stress was first given by Eq.(1.6) in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Zhou_Peiyuan" title="Zhou Peiyuan" id="mwhQ">Zhou Peiyuan</a>'s paper.<sup about="#mwt44" class="mw-ref reference" id="cite_ref-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-1"}}'><a href="#cite_note-1" id="mwhg"><span class="mw-reflink-text" id="mwhw"><span class="cite-bracket" id="mwiA">[</span>1<span class="cite-bracket" id="mwiQ">]</span></span></a></sup>  The equation in modern form is 
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt45" id="mwig" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":"\n\\underbrace{\\frac{\\partial \\overline{u_i^\\prime u_j^\\prime}}{\\partial t}}_{\\rm storage} \n +\\!\\! \\underbrace{\\bar{u}_k \\frac{\\partial \\overline{u_i^\\prime u_j^\\prime}}{\\partial x_k}}_{\\rm mean~advection} =\n -\\ \\underbrace{\\overline{u_i^\\prime u_k^\\prime}\\frac{\\partial \\bar{u}_j}{\\partial  x_k}\n  - \\overline{u_j^\\prime u_k^\\prime}\\frac{\\partial \\bar{u}_i}{\\partial  x_k}}_{\\rm shear~production}\n+  \\underbrace{\\overline{ \\frac{p^\\prime}{\\rho}\\left( \\frac{\\partial u_i^\\prime}{\\partial  x_j}\n         +\\frac{\\partial u_j^\\prime}{\\partial  x_i}  \\right) }}_{\\rm pressure-scrambling}\n - \\underbrace{\\frac{\\partial }{\\partial  x_k} \\left( \\overline{u_i^\\prime u_j^\\prime u_k^\\prime} \n       + \\frac{\\overline{p^\\prime u_i^\\prime } }{\\rho} \\delta_{jk}\n       + \\frac{\\overline{p^\\prime u_j^\\prime } }{\\rho} \\delta_{ik}\n       - \\nu \\frac{\\partial \\overline{u_i^\\prime u_j^\\prime}}{\\partial x_k}    \\right)}_{\\rm transport~terms}\n  -2 \\nu \\overline{\\frac{\\partial u_i^\\prime}{\\partial  x_k} \\frac{\\partial u_j^\\prime}{\\partial  x_k}},\n"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle \underbrace {\frac {\partial {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}{\partial t}} _{\rm {storage}}+\!\!\underbrace {{\bar {u}}_{k}{\frac {\partial {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}{\partial x_{k}}}} _{\rm {mean~advection}}=-\ \underbrace {{\overline {u_{i}^{\prime }u_{k}^{\prime }}}{\frac {\partial {\bar {u}}_{j}}{\partial x_{k}}}-{\overline {u_{j}^{\prime }u_{k}^{\prime }}}{\frac {\partial {\bar {u}}_{i}}{\partial x_{k}}}} _{\rm {shear~production}}+\underbrace {\overline {{\frac {p^{\prime }}{\rho }}\left({\frac {\partial u_{i}^{\prime }}{\partial x_{j}}}+{\frac {\partial u_{j}^{\prime }}{\partial x_{i}}}\right)}} _{\rm {pressure-scrambling}}-\underbrace {{\frac {\partial }{\partial x_{k}}}\left({\overline {u_{i}^{\prime }u_{j}^{\prime }u_{k}^{\prime }}}+{\frac {\overline {p^{\prime }u_{i}^{\prime }}}{\rho }}\delta _{jk}+{\frac {\overline {p^{\prime }u_{j}^{\prime }}}{\rho }}\delta _{ik}-\nu {\frac {\partial {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}{\partial x_{k}}}\right)} _{\rm {transport~terms}}-2\nu {\overline {{\frac {\partial u_{i}^{\prime }}{\partial x_{k}}}{\frac {\partial u_{j}^{\prime }}{\partial x_{k}}}}},}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <munder>
+          <mrow class="MJX-TeXAtom-OP MJX-fixedlimits">
+            <munder>
+              <mfrac>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mover>
+                      <mrow>
+                        <msubsup>
+                          <mi>u</mi>
+                          <mrow class="MJX-TeXAtom-ORD">
+                            <mi>i</mi>
+                          </mrow>
+                          <mrow class="MJX-TeXAtom-ORD">
+                            <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                          </mrow>
+                        </msubsup>
+                        <msubsup>
+                          <mi>u</mi>
+                          <mrow class="MJX-TeXAtom-ORD">
+                            <mi>j</mi>
+                          </mrow>
+                          <mrow class="MJX-TeXAtom-ORD">
+                            <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                          </mrow>
+                        </msubsup>
+                      </mrow>
+                      <mo accent="false">¯<!-- ¯ --></mo>
+                    </mover>
+                  </mrow>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                  <mi>t</mi>
+                </mrow>
+              </mfrac>
+              <mo>⏟<!-- ⏟ --></mo>
+            </munder>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mrow class="MJX-TeXAtom-ORD">
+              <mi mathvariant="normal">s</mi>
+              <mi mathvariant="normal">t</mi>
+              <mi mathvariant="normal">o</mi>
+              <mi mathvariant="normal">r</mi>
+              <mi mathvariant="normal">a</mi>
+              <mi mathvariant="normal">g</mi>
+              <mi mathvariant="normal">e</mi>
+            </mrow>
+          </mrow>
+        </munder>
+        <mo>+</mo>
+        <mspace width="negativethinmathspace"></mspace>
+        <mspace width="negativethinmathspace"></mspace>
+        <munder>
+          <mrow class="MJX-TeXAtom-OP MJX-fixedlimits">
+            <munder>
+              <mrow>
+                <msub>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mover>
+                        <mi>u</mi>
+                        <mo stretchy="false">¯<!-- ¯ --></mo>
+                      </mover>
+                    </mrow>
+                  </mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>k</mi>
+                  </mrow>
+                </msub>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mfrac>
+                    <mrow>
+                      <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mover>
+                          <mrow>
+                            <msubsup>
+                              <mi>u</mi>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi>i</mi>
+                              </mrow>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                              </mrow>
+                            </msubsup>
+                            <msubsup>
+                              <mi>u</mi>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi>j</mi>
+                              </mrow>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                              </mrow>
+                            </msubsup>
+                          </mrow>
+                          <mo accent="false">¯<!-- ¯ --></mo>
+                        </mover>
+                      </mrow>
+                    </mrow>
+                    <mrow>
+                      <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                      <msub>
+                        <mi>x</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>k</mi>
+                        </mrow>
+                      </msub>
+                    </mrow>
+                  </mfrac>
+                </mrow>
+              </mrow>
+              <mo>⏟<!-- ⏟ --></mo>
+            </munder>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mrow class="MJX-TeXAtom-ORD">
+              <mi mathvariant="normal">m</mi>
+              <mi mathvariant="normal">e</mi>
+              <mi mathvariant="normal">a</mi>
+              <mi mathvariant="normal">n</mi>
+              <mtext> </mtext>
+              <mi mathvariant="normal">a</mi>
+              <mi mathvariant="normal">d</mi>
+              <mi mathvariant="normal">v</mi>
+              <mi mathvariant="normal">e</mi>
+              <mi mathvariant="normal">c</mi>
+              <mi mathvariant="normal">t</mi>
+              <mi mathvariant="normal">i</mi>
+              <mi mathvariant="normal">o</mi>
+              <mi mathvariant="normal">n</mi>
+            </mrow>
+          </mrow>
+        </munder>
+        <mo>=</mo>
+        <mo>−<!-- − --></mo>
+        <mtext> </mtext>
+        <munder>
+          <mrow class="MJX-TeXAtom-OP MJX-fixedlimits">
+            <munder>
+              <mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mover>
+                    <mrow>
+                      <msubsup>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                        </mrow>
+                      </msubsup>
+                      <msubsup>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>k</mi>
+                        </mrow>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                        </mrow>
+                      </msubsup>
+                    </mrow>
+                    <mo accent="false">¯<!-- ¯ --></mo>
+                  </mover>
+                </mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mfrac>
+                    <mrow>
+                      <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                      <msub>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mrow class="MJX-TeXAtom-ORD">
+                            <mover>
+                              <mi>u</mi>
+                              <mo stretchy="false">¯<!-- ¯ --></mo>
+                            </mover>
+                          </mrow>
+                        </mrow>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>j</mi>
+                        </mrow>
+                      </msub>
+                    </mrow>
+                    <mrow>
+                      <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                      <msub>
+                        <mi>x</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>k</mi>
+                        </mrow>
+                      </msub>
+                    </mrow>
+                  </mfrac>
+                </mrow>
+                <mo>−<!-- − --></mo>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mover>
+                    <mrow>
+                      <msubsup>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>j</mi>
+                        </mrow>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                        </mrow>
+                      </msubsup>
+                      <msubsup>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>k</mi>
+                        </mrow>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                        </mrow>
+                      </msubsup>
+                    </mrow>
+                    <mo accent="false">¯<!-- ¯ --></mo>
+                  </mover>
+                </mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mfrac>
+                    <mrow>
+                      <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                      <msub>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mrow class="MJX-TeXAtom-ORD">
+                            <mover>
+                              <mi>u</mi>
+                              <mo stretchy="false">¯<!-- ¯ --></mo>
+                            </mover>
+                          </mrow>
+                        </mrow>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                      </msub>
+                    </mrow>
+                    <mrow>
+                      <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                      <msub>
+                        <mi>x</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>k</mi>
+                        </mrow>
+                      </msub>
+                    </mrow>
+                  </mfrac>
+                </mrow>
+              </mrow>
+              <mo>⏟<!-- ⏟ --></mo>
+            </munder>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mrow class="MJX-TeXAtom-ORD">
+              <mi mathvariant="normal">s</mi>
+              <mi mathvariant="normal">h</mi>
+              <mi mathvariant="normal">e</mi>
+              <mi mathvariant="normal">a</mi>
+              <mi mathvariant="normal">r</mi>
+              <mtext> </mtext>
+              <mi mathvariant="normal">p</mi>
+              <mi mathvariant="normal">r</mi>
+              <mi mathvariant="normal">o</mi>
+              <mi mathvariant="normal">d</mi>
+              <mi mathvariant="normal">u</mi>
+              <mi mathvariant="normal">c</mi>
+              <mi mathvariant="normal">t</mi>
+              <mi mathvariant="normal">i</mi>
+              <mi mathvariant="normal">o</mi>
+              <mi mathvariant="normal">n</mi>
+            </mrow>
+          </mrow>
+        </munder>
+        <mo>+</mo>
+        <munder>
+          <mrow class="MJX-TeXAtom-OP MJX-fixedlimits">
+            <munder>
+              <mover>
+                <mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mfrac>
+                      <msup>
+                        <mi>p</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                        </mrow>
+                      </msup>
+                      <mi>ρ<!-- ρ --></mi>
+                    </mfrac>
+                  </mrow>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mfrac>
+                          <mrow>
+                            <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                            <msubsup>
+                              <mi>u</mi>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi>i</mi>
+                              </mrow>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                              </mrow>
+                            </msubsup>
+                          </mrow>
+                          <mrow>
+                            <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                            <msub>
+                              <mi>x</mi>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi>j</mi>
+                              </mrow>
+                            </msub>
+                          </mrow>
+                        </mfrac>
+                      </mrow>
+                      <mo>+</mo>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mfrac>
+                          <mrow>
+                            <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                            <msubsup>
+                              <mi>u</mi>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi>j</mi>
+                              </mrow>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                              </mrow>
+                            </msubsup>
+                          </mrow>
+                          <mrow>
+                            <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                            <msub>
+                              <mi>x</mi>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi>i</mi>
+                              </mrow>
+                            </msub>
+                          </mrow>
+                        </mfrac>
+                      </mrow>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                </mrow>
+                <mo accent="false">¯<!-- ¯ --></mo>
+              </mover>
+              <mo>⏟<!-- ⏟ --></mo>
+            </munder>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mrow class="MJX-TeXAtom-ORD">
+              <mi mathvariant="normal">p</mi>
+              <mi mathvariant="normal">r</mi>
+              <mi mathvariant="normal">e</mi>
+              <mi mathvariant="normal">s</mi>
+              <mi mathvariant="normal">s</mi>
+              <mi mathvariant="normal">u</mi>
+              <mi mathvariant="normal">r</mi>
+              <mi mathvariant="normal">e</mi>
+              <mo>−<!-- − --></mo>
+              <mi mathvariant="normal">s</mi>
+              <mi mathvariant="normal">c</mi>
+              <mi mathvariant="normal">r</mi>
+              <mi mathvariant="normal">a</mi>
+              <mi mathvariant="normal">m</mi>
+              <mi mathvariant="normal">b</mi>
+              <mi mathvariant="normal">l</mi>
+              <mi mathvariant="normal">i</mi>
+              <mi mathvariant="normal">n</mi>
+              <mi mathvariant="normal">g</mi>
+            </mrow>
+          </mrow>
+        </munder>
+        <mo>−<!-- − --></mo>
+        <munder>
+          <mrow class="MJX-TeXAtom-OP MJX-fixedlimits">
+            <munder>
+              <mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mfrac>
+                    <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                    <mrow>
+                      <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                      <msub>
+                        <mi>x</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>k</mi>
+                        </mrow>
+                      </msub>
+                    </mrow>
+                  </mfrac>
+                </mrow>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mover>
+                        <mrow>
+                          <msubsup>
+                            <mi>u</mi>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi>i</mi>
+                            </mrow>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                            </mrow>
+                          </msubsup>
+                          <msubsup>
+                            <mi>u</mi>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi>j</mi>
+                            </mrow>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                            </mrow>
+                          </msubsup>
+                          <msubsup>
+                            <mi>u</mi>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi>k</mi>
+                            </mrow>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                            </mrow>
+                          </msubsup>
+                        </mrow>
+                        <mo accent="false">¯<!-- ¯ --></mo>
+                      </mover>
+                    </mrow>
+                    <mo>+</mo>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mfrac>
+                        <mover>
+                          <mrow>
+                            <msup>
+                              <mi>p</mi>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                              </mrow>
+                            </msup>
+                            <msubsup>
+                              <mi>u</mi>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi>i</mi>
+                              </mrow>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                              </mrow>
+                            </msubsup>
+                          </mrow>
+                          <mo accent="false">¯<!-- ¯ --></mo>
+                        </mover>
+                        <mi>ρ<!-- ρ --></mi>
+                      </mfrac>
+                    </mrow>
+                    <msub>
+                      <mi>δ<!-- δ --></mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>j</mi>
+                        <mi>k</mi>
+                      </mrow>
+                    </msub>
+                    <mo>+</mo>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mfrac>
+                        <mover>
+                          <mrow>
+                            <msup>
+                              <mi>p</mi>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                              </mrow>
+                            </msup>
+                            <msubsup>
+                              <mi>u</mi>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi>j</mi>
+                              </mrow>
+                              <mrow class="MJX-TeXAtom-ORD">
+                                <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                              </mrow>
+                            </msubsup>
+                          </mrow>
+                          <mo accent="false">¯<!-- ¯ --></mo>
+                        </mover>
+                        <mi>ρ<!-- ρ --></mi>
+                      </mfrac>
+                    </mrow>
+                    <msub>
+                      <mi>δ<!-- δ --></mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>i</mi>
+                        <mi>k</mi>
+                      </mrow>
+                    </msub>
+                    <mo>−<!-- − --></mo>
+                    <mi>ν<!-- ν --></mi>
+                    <mrow class="MJX-TeXAtom-ORD">
+                      <mfrac>
+                        <mrow>
+                          <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                          <mrow class="MJX-TeXAtom-ORD">
+                            <mover>
+                              <mrow>
+                                <msubsup>
+                                  <mi>u</mi>
+                                  <mrow class="MJX-TeXAtom-ORD">
+                                    <mi>i</mi>
+                                  </mrow>
+                                  <mrow class="MJX-TeXAtom-ORD">
+                                    <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                                  </mrow>
+                                </msubsup>
+                                <msubsup>
+                                  <mi>u</mi>
+                                  <mrow class="MJX-TeXAtom-ORD">
+                                    <mi>j</mi>
+                                  </mrow>
+                                  <mrow class="MJX-TeXAtom-ORD">
+                                    <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                                  </mrow>
+                                </msubsup>
+                              </mrow>
+                              <mo accent="false">¯<!-- ¯ --></mo>
+                            </mover>
+                          </mrow>
+                        </mrow>
+                        <mrow>
+                          <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                          <msub>
+                            <mi>x</mi>
+                            <mrow class="MJX-TeXAtom-ORD">
+                              <mi>k</mi>
+                            </mrow>
+                          </msub>
+                        </mrow>
+                      </mfrac>
+                    </mrow>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </mrow>
+              <mo>⏟<!-- ⏟ --></mo>
+            </munder>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mrow class="MJX-TeXAtom-ORD">
+              <mi mathvariant="normal">t</mi>
+              <mi mathvariant="normal">r</mi>
+              <mi mathvariant="normal">a</mi>
+              <mi mathvariant="normal">n</mi>
+              <mi mathvariant="normal">s</mi>
+              <mi mathvariant="normal">p</mi>
+              <mi mathvariant="normal">o</mi>
+              <mi mathvariant="normal">r</mi>
+              <mi mathvariant="normal">t</mi>
+              <mtext> </mtext>
+              <mi mathvariant="normal">t</mi>
+              <mi mathvariant="normal">e</mi>
+              <mi mathvariant="normal">r</mi>
+              <mi mathvariant="normal">m</mi>
+              <mi mathvariant="normal">s</mi>
+            </mrow>
+          </mrow>
+        </munder>
+        <mo>−<!-- − --></mo>
+        <mn>2</mn>
+        <mi>ν<!-- ν --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mfrac>
+                  <mrow>
+                    <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                    <msubsup>
+                      <mi>u</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>i</mi>
+                      </mrow>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                      </mrow>
+                    </msubsup>
+                  </mrow>
+                  <mrow>
+                    <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                    <msub>
+                      <mi>x</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>k</mi>
+                      </mrow>
+                    </msub>
+                  </mrow>
+                </mfrac>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mfrac>
+                  <mrow>
+                    <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                    <msubsup>
+                      <mi>u</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>j</mi>
+                      </mrow>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                      </mrow>
+                    </msubsup>
+                  </mrow>
+                  <mrow>
+                    <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                    <msub>
+                      <mi>x</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>k</mi>
+                      </mrow>
+                    </msub>
+                  </mrow>
+                </mfrac>
+              </mrow>
+            </mrow>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \underbrace {\frac {\partial {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}{\partial t}} _{\rm {storage}}+\!\!\underbrace {{\bar {u}}_{k}{\frac {\partial {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}{\partial x_{k}}}} _{\rm {mean~advection}}=-\ \underbrace {{\overline {u_{i}^{\prime }u_{k}^{\prime }}}{\frac {\partial {\bar {u}}_{j}}{\partial x_{k}}}-{\overline {u_{j}^{\prime }u_{k}^{\prime }}}{\frac {\partial {\bar {u}}_{i}}{\partial x_{k}}}} _{\rm {shear~production}}+\underbrace {\overline {{\frac {p^{\prime }}{\rho }}\left({\frac {\partial u_{i}^{\prime }}{\partial x_{j}}}+{\frac {\partial u_{j}^{\prime }}{\partial x_{i}}}\right)}} _{\rm {pressure-scrambling}}-\underbrace {{\frac {\partial }{\partial x_{k}}}\left({\overline {u_{i}^{\prime }u_{j}^{\prime }u_{k}^{\prime }}}+{\frac {\overline {p^{\prime }u_{i}^{\prime }}}{\rho }}\delta _{jk}+{\frac {\overline {p^{\prime }u_{j}^{\prime }}}{\rho }}\delta _{ik}-\nu {\frac {\partial {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}{\partial x_{k}}}\right)} _{\rm {transport~terms}}-2\nu {\overline {{\frac {\partial u_{i}^{\prime }}{\partial x_{k}}}{\frac {\partial u_{j}^{\prime }}{\partial x_{k}}}}},}</annotation>
+  </semantics>
+</math></span><img src="img/ff8600b84255a138.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -7.338ex; width:134.035ex; height:12.509ex;" alt="{\displaystyle \underbrace {\frac {\partial {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}{\partial t}} _{\rm {storage}}+\!\!\underbrace {{\bar {u}}_{k}{\frac {\partial {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}{\partial x_{k}}}} _{\rm {mean~advection}}=-\ \underbrace {{\overline {u_{i}^{\prime }u_{k}^{\prime }}}{\frac {\partial {\bar {u}}_{j}}{\partial x_{k}}}-{\overline {u_{j}^{\prime }u_{k}^{\prime }}}{\frac {\partial {\bar {u}}_{i}}{\partial x_{k}}}} _{\rm {shear~production}}+\underbrace {\overline {{\frac {p^{\prime }}{\rho }}\left({\frac {\partial u_{i}^{\prime }}{\partial x_{j}}}+{\frac {\partial u_{j}^{\prime }}{\partial x_{i}}}\right)}} _{\rm {pressure-scrambling}}-\underbrace {{\frac {\partial }{\partial x_{k}}}\left({\overline {u_{i}^{\prime }u_{j}^{\prime }u_{k}^{\prime }}}+{\frac {\overline {p^{\prime }u_{i}^{\prime }}}{\rho }}\delta _{jk}+{\frac {\overline {p^{\prime }u_{j}^{\prime }}}{\rho }}\delta _{ik}-\nu {\frac {\partial {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}{\partial x_{k}}}\right)} _{\rm {transport~terms}}-2\nu {\overline {{\frac {\partial u_{i}^{\prime }}{\partial x_{k}}}{\frac {\partial u_{j}^{\prime }}{\partial x_{k}}}}},}"/></span>
+where <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt46" id="mwiw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\nu"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \nu }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ν<!-- ν --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nu }</annotation>
+  </semantics>
+</math></span><img src="img/981c4a46dc4b3745.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.232ex; height:1.676ex;" alt="{\displaystyle \nu }"/></span> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Kinematic_viscosity" title="Kinematic viscosity" class="mw-redirect" id="mwjA">kinematic viscosity</a>, and the last term <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt47" id="mwjQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\nu \\overline{\\tfrac{\\partial u_i^\\prime}{\\partial  x_k} \\tfrac{\\partial u_j^\\prime}{\\partial  x_k}}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \nu {\overline {{\tfrac {\partial u_{i}^{\prime }}{\partial x_{k}}}{\tfrac {\partial u_{j}^{\prime }}{\partial x_{k}}}}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ν<!-- ν --></mi>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mstyle displaystyle="false" scriptlevel="0">
+                  <mfrac>
+                    <mrow>
+                      <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                      <msubsup>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>i</mi>
+                        </mrow>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                        </mrow>
+                      </msubsup>
+                    </mrow>
+                    <mrow>
+                      <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                      <msub>
+                        <mi>x</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>k</mi>
+                        </mrow>
+                      </msub>
+                    </mrow>
+                  </mfrac>
+                </mstyle>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mstyle displaystyle="false" scriptlevel="0">
+                  <mfrac>
+                    <mrow>
+                      <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                      <msubsup>
+                        <mi>u</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>j</mi>
+                        </mrow>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                        </mrow>
+                      </msubsup>
+                    </mrow>
+                    <mrow>
+                      <mi mathvariant="normal">∂<!-- ∂ --></mi>
+                      <msub>
+                        <mi>x</mi>
+                        <mrow class="MJX-TeXAtom-ORD">
+                          <mi>k</mi>
+                        </mrow>
+                      </msub>
+                    </mrow>
+                  </mfrac>
+                </mstyle>
+              </mrow>
+            </mrow>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \nu {\overline {{\tfrac {\partial u_{i}^{\prime }}{\partial x_{k}}}{\tfrac {\partial u_{j}^{\prime }}{\partial x_{k}}}}}}</annotation>
+  </semantics>
+</math></span><img src="img/2d24b18ccbbcb343.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.671ex; width:8.483ex; height:5.843ex;" alt="{\displaystyle \nu {\overline {{\tfrac {\partial u_{i}^{\prime }}{\partial x_{k}}}{\tfrac {\partial u_{j}^{\prime }}{\partial x_{k}}}}}}"/></span> is turbulent dissipation rate. This equation is very complex. If <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt48" id="mwjg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\overline{u_i^\\prime u_j^\\prime}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <mrow>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                </mrow>
+              </msubsup>
+              <msubsup>
+                <mi>u</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi class="MJX-variant" mathvariant="normal">′<!-- ′ --></mi>
+                </mrow>
+              </msubsup>
+            </mrow>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}</annotation>
+  </semantics>
+</math></span><img src="img/ea02416d1f25e942.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:4.484ex; height:4.009ex;" alt="{\displaystyle {\overline {u_{i}^{\prime }u_{j}^{\prime }}}}"/></span> is traced, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Turbulence_kinetic_energy" title="Turbulence kinetic energy" id="mwjw">turbulence kinetic energy</a> is obtained.
+The pressure-scrambling term is so called because this term (also called the pressure-strain covariance) is traceless under the assumption of incompressibility, meaning it cannot create or destroy turbulence kinetic energy but can only mix it between the three components of velocity.  Depending on the application, this equation can also include buoyant production terms (proportional to the gravitational acceleration <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt49" id="mwkA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"g"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle g}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>g</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle g}</annotation>
+  </semantics>
+</math></span><img src="img/bd9c1a16384aeba6.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:1.116ex; height:2.009ex;" alt="{\displaystyle g}"/></span>) and Coriolis production terms (proportional to the Earth's rotation rate); these would be present in atmospheric applications, for example.</p>
+
+<p id="mwkQ">The question then is, what is the value of the Reynolds stress? This has been the subject of intense modeling and interest, for roughly the past century. The problem is recognized as a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Moment_closure" title="Moment closure" id="mwkg">closure problem</a>, akin to the problem of closure in the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/BBGKY_hierarchy" title="BBGKY hierarchy" id="mwkw">BBGKY hierarchy</a>. A transport equation for the Reynolds stress may be found by taking the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Outer_product" title="Outer product" id="mwlA">outer product</a> of the fluid equations for the fluctuating velocity, with itself.</p>
+
+<p id="mwlQ">One finds that the transport equation for the Reynolds stress includes terms with higher-order correlations (specifically, the triple correlation <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt50" id="mwlg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" \\overline{v&apos;_i v&apos;_j v&apos;_k} "}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\overline {v'_{i}v'_{j}v'_{k}}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mover>
+            <mrow>
+              <msubsup>
+                <mi>v</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>i</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+              <msubsup>
+                <mi>v</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>j</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+              <msubsup>
+                <mi>v</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mi>k</mi>
+                </mrow>
+                <mo>′</mo>
+              </msubsup>
+            </mrow>
+            <mo accent="false">¯<!-- ¯ --></mo>
+          </mover>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\overline {v'_{i}v'_{j}v'_{k}}}}</annotation>
+  </semantics>
+</math></span><img src="img/70dd790a5584dfd9.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.338ex; width:6.296ex; height:4.009ex;" alt="{\displaystyle {\overline {v'_{i}v'_{j}v'_{k}}}}"/></span>) as well as correlations with pressure fluctuations (i.e. momentum carried by sound waves). A common solution is to model these terms by simple <i id="mwlw">ad hoc</i> prescriptions.</p>
+
+<p id="mwmA">The theory of the Reynolds stress is quite analogous to the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Kinetic_theory_of_gases" title="Kinetic theory of gases" id="mwmQ">kinetic theory of gases</a>, and indeed the stress tensor in a fluid at a point may be seen to be the ensemble average of the stress due to the thermal velocities of molecules at a given point in a fluid. Thus, by analogy, the Reynolds stress is sometimes thought of as consisting of an isotropic pressure part, termed the turbulent pressure, and an off-diagonal part which may be thought of as an effective turbulent viscosity.</p>
+
+<p id="mwmg">In fact, while much effort has been expended in developing good models for the Reynolds stress in a fluid, as a practical matter, when solving the fluid equations using <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Computational_fluid_dynamics" title="Computational fluid dynamics" id="mwmw">computational fluid dynamics</a>, often the simplest turbulence models prove the most effective. One class of models, closely related to the concept of turbulent viscosity, are the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/K-epsilon_turbulence_model" title="K-epsilon turbulence model" id="mwnA">k-epsilon turbulence models</a>, based upon coupled transport equations for the turbulent energy density <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt51" id="mwnQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" k "}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle k}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>k</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle k}</annotation>
+  </semantics>
+</math></span><img src="img/b16987a6e334e462.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.211ex; height:2.176ex;" alt="{\displaystyle k}"/></span> (similar to the turbulent pressure, i.e. the trace of the Reynolds stress) and the turbulent dissipation rate <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt52" id="mwng" data-mw='{"name":"math","attrs":{},"body":{"extsrc":" \\epsilon "}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \epsilon }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>ϵ<!-- ϵ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \epsilon }</annotation>
+  </semantics>
+</math></span><img src="img/fdbb40f16b4580ba.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:0.944ex; height:1.676ex;" alt="{\displaystyle \epsilon }"/></span>.</p>
+
+<p id="mwnw">Typically, the average is formally defined as an ensemble average as in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Statistical_ensemble" title="Statistical ensemble" class="mw-redirect" id="mwoA">statistical ensemble</a> theory. However, as a practical matter, the average may also be thought of as a spatial average over some <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Length_scale" title="Length scale" id="mwoQ">length scale</a>, or a temporal average. Note that, while formally the connection between such averages is justified in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Equilibrium_statistical_mechanics" title="Equilibrium statistical mechanics" class="mw-redirect" id="mwog">equilibrium statistical mechanics</a> by the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Ergodic_theorem" title="Ergodic theorem" class="mw-redirect" id="mwow">ergodic theorem</a>, the statistical mechanics of hydrodynamic turbulence is currently far from understood. In fact, the Reynolds stress at any given point in a turbulent fluid is somewhat subject to interpretation, depending upon how one defines the average.</p>
+
+</section><section data-mw-section-id="5" id="mwpA" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<span class="mw-empty-elt" about="#mwt53" typeof="mw:Transclusion" id="mwpQ" data-mw='{"parts":[{"template":{"target":{"wt":"Reflist","href":"./Template:Reflist"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1327269900" typeof="mw:Extension/templatestyles" about="#mwt54" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt53" id="mwpg">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt55" id="mwpw" data-mw='{"name":"references","attrs":{"group":"","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" id="mwqA"><li about="#cite_note-1" id="cite_note-1" data-mw-footnote-number="1"><span class="mw-cite-backlink" id="mwqQ"><a href="#cite_ref-1" rel="mw:referencedBy" id="mwqg"><span class="mw-linkback-text" id="mwqw">↑</span></a></span> <span id="mw-reference-text-cite_note-1" class="mw-reference-text reference-text"><style data-mw-deduplicate="TemplateStyles:r1333433106" typeof="mw:Extension/templatestyles mw:Transclusion" about="#mwt42" id="mwrA" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal","href":"./Template:Cite_journal"},"params":{"author":{"wt":"P. Y. Chou"},"title":{"wt":"On velocity correlations and the solutions of the equations of turbulent fluctuation"},"journal":{"wt":"Quart. Appl. Math."},"volume":{"wt":"3"},"year":{"wt":"1945"},"pages":{"wt":"38–54"},"doi":{"wt":"10.1090/qam/11999"},"doi-access":{"wt":"free"}},"i":0}}]}'>.mw-parser-output cite.citation{font-style:inherit;word-wrap:break-word}.mw-parser-output .citation q{quotes:"\"""\"""'""'"}.mw-parser-output .citation:target{background-color:rgba(0,127,255,0.133)}.mw-parser-output .id-lock-free.id-lock-free a{background:url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-limited.id-lock-limited a,.mw-parser-output .id-lock-registration.id-lock-registration a{background:url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-subscription.id-lock-subscription a{background:url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .cs1-ws-icon a{background:url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")right 0.1em center/12px no-repeat}body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-free a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-limited a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-registration a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-subscription a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .cs1-ws-icon a{background-size:contain;padding:0 1em 0 0}.mw-parser-output .cs1-code{color:inherit;background:inherit;border:none;padding:inherit}.mw-parser-output .cs1-hidden-error{display:none;color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-visible-error{color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-maint{display:none;color:#085;margin-left:0.3em}.mw-parser-output .cs1-kern-left{padding-left:0.2em}.mw-parser-output .cs1-kern-right{padding-right:0.2em}.mw-parser-output .citation .mw-selflink{font-weight:inherit}@media screen{.mw-parser-output .cs1-format{font-size:95%}html.skin-theme-clientpref-night .mw-parser-output .cs1-maint{color:#18911f}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .cs1-maint{color:#18911f}}</style><cite id="CITEREFP._Y._Chou1945" class="citation journal cs1" about="#mwt42">P. Y. Chou (1945). <a rel="mw:ExtLink nofollow" href="https://doi.org/10.1090%2Fqam%2F11999" class="external text" id="mwrQ">"On velocity correlations and the solutions of the equations of turbulent fluctuation"</a>. <i id="mwrg">Quart. Appl. Math</i>. <b id="mwrw">3</b>: <span class="nowrap" id="mwsA">38–</span>54. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mwsQ">doi</a>:<span class="id-lock-free" title="Freely accessible" id="mwsg"><a rel="mw:ExtLink nofollow" href="https://doi.org/10.1090%2Fqam%2F11999" class="external text" id="mwsw">10.1090/qam/11999</a></span>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Quart.+Appl.+Math.&amp;rft.atitle=On+velocity+correlations+and+the+solutions+of+the+equations+of+turbulent+fluctuation&amp;rft.volume=3&amp;rft.pages=38-54&amp;rft.date=1945&amp;rft_id=info%3Adoi%2F10.1090%2Fqam%2F11999&amp;rft.au=P.+Y.+Chou&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1090%252Fqam%252F11999&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AReynolds+stress" class="Z3988" about="#mwt42" id="mwtA"></span></span></li>
+</ol></div></div>
+<span class="mw-empty-elt" about="#mwt56" typeof="mw:Transclusion" id="mwtQ" data-mw='{"parts":[{"template":{"target":{"wt":"refbegin","href":"./Template:Refbegin"},"params":{},"i":0}},"\n* ",{"template":{"target":{"wt":"Cite book ","href":"./Template:Cite_book"},"params":{"edition":{"wt":"2nd"},"publisher":{"wt":"McGraw-Hill"},"isbn":{"wt":"0-07-029037-7"},"author":{"wt":"Hinze, J. O."},"title":{"wt":"Turbulence"},"year":{"wt":"1975"}},"i":1}},"\n* ",{"template":{"target":{"wt":"cite book ","href":"./Template:Cite_book"},"params":{"author1":{"wt":"Tennekes, H."},"authorlink1":{"wt":"Hendrik Tennekes"},"author2":{"wt":"Lumley, J. L."},"authorlink2":{"wt":"John L. Lumley"},"title":{"wt":"A First Course in Turbulence"},"publisher":{"wt":"MIT Press"},"year":{"wt":"1972"},"isbn":{"wt":"0-262-20019-8"}},"i":2}},"\n* ",{"template":{"target":{"wt":"cite book ","href":"./Template:Cite_book"},"params":{"author":{"wt":"Pope, Stephen B."},"title":{"wt":"Turbulent Flows"},"publisher":{"wt":"Cambridge University Press"},"year":{"wt":"2000"},"isbn":{"wt":"0-521-59886-9"}},"i":3}},"\n",{"template":{"target":{"wt":"refend","href":"./Template:Refend"},"params":{},"i":4}}]}'><style data-mw-deduplicate="TemplateStyles:r1365158831" typeof="mw:Extension/templatestyles" about="#mwt57" data-mw='{"name":"templatestyles","attrs":{"src":"Refbegin/styles.css"}}'>.mw-parser-output .refbegin{margin-bottom:0.5em}.mw-parser-output .refbegin-hanging-indents>ul,.mw-parser-output .refbegin-hanging-indents section>ul{margin-left:0}.mw-parser-output .refbegin-hanging-indents>ul>li,.mw-parser-output .refbegin-hanging-indents section>ul>li{margin-left:0;padding-left:3.2em;text-indent:-3.2em}.mw-parser-output .refbegin-hanging-indents ul,.mw-parser-output .refbegin-hanging-indents ul li{list-style:none}@media(max-width:720px){.mw-parser-output .refbegin-hanging-indents>ul>li,.mw-parser-output .refbegin-hanging-indents section>ul>li{padding-left:1.6em;text-indent:-1.6em}}.mw-parser-output .refbegin-columns{margin-top:0.3em}.mw-parser-output .refbegin-columns ul{margin-top:0}.mw-parser-output .refbegin-columns li{page-break-inside:avoid;break-inside:avoid-column}@media screen{.mw-parser-output .refbegin{font-size:90%}}</style></span><div class="refbegin  
+    " style="" about="#mwt56" id="mwtg">
+<ul><li><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt59" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""}}'/><cite id="CITEREFHinze,_J._O.1975" class="citation book cs1">Hinze, J. O. (1975). <i>Turbulence</i> (2nd<span typeof="mw:Entity"> </span>ed.). McGraw-Hill. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect">ISBN</a><span typeof="mw:Entity"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/0-07-029037-7" title="Special:BookSources/0-07-029037-7"><bdi>0-07-029037-7</bdi></a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Turbulence&amp;rft.edition=2nd&amp;rft.pub=McGraw-Hill&amp;rft.date=1975&amp;rft.isbn=0-07-029037-7&amp;rft.au=Hinze%2C+J.+O.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AReynolds+stress" class="Z3988"></span></li>
+<li><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt61" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""}}'/><cite id="CITEREFTennekes,_H.Lumley,_J._L.1972" class="citation book cs1"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hendrik_Tennekes" title="Hendrik Tennekes">Tennekes, H.</a>; <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/John_L._Lumley" title="John L. Lumley">Lumley, J. L.</a> (1972). <i>A First Course in Turbulence</i>. MIT Press. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect">ISBN</a><span typeof="mw:Entity"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/0-262-20019-8" title="Special:BookSources/0-262-20019-8"><bdi>0-262-20019-8</bdi></a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=A+First+Course+in+Turbulence&amp;rft.pub=MIT+Press&amp;rft.date=1972&amp;rft.isbn=0-262-20019-8&amp;rft.au=Tennekes%2C+H.&amp;rft.au=Lumley%2C+J.+L.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AReynolds+stress" class="Z3988"></span></li>
+<li><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt63" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""}}'/><cite id="CITEREFPope,_Stephen_B.2000" class="citation book cs1">Pope, Stephen B. (2000). <i>Turbulent Flows</i>. Cambridge University Press. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect">ISBN</a><span typeof="mw:Entity"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/0-521-59886-9" title="Special:BookSources/0-521-59886-9"><bdi>0-521-59886-9</bdi></a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Turbulent+Flows&amp;rft.pub=Cambridge+University+Press&amp;rft.date=2000&amp;rft.isbn=0-521-59886-9&amp;rft.au=Pope%2C+Stephen+B.&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AReynolds+stress" class="Z3988"></span></li></ul>
+</div>
+
+<span about="#mwt65" typeof="mw:Transclusion" id="mwtw" data-mw='{"parts":[{"template":{"target":{"wt":"DEFAULTSORT:Reynolds Stresses","function":"defaultsort"},"params":{},"i":0}}]}'></span>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Turbulence" id="mwuA"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Tensors" id="mwuQ"/></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐web.codfw.main‐f8464f7b4‐gnhxz
+Cached time: 20260902165533
+Cache expiry: 2592000
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: false
+Complications: [vary‐revision‐sha1, show‐toc, use‐parsoid]
+CPU time usage: 0.754 seconds
+Real time usage: 1.894 seconds
+Preprocessor visited node count: 783/1000000
+Revision size: 12347/2097152 bytes
+Post‐expand include size: 20378/2097152 bytes
+Template argument size: 560/2097152 bytes
+Highest expansion depth: 13/100
+Expensive parser function count: 5/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 18155/5000000 bytes
+Lua time usage: 0.092/10.000 seconds
+Lua memory usage: 4637716/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00% 1616.273      1 -total
+  4.39%   70.968      1 Template:Short_description
+  3.20%   51.731      1 Template:Cite_journal
+  2.34%   37.865      2 Template:Pagetype
+  1.73%   28.039      1 Template:More_footnotes
+  1.63%   26.343      3 Template:Ambox
+  1.15%   18.508      4 Template:Main_other
+  1.03%   16.703      1 Template:SDcat
+  0.73%   11.823      1 Template:Main
+  0.70%   11.393      3 Template:Cite_book
+-->
+
+<!-- Render ID 1c74b313-a6ef-11f1-9f18-9d2e7b4c57c1 -->
+
+<!-- Saved in parser cache with key enwiki:parsoid-pcache:1852294:|#|:idhash:useParsoid=1 and timestamp 20260902165533 and revision id 1368417946. Rendering was triggered because: page_view
+ -->
+
+<!-- Parsoid 0.24.0.0-alpha21 -->
+</div><!--
+Post‐processing cache key enwiki:postproc‐parsoid‐pcache:1852294:|#|:idhash:enableSectionEditLinks=0!injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1!visibleLinks=wtsingle, generated at 20260904070135
+-->
+</div>
+<div class="footbanner">内容来源：英文 Wikipedia《Reynolds stress》（CC BY-SA 4.0）· 镜像生成日期 2026-09-04 · <a href="../index.html">返回课程网页</a></div>
+</div>
+</body>
+</html>

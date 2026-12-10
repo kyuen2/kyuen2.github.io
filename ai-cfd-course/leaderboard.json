@@ -1,0 +1,95 @@
+{
+  "demo": true,
+  "updated": "2026-09-04",
+  "note": "Demo data. Instructor replaces this file after verifying student submissions (schema: see leaderboard page).",
+  "entries": [
+    {
+      "problem": "p1",
+      "team": "示例 A",
+      "method": "classic",
+      "runtime_s": 0.8,
+      "error": 0.0021,
+      "resource": 3.2,
+      "code_url": "",
+      "note": "WENO-5, N=1024",
+      "attempts": 1
+    },
+    {
+      "problem": "p1",
+      "team": "示例 B",
+      "method": "ai",
+      "runtime_s": 5.6,
+      "error": 0.0047,
+      "resource": 112.0,
+      "code_url": "",
+      "note": "PINN，含訓練時間",
+      "attempts": 1
+    },
+    {
+      "problem": "p1",
+      "team": "示例 C",
+      "method": "classic",
+      "runtime_s": 1.9,
+      "error": 0.0012,
+      "resource": 7.6,
+      "code_url": "",
+      "note": "Lax–Wendroff",
+      "attempts": 1
+    },
+    {
+      "problem": "p1",
+      "team": "示例 D",
+      "method": "ai",
+      "runtime_s": 3.1,
+      "error": 0.0089,
+      "resource": 64.5,
+      "code_url": "",
+      "note": "PINN",
+      "attempts": 1
+    },
+    {
+      "problem": "p3",
+      "team": "示例 E",
+      "method": "classic",
+      "runtime_s": 4.2,
+      "error": 0.00064,
+      "resource": 18.0,
+      "code_url": "",
+      "note": "HLLC + AMR",
+      "attempts": 1
+    },
+    {
+      "problem": "p3",
+      "team": "示例 F",
+      "method": "ai",
+      "runtime_s": 22.5,
+      "error": 0.0031,
+      "resource": 310.0,
+      "code_url": "",
+      "note": "GNN",
+      "attempts": 1
+    },
+    {
+      "problem": "p1",
+      "team": "教师参考",
+      "method": "classic",
+      "anchor": true,
+      "runtime_s": 0.6,
+      "error": 0.001,
+      "resource": 2.0,
+      "code_url": "",
+      "note": "基准锚点"
+    },
+    {
+      "problem": "p1",
+      "team": "教师参考",
+      "method": "ai",
+      "anchor": true,
+      "runtime_s": 4.0,
+      "error": 0.002,
+      "resource": 50.0,
+      "code_url": "",
+      "note": "基准锚点"
+    }
+  ]
+}

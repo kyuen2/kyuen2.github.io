@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lax–Wendroff method · Wikipedia 镜像 · AI 驱动的计算流体力学</title>
+<style>
+:root{--navy:#3A0073;--blue:#4D0099}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#22303f;font:16px/1.8 "LXGW WenKai","Noto Sans SC","Microsoft YaHei",Georgia,serif}
+a{color:var(--blue)}
+.topbar{background:var(--navy);color:#fff;font-size:.85rem;padding:8px 16px;text-align:center}
+.topbar a{color:#d9c8f0}
+.wrap{max-width:920px;margin:0 auto;padding:22px 22px 40px}
+.banner{background:#fff8e1;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:.9rem;color:#5c4a1e;margin-bottom:22px;line-height:1.7}
+.banner .en{color:#8a7a4a;font-style:italic;font-size:.85em}
+.content{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:28px 34px;box-shadow:0 2px 8px rgba(58,0,115,.06);overflow-wrap:break-word}
+.content h1{font-size:1.7rem;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:.4rem;margin-bottom:1rem}
+.content h2{font-size:1.3rem;color:var(--navy);margin-top:1.6rem;border-bottom:1px solid #dde;padding-bottom:.2rem}
+.content h3{font-size:1.1rem;color:#33475e;margin-top:1.3rem}
+.content p{margin:.8rem 0}
+.content img{max-width:100%;height:auto}
+.content table{border-collapse:collapse;margin:1rem 0;max-width:100%}
+.content table td,.content table th{border:1px solid #cdd5e0;padding:6px 10px;vertical-align:top}
+.content .infobox{float:right;clear:right;margin:0 0 16px 18px;border:1px solid #cdd5e0;background:#f8f9fa;font-size:.85rem;max-width:320px}
+.content .infobox img{max-width:240px;height:auto}
+.content .thumb{float:right;clear:right;margin:6px 0 12px 18px;background:#f8f9fa;border:1px solid #cdd5e0;padding:4px}
+.content .thumb img{display:block;max-width:280px}
+.content .thumbcaption,.content .gallerytext{font-size:.8rem;color:#666;padding:3px 2px}
+.content .hatnote,.content .rellink,.content .dablink{font-style:italic;color:#666;font-size:.92em}
+.content .toc,.content #toc{background:#f8f9fa;border:1px solid #d8dde5;border-radius:8px;padding:10px 18px;display:table;font-size:.9rem}
+.content blockquote{border-left:3px solid #dde;padding-left:12px;color:#444;margin:.8rem 0}
+.content sup.reference{font-size:.72rem}
+.content .navbox{font-size:.82rem}
+.footbanner{margin-top:24px;font-size:.82rem;color:#666;text-align:center;line-height:1.7}
+@media (max-width:640px){.wrap{padding:12px}.content{padding:18px 16px}.content .infobox,.content .thumb{float:none;margin:12px auto;display:table}}
+</style>
+</head>
+<body>
+<div class="topbar">AI 驱动的计算流体力学 · 课程资料镜像&nbsp;&nbsp;<a href="../index.html">课程首页</a> · <a href="https://en.wikipedia.org/wiki/Lax%E2%80%93Wendroff%20method" target="_blank" rel="noopener">Wikipedia 原始條目</a></div>
+<div class="wrap">
+<div class="banner" lang="zh-CN">
+<strong>本页内容取自英文 Wikipedia《Lax–Wendroff method》条目</strong>（快照日期 2026-09-04），原作者为 Wikipedia 贡献者，
+内容以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授权分享，
+作者名单见<a href="https://en.wikipedia.org/w/index.php?title=Lax%E2%80%93Wendroff%20method&action=history" target="_blank" rel="noopener">条目修订历史</a>。本镜像页仅供本课程教学使用，同样以 CC BY-SA 4.0 提供。
+如需引用，请遵循授权条款并优先核对<a href="https://en.wikipedia.org/wiki/Lax%E2%80%93Wendroff%20method" target="_blank" rel="noopener">原始条目</a>的最新版本。<br>
+<span class="en">Content mirrored from English Wikipedia (“Lax–Wendroff method”), © its contributors, licensed under CC BY-SA 4.0. See the original article and its history for authorship.</span>
+</div>
+<div class="content" id="mw-content-text">
+<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha21" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="shortdescription nomobile noexcerpt noprint searchaux" style="display:none" about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw='{"parts":[{"template":{"target":{"wt":"Short description","href":"./Template:Short_description"},"params":{"1":{"wt":"Numerical methods for partial differential equations"}},"i":0}}]}'>Numerical methods for partial differential equations</div><span class="mw-empty-elt" about="#mwt1"><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Articles_with_short_description"/><link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Short_description_is_different_from_Wikidata"/></span>
+<figure class="mw-default-size mw-halign-right" typeof="mw:File/Thumb" id="mwAw"><a href="https://en.wikipedia.org/wiki/File:Advection_equation_solution_comparison.png" class="mw-file-description" id="mwBA"></a><figcaption id="mwBg"> Graphs that show different Lax–Wendroff methods</figcaption></figure>
+<p id="mwBw">The <b id="mwCA">Lax–Wendroff method</b>, named after <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Peter_Lax" title="Peter Lax" id="mwCQ">Peter Lax</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Burton_Wendroff" title="Burton Wendroff" id="mwCg">Burton Wendroff</a>,<sup about="#mwt4" class="mw-ref reference" id="cite_ref-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-1"}}'><a href="#cite_note-1" id="mwCw"><span class="mw-reflink-text" id="mwDA"><span class="cite-bracket" id="mwDQ">[</span>1<span class="cite-bracket" id="mwDg">]</span></span></a></sup> is a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Numerical_analysis" title="Numerical analysis" id="mwDw">numerical</a> method for the solution of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hyperbolic_partial_differential_equation" title="Hyperbolic partial differential equation" id="mwEA">hyperbolic partial differential equations</a>, based on <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Finite_difference" title="Finite difference" id="mwEQ">finite differences</a>. It is second-order accurate in both space and time. This method is an example of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Temporal_discretization" title="Temporal discretization" id="mwEg">explicit time integration</a> where the function that defines the governing equation is evaluated at the current time.</p>
+
+<meta property="mw:PageProp/toc" id="mwEw" data-mw='{"autoGenerated":true}'/></section><section data-mw-section-id="1" id="mwFA" aria-labelledby="Definition"><div class="mw-heading mw-heading2"><h2 id="Definition">Definition</h2></div>
+<p id="mwFQ">Suppose one has an equation of the following form:
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt5" id="mwFg" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" \\frac{\\partial u(x,t)}{\\partial t} + \\frac{\\partial f(u(x,t))}{\\partial x} = 0"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle {\frac {\partial u(x,t)}{\partial t}}+{\frac {\partial f(u(x,t))}{\partial x}}=0}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>u</mi>
+              <mo stretchy="false">(</mo>
+              <mi>x</mi>
+              <mo>,</mo>
+              <mi>t</mi>
+              <mo stretchy="false">)</mo>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>f</mi>
+              <mo stretchy="false">(</mo>
+              <mi>u</mi>
+              <mo stretchy="false">(</mo>
+              <mi>x</mi>
+              <mo>,</mo>
+              <mi>t</mi>
+              <mo stretchy="false">)</mo>
+              <mo stretchy="false">)</mo>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mn>0</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial u(x,t)}{\partial t}}+{\frac {\partial f(u(x,t))}{\partial x}}=0}</annotation>
+  </semantics>
+</math></span><img src="img/c4ce2f082f031897.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:27.182ex; height:5.843ex;" alt="{\displaystyle {\frac {\partial u(x,t)}{\partial t}}+{\frac {\partial f(u(x,t))}{\partial x}}=0}"/></span>
+where <span class="texhtml mvar" style="font-style:italic;" about="#mwt6" typeof="mw:Transclusion" id="mwFw" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"x"}},"i":0}}]}'>x</span> and <span class="texhtml mvar" style="font-style:italic;" about="#mwt7" typeof="mw:Transclusion" id="mwGA" data-mw='{"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"t"}},"i":0}}]}'>t</span> are independent variables, and the initial state, <span class="texhtml " about="#mwt8" typeof="mw:Transclusion" id="mwGQ" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;u&apos;&apos;(&apos;&apos;x&apos;&apos;, 0)"}},"i":0}}]}'><i>u</i>(<i>x</i>, 0)</span> is given.</p>
+
+<section data-mw-section-id="2" id="mwGg" aria-labelledby="Linear_case"><div class="mw-heading mw-heading3"><h3 id="Linear_case">Linear case</h3></div>
+<p id="mwGw">In the linear case, where <span class="texhtml " about="#mwt9" typeof="mw:Transclusion" id="mwHA" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;f&apos;&apos;(&apos;&apos;u&apos;&apos;) = &apos;&apos;Au&apos;&apos;"}},"i":0}}]}'><i>f</i>(<i>u</i>) = <i>Au</i></span>, and <span class="texhtml " about="#mwt10" typeof="mw:Transclusion" id="mwHQ" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;A&apos;&apos;"}},"i":0}}]}'><i>A</i></span> is a constant,<sup about="#mwt13" class="mw-ref reference" id="cite_ref-2" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-2"}}'><a href="#cite_note-2" id="mwHg"><span class="mw-reflink-text" id="mwHw"><span class="cite-bracket" id="mwIA">[</span>2<span class="cite-bracket" id="mwIQ">]</span></span></a></sup>
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt14" id="mwIg" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" u_i^{n+1} = u_i^n - \\frac{\\Delta t}{2\\Delta x} A\\left[ u_{i+1}^{n} - u_{i-1}^{n} \\right] + \\frac{\\Delta t^2}{2\\Delta x^2} A^2\\left[ u_{i+1}^{n} -2 u_{i}^{n} + u_{i-1}^{n} \\right]."}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle u_{i}^{n+1}=u_{i}^{n}-{\frac {\Delta t}{2\Delta x}}A\left[u_{i+1}^{n}-u_{i-1}^{n}\right]+{\frac {\Delta t^{2}}{2\Delta x^{2}}}A^{2}\left[u_{i+1}^{n}-2u_{i}^{n}+u_{i-1}^{n}\right].}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mi>A</mi>
+        <mrow>
+          <mo>[</mo>
+          <mrow>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>+</mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+            <mo>−<!-- − --></mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>−<!-- − --></mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>+</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <msup>
+                <mi>t</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <msup>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <msup>
+          <mi>A</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mrow>
+          <mo>[</mo>
+          <mrow>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>+</mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+            <mo>−<!-- − --></mo>
+            <mn>2</mn>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+            <mo>+</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>−<!-- − --></mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i}^{n+1}=u_{i}^{n}-{\frac {\Delta t}{2\Delta x}}A\left[u_{i+1}^{n}-u_{i-1}^{n}\right]+{\frac {\Delta t^{2}}{2\Delta x^{2}}}A^{2}\left[u_{i+1}^{n}-2u_{i}^{n}+u_{i-1}^{n}\right].}</annotation>
+  </semantics>
+</math></span><img src="img/91831a7bc9cda83c.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.171ex; width:66.937ex; height:6.009ex;" alt="{\displaystyle u_{i}^{n+1}=u_{i}^{n}-{\frac {\Delta t}{2\Delta x}}A\left[u_{i+1}^{n}-u_{i-1}^{n}\right]+{\frac {\Delta t^{2}}{2\Delta x^{2}}}A^{2}\left[u_{i+1}^{n}-2u_{i}^{n}+u_{i-1}^{n}\right].}"/></span>
+Here <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt15" id="mwIw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle n}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>n</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle n}</annotation>
+  </semantics>
+</math></span><img src="img/f49cf2de85b79c8b.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.395ex; height:1.676ex;" alt="{\displaystyle n}"/></span> refers to the <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt16" id="mwJA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"t"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle t}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>t</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle t}</annotation>
+  </semantics>
+</math></span><img src="img/84ba565910eb1c3f.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:0.84ex; height:2.009ex;" alt="{\displaystyle t}"/></span> dimension and <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt17" id="mwJQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"i"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle i}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>i</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle i}</annotation>
+  </semantics>
+</math></span><img src="img/e637a2856bf37989.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:0.802ex; height:2.176ex;" alt="{\displaystyle i}"/></span> refers to the <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt18" id="mwJg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"x"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle x}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>x</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle x}</annotation>
+  </semantics>
+</math></span><img src="img/310f31110168b08d.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.33ex; height:1.676ex;" alt="{\displaystyle x}"/></span> dimension.
+This linear scheme can be extended to the general non-linear case in different ways. One of them is letting
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt19" id="mwJw" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" A(u) = f&apos;(u) = \\frac{\\partial f}{\\partial u}"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle A(u)=f'(u)={\frac {\partial f}{\partial u}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>A</mi>
+        <mo stretchy="false">(</mo>
+        <mi>u</mi>
+        <mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <msup>
+          <mi>f</mi>
+          <mo>′</mo>
+        </msup>
+        <mo stretchy="false">(</mo>
+        <mi>u</mi>
+        <mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>f</mi>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>u</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle A(u)=f'(u)={\frac {\partial f}{\partial u}}}</annotation>
+  </semantics>
+</math></span><img src="img/f4b1b67d6a2f4c5a.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:19.707ex; height:5.676ex;" alt="{\displaystyle A(u)=f'(u)={\frac {\partial f}{\partial u}}}"/></span></p>
+
+</section><section data-mw-section-id="3" id="mwKA" aria-labelledby="Non-linear_case"><div class="mw-heading mw-heading3"><h3 id="Non-linear_case">Non-linear case</h3></div>
+<p id="mwKQ">The conservative form of Lax-Wendroff for a general non-linear equation is then:
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt20" id="mwKg" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" u_i^{n+1} = u_i^n - \\frac{\\Delta t}{2\\Delta x} \\left[ f(u_{i+1}^{n}) - f(u_{i-1}^{n}) \\right] + \\frac{\\Delta t^2}{2\\Delta x^2} \\left[ A_{i+1/2} \\left(f(u_{i+1}^{n}) - f(u_{i}^{n})\\right) - A_{i-1/2}\\left( f(u_{i}^{n})-f(u_{i-1}^{n})\\right) \\right]."}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle u_{i}^{n+1}=u_{i}^{n}-{\frac {\Delta t}{2\Delta x}}\left[f(u_{i+1}^{n})-f(u_{i-1}^{n})\right]+{\frac {\Delta t^{2}}{2\Delta x^{2}}}\left[A_{i+1/2}\left(f(u_{i+1}^{n})-f(u_{i}^{n})\right)-A_{i-1/2}\left(f(u_{i}^{n})-f(u_{i-1}^{n})\right)\right].}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mrow>
+          <mo>[</mo>
+          <mrow>
+            <mi>f</mi>
+            <mo stretchy="false">(</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>+</mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+            <mo stretchy="false">)</mo>
+            <mo>−<!-- − --></mo>
+            <mi>f</mi>
+            <mo stretchy="false">(</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>−<!-- − --></mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+              </mrow>
+            </msubsup>
+            <mo stretchy="false">)</mo>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>+</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <msup>
+                <mi>t</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <msup>
+                <mi>x</mi>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mrow>
+          <mo>[</mo>
+          <mrow>
+            <msub>
+              <mi>A</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>+</mo>
+                <mn>1</mn>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mo>/</mo>
+                </mrow>
+                <mn>2</mn>
+              </mrow>
+            </msub>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mi>f</mi>
+                <mo stretchy="false">(</mo>
+                <msubsup>
+                  <mi>u</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                    <mo>+</mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>n</mi>
+                  </mrow>
+                </msubsup>
+                <mo stretchy="false">)</mo>
+                <mo>−<!-- − --></mo>
+                <mi>f</mi>
+                <mo stretchy="false">(</mo>
+                <msubsup>
+                  <mi>u</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                  </mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>n</mi>
+                  </mrow>
+                </msubsup>
+                <mo stretchy="false">)</mo>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+            <mo>−<!-- − --></mo>
+            <msub>
+              <mi>A</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>−<!-- − --></mo>
+                <mn>1</mn>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mo>/</mo>
+                </mrow>
+                <mn>2</mn>
+              </mrow>
+            </msub>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mi>f</mi>
+                <mo stretchy="false">(</mo>
+                <msubsup>
+                  <mi>u</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                  </mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>n</mi>
+                  </mrow>
+                </msubsup>
+                <mo stretchy="false">)</mo>
+                <mo>−<!-- − --></mo>
+                <mi>f</mi>
+                <mo stretchy="false">(</mo>
+                <msubsup>
+                  <mi>u</mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                    <mo>−<!-- − --></mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>n</mi>
+                  </mrow>
+                </msubsup>
+                <mo stretchy="false">)</mo>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i}^{n+1}=u_{i}^{n}-{\frac {\Delta t}{2\Delta x}}\left[f(u_{i+1}^{n})-f(u_{i-1}^{n})\right]+{\frac {\Delta t^{2}}{2\Delta x^{2}}}\left[A_{i+1/2}\left(f(u_{i+1}^{n})-f(u_{i}^{n})\right)-A_{i-1/2}\left(f(u_{i}^{n})-f(u_{i-1}^{n})\right)\right].}</annotation>
+  </semantics>
+</math></span><img src="img/b38d27b1fcad8359.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.171ex; width:102.759ex; height:6.009ex;" alt="{\displaystyle u_{i}^{n+1}=u_{i}^{n}-{\frac {\Delta t}{2\Delta x}}\left[f(u_{i+1}^{n})-f(u_{i-1}^{n})\right]+{\frac {\Delta t^{2}}{2\Delta x^{2}}}\left[A_{i+1/2}\left(f(u_{i+1}^{n})-f(u_{i}^{n})\right)-A_{i-1/2}\left(f(u_{i}^{n})-f(u_{i-1}^{n})\right)\right].}"/></span>
+where <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt21" id="mwKw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"A_{i\\pm 1/2}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle A_{i\pm 1/2}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>A</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>±<!-- ± --></mo>
+            <mn>1</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>2</mn>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle A_{i\pm 1/2}}</annotation>
+  </semantics>
+</math></span><img src="img/40154da6b91f9431.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.171ex; width:6.287ex; height:3.009ex;" alt="{\displaystyle A_{i\pm 1/2}}"/></span> is the Jacobian matrix evaluated at <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt22" id="mwLA" data-mw='{"name":"math","attrs":{"display":"inline"},"body":{"extsrc":"\\frac{1}{2} (u^n_i + u^n_{i\\pm 1})"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\textstyle {\frac {1}{2}}(u_{i}^{n}+u_{i\pm 1}^{n})}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="false" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mn>1</mn>
+            <mn>2</mn>
+          </mfrac>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>+</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>±<!-- ± --></mo>
+            <mn>1</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\textstyle {\frac {1}{2}}(u_{i}^{n}+u_{i\pm 1}^{n})}</annotation>
+  </semantics>
+</math></span><img src="img/308736260be4bde2.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -1.171ex; width:13.086ex; height:3.509ex;" alt="{\textstyle {\frac {1}{2}}(u_{i}^{n}+u_{i\pm 1}^{n})}"/></span>.</p>
+
+</section></section><section data-mw-section-id="4" id="mwLQ" aria-labelledby="Jacobian_free_methods"><div class="mw-heading mw-heading2"><h2 id="Jacobian_free_methods">Jacobian free methods</h2></div>
+<p id="mwLg">To avoid the Jacobian evaluation, use a two-step procedure.</p>
+
+<section data-mw-section-id="5" id="mwLw" aria-labelledby="Richtmyer_method"><div class="mw-heading mw-heading3"><h3 id="Richtmyer_method">Richtmyer method</h3></div>
+<p id="mwMA">What follows is the Richtmyer two-step Lax–Wendroff method. The first step in the Richtmyer two-step Lax–Wendroff method calculates values for <span class="texhtml " about="#mwt23" typeof="mw:Transclusion" id="mwMQ" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;f&apos;&apos;(&apos;&apos;u&apos;&apos;(&apos;&apos;x&apos;&apos;, &apos;&apos;t&apos;&apos;))"}},"i":0}}]}'><i>f</i>(<i>u</i>(<i>x</i>, <i>t</i>))</span> at half time steps, <span class="texhtml " about="#mwt24" typeof="mw:Transclusion" id="mwMg" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;t&apos;&apos;&lt;sub>&apos;&apos;n&apos;&apos; + 1/2&lt;/sub>"}},"i":0}}]}'><i>t</i><sub><i>n</i> + 1/2</sub></span> and half grid points, <span class="texhtml " about="#mwt25" typeof="mw:Transclusion" id="mwMw" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;x&apos;&apos;&lt;sub>&apos;&apos;i&apos;&apos; + 1/2&lt;/sub>"}},"i":0}}]}'><i>x</i><sub><i>i</i> + 1/2</sub></span>. In the second step values at <span class="texhtml " about="#mwt26" typeof="mw:Transclusion" id="mwNA" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;t&apos;&apos;&lt;sub>&apos;&apos;n&apos;&apos; + 1&lt;/sub>"}},"i":0}}]}'><i>t</i><sub><i>n</i> + 1</sub></span> are calculated using the data for <span class="texhtml " about="#mwt27" typeof="mw:Transclusion" id="mwNQ" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;t&apos;&apos;&lt;sub>&apos;&apos;n&apos;&apos;&lt;/sub>"}},"i":0}}]}'><i>t</i><sub><i>n</i></sub></span> and <span class="texhtml " about="#mwt28" typeof="mw:Transclusion" id="mwNg" data-mw='{"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&apos;&apos;t&apos;&apos;&lt;sub>&apos;&apos;n&apos;&apos; + 1/2&lt;/sub>"}},"i":0}}]}'><i>t</i><sub><i>n</i> + 1/2</sub></span>.</p>
+
+<p id="mwNw">First (Lax) steps:
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt29" id="mwOA" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" u_{i+1/2}^{n+1/2} = \\frac{1}{2}(u_{i+1}^n + u_{i}^n) - \\frac{\\Delta t}{2\\,\\Delta x}( f(u_{i+1}^n) - f(u_{i}^n) ),"}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle u_{i+1/2}^{n+1/2}={\frac {1}{2}}(u_{i+1}^{n}+u_{i}^{n})-{\frac {\Delta t}{2\,\Delta x}}(f(u_{i+1}^{n})-f(u_{i}^{n})),}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>2</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>2</mn>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mn>1</mn>
+            <mn>2</mn>
+          </mfrac>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>+</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+              <mspace width="thinmathspace"></mspace>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <mi>f</mi>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo>−<!-- − --></mo>
+        <mi>f</mi>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo stretchy="false">)</mo>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i+1/2}^{n+1/2}={\frac {1}{2}}(u_{i+1}^{n}+u_{i}^{n})-{\frac {\Delta t}{2\,\Delta x}}(f(u_{i+1}^{n})-f(u_{i}^{n})),}</annotation>
+  </semantics>
+</math></span><img src="img/f71dc75676fe04aa.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:49.559ex; height:5.509ex;" alt="{\displaystyle u_{i+1/2}^{n+1/2}={\frac {1}{2}}(u_{i+1}^{n}+u_{i}^{n})-{\frac {\Delta t}{2\,\Delta x}}(f(u_{i+1}^{n})-f(u_{i}^{n})),}"/></span>
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt30" id="mwOQ" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" u_{i-1/2}^{n+1/2}= \\frac{1}{2}(u_{i}^n + u_{i-1}^n) - \\frac{\\Delta t}{2\\,\\Delta x}( f(u_{i}^n) - f(u_{i-1}^n) )."}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle u_{i-1/2}^{n+1/2}={\frac {1}{2}}(u_{i}^{n}+u_{i-1}^{n})-{\frac {\Delta t}{2\,\Delta x}}(f(u_{i}^{n})-f(u_{i-1}^{n})).}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>−<!-- − --></mo>
+            <mn>1</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>2</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>2</mn>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mn>1</mn>
+            <mn>2</mn>
+          </mfrac>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>+</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>−<!-- − --></mo>
+            <mn>1</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+              <mspace width="thinmathspace"></mspace>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <mi>f</mi>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo>−<!-- − --></mo>
+        <mi>f</mi>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>−<!-- − --></mo>
+            <mn>1</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo stretchy="false">)</mo>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i-1/2}^{n+1/2}={\frac {1}{2}}(u_{i}^{n}+u_{i-1}^{n})-{\frac {\Delta t}{2\,\Delta x}}(f(u_{i}^{n})-f(u_{i-1}^{n})).}</annotation>
+  </semantics>
+</math></span><img src="img/3e8d54ff981dee53.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:49.559ex; height:5.509ex;" alt="{\displaystyle u_{i-1/2}^{n+1/2}={\frac {1}{2}}(u_{i}^{n}+u_{i-1}^{n})-{\frac {\Delta t}{2\,\Delta x}}(f(u_{i}^{n})-f(u_{i-1}^{n})).}"/></span></p>
+
+<p id="mwOg">Second step:
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt31" id="mwOw" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" u_i^{n+1} = u_i^n - \\frac{\\Delta t}{\\Delta x} \\left[ f(u_{i+1/2}^{n+1/2}) - f(u_{i-1/2}^{n+1/2}) \\right]."}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle u_{i}^{n+1}=u_{i}^{n}-{\frac {\Delta t}{\Delta x}}\left[f(u_{i+1/2}^{n+1/2})-f(u_{i-1/2}^{n+1/2})\right].}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mrow>
+          <mo>[</mo>
+          <mrow>
+            <mi>f</mi>
+            <mo stretchy="false">(</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>+</mo>
+                <mn>1</mn>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mo>/</mo>
+                </mrow>
+                <mn>2</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+                <mo>+</mo>
+                <mn>1</mn>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mo>/</mo>
+                </mrow>
+                <mn>2</mn>
+              </mrow>
+            </msubsup>
+            <mo stretchy="false">)</mo>
+            <mo>−<!-- − --></mo>
+            <mi>f</mi>
+            <mo stretchy="false">(</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>−<!-- − --></mo>
+                <mn>1</mn>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mo>/</mo>
+                </mrow>
+                <mn>2</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>n</mi>
+                <mo>+</mo>
+                <mn>1</mn>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mo>/</mo>
+                </mrow>
+                <mn>2</mn>
+              </mrow>
+            </msubsup>
+            <mo stretchy="false">)</mo>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i}^{n+1}=u_{i}^{n}-{\frac {\Delta t}{\Delta x}}\left[f(u_{i+1/2}^{n+1/2})-f(u_{i-1/2}^{n+1/2})\right].}</annotation>
+  </semantics>
+</math></span><img src="img/5034480f8896be5c.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:42.455ex; height:5.509ex;" alt="{\displaystyle u_{i}^{n+1}=u_{i}^{n}-{\frac {\Delta t}{\Delta x}}\left[f(u_{i+1/2}^{n+1/2})-f(u_{i-1/2}^{n+1/2})\right].}"/></span></p>
+
+</section><section data-mw-section-id="6" id="mwPA" aria-labelledby="MacCormack_method"><div class="mw-heading mw-heading3"><h3 id="MacCormack_method">MacCormack method</h3></div>
+<span class="mw-empty-elt" about="#mwt32" typeof="mw:Transclusion" id="mwPQ" data-mw='{"parts":[{"template":{"target":{"wt":"Main","href":"./Template:Main"},"params":{"1":{"wt":"MacCormack method"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1368532237" typeof="mw:Extension/templatestyles" about="#mwt33" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Hatnote/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .hatnote{font-style:italic}.mw-parser-output div.hatnote{padding-left:1.6em;margin-bottom:0.5em}.mw-parser-output .hatnote i{font-style:normal}.mw-parser-output .hatnote+.mw-empty-elt+.hatnote{margin-top:-0.5em}@media print{body.ns-0 .mw-parser-output .hatnote{display:none!important}}</style></span><div role="note" class="hatnote navigation-not-searchable" about="#mwt32" id="mwPg">Main article: <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/MacCormack_method" title="MacCormack method">MacCormack method</a></div>
+<p id="mwPw">Another method of this same type was proposed by MacCormack. MacCormack's method uses first forward differencing and then backward differencing:</p>
+
+<p id="mwQA">First step:
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt34" id="mwQQ" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" u_{i}^{*}= u_{i}^n - \\frac{\\Delta t}{\\Delta x}( f(u_{i+1}^n) - f(u_{i}^n) )."}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle u_{i}^{*}=u_{i}^{n}-{\frac {\Delta t}{\Delta x}}(f(u_{i+1}^{n})-f(u_{i}^{n})).}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>∗<!-- ∗ --></mo>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <mi>f</mi>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo>−<!-- − --></mo>
+        <mi>f</mi>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo stretchy="false">)</mo>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i}^{*}=u_{i}^{n}-{\frac {\Delta t}{\Delta x}}(f(u_{i+1}^{n})-f(u_{i}^{n})).}</annotation>
+  </semantics>
+</math></span><img src="img/b790ebf766d4735f.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:33.223ex; height:5.509ex;" alt="{\displaystyle u_{i}^{*}=u_{i}^{n}-{\frac {\Delta t}{\Delta x}}(f(u_{i+1}^{n})-f(u_{i}^{n})).}"/></span>
+Second step:
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt35" id="mwQg" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" u_i^{n+1} = \\frac{1}{2} (u_{i}^n + u_{i}^*) - \\frac{\\Delta t}{2 \\Delta x} \\left[ f(u_{i}^{*}) - f(u_{i-1}^{*}) \\right]."}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle u_{i}^{n+1}={\frac {1}{2}}(u_{i}^{n}+u_{i}^{*})-{\frac {\Delta t}{2\Delta x}}\left[f(u_{i}^{*})-f(u_{i-1}^{*})\right].}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mn>1</mn>
+            <mn>2</mn>
+          </mfrac>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>+</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>∗<!-- ∗ --></mo>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mrow>
+          <mo>[</mo>
+          <mrow>
+            <mi>f</mi>
+            <mo stretchy="false">(</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mo>∗<!-- ∗ --></mo>
+              </mrow>
+            </msubsup>
+            <mo stretchy="false">)</mo>
+            <mo>−<!-- − --></mo>
+            <mi>f</mi>
+            <mo stretchy="false">(</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>−<!-- − --></mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mo>∗<!-- ∗ --></mo>
+              </mrow>
+            </msubsup>
+            <mo stretchy="false">)</mo>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i}^{n+1}={\frac {1}{2}}(u_{i}^{n}+u_{i}^{*})-{\frac {\Delta t}{2\Delta x}}\left[f(u_{i}^{*})-f(u_{i-1}^{*})\right].}</annotation>
+  </semantics>
+</math></span><img src="img/dd2753d0da5a7b4a.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:46.422ex; height:5.509ex;" alt="{\displaystyle u_{i}^{n+1}={\frac {1}{2}}(u_{i}^{n}+u_{i}^{*})-{\frac {\Delta t}{2\Delta x}}\left[f(u_{i}^{*})-f(u_{i-1}^{*})\right].}"/></span></p>
+
+<p id="mwQw">Alternatively,
+First step:
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt36" id="mwRA" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" u_{i}^{*} = u_{i}^n - \\frac{\\Delta t}{\\Delta x}( f(u_{i}^n) - f(u_{i-1}^n)  )."}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle u_{i}^{*}=u_{i}^{n}-{\frac {\Delta t}{\Delta x}}(f(u_{i}^{n})-f(u_{i-1}^{n})).}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>∗<!-- ∗ --></mo>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <mi>f</mi>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo>−<!-- − --></mo>
+        <mi>f</mi>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>−<!-- − --></mo>
+            <mn>1</mn>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo stretchy="false">)</mo>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i}^{*}=u_{i}^{n}-{\frac {\Delta t}{\Delta x}}(f(u_{i}^{n})-f(u_{i-1}^{n})).}</annotation>
+  </semantics>
+</math></span><img src="img/fd05f9be90a2038d.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:33.223ex; height:5.509ex;" alt="{\displaystyle u_{i}^{*}=u_{i}^{n}-{\frac {\Delta t}{\Delta x}}(f(u_{i}^{n})-f(u_{i-1}^{n})).}"/></span>
+Second step:
+<span class="mwe-math-element mwe-math-element-block" typeof="mw:Extension/math" about="#mwt37" id="mwRQ" data-mw='{"name":"math","attrs":{"display":"block"},"body":{"extsrc":" u_i^{n+1} = \\frac{1}{2} (u_{i}^n + u_{i}^*) - \\frac{\\Delta t}{2 \\Delta x} \\left[ f(u_{i+1}^{*}) - f(u_{i}^{*}) \\right]."}}'><span class="mwe-math-mathml-display mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" display="block" alttext="{\displaystyle u_{i}^{n+1}={\frac {1}{2}}(u_{i}^{n}+u_{i}^{*})-{\frac {\Delta t}{2\Delta x}}\left[f(u_{i+1}^{*})-f(u_{i}^{*})\right].}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msubsup>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mn>1</mn>
+            <mn>2</mn>
+          </mfrac>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>n</mi>
+          </mrow>
+        </msubsup>
+        <mo>+</mo>
+        <msubsup>
+          <mi>u</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mo>∗<!-- ∗ --></mo>
+          </mrow>
+        </msubsup>
+        <mo stretchy="false">)</mo>
+        <mo>−<!-- − --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>t</mi>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+              <mi mathvariant="normal">Δ<!-- Δ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mrow>
+          <mo>[</mo>
+          <mrow>
+            <mi>f</mi>
+            <mo stretchy="false">(</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+                <mo>+</mo>
+                <mn>1</mn>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mo>∗<!-- ∗ --></mo>
+              </mrow>
+            </msubsup>
+            <mo stretchy="false">)</mo>
+            <mo>−<!-- − --></mo>
+            <mi>f</mi>
+            <mo stretchy="false">(</mo>
+            <msubsup>
+              <mi>u</mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi>i</mi>
+              </mrow>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mo>∗<!-- ∗ --></mo>
+              </mrow>
+            </msubsup>
+            <mo stretchy="false">)</mo>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+        <mo>.</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle u_{i}^{n+1}={\frac {1}{2}}(u_{i}^{n}+u_{i}^{*})-{\frac {\Delta t}{2\Delta x}}\left[f(u_{i+1}^{*})-f(u_{i}^{*})\right].}</annotation>
+  </semantics>
+</math></span><img src="img/cb51a24b47e1eaa2.svg" class="mwe-math-fallback-image-display mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:46.422ex; height:5.509ex;" alt="{\displaystyle u_{i}^{n+1}={\frac {1}{2}}(u_{i}^{n}+u_{i}^{*})-{\frac {\Delta t}{2\Delta x}}\left[f(u_{i+1}^{*})-f(u_{i}^{*})\right].}"/></span></p>
+
+</section></section><section data-mw-section-id="7" id="mwRg" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<span class="mw-empty-elt" about="#mwt38" typeof="mw:Transclusion" id="mwRw" data-mw='{"parts":[{"template":{"target":{"wt":"Reflist","href":"./Template:Reflist"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1327269900" typeof="mw:Extension/templatestyles" about="#mwt39" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt38" id="mwSA">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt40" id="mwSQ" data-mw='{"name":"references","attrs":{"group":"","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" id="mwSg"><li about="#cite_note-1" id="cite_note-1" data-mw-footnote-number="1"><span class="mw-cite-backlink" id="mwSw"><a href="#cite_ref-1" rel="mw:referencedBy" id="mwTA"><span class="mw-linkback-text" id="mwTQ">↑</span></a></span> <span id="mw-reference-text-cite_note-1" class="mw-reference-text reference-text"><style data-mw-deduplicate="TemplateStyles:r1333433106" typeof="mw:Extension/templatestyles mw:Transclusion" about="#mwt2" id="mwTg" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal ","href":"./Template:Cite_journal"},"params":{"author1":{"wt":"P.D Lax"},"author2":{"wt":"B. Wendroff"},"year":{"wt":"1960"},"title":{"wt":"Systems of conservation laws"},"journal":{"wt":"Commun. Pure Appl. Math."},"volume":{"wt":"13"},"pages":{"wt":"217–237"},"doi":{"wt":"10.1002/cpa.3160130205"},"issue":{"wt":"2"},"url":{"wt":"https://apps.dtic.mil/sti/pdfs/ADA385056.pdf"},"archive-url":{"wt":"https://web.archive.org/web/20170925220837/http://www.dtic.mil/get-tr-doc/pdf?AD=ADA385056"},"url-status":{"wt":"live"},"archive-date":{"wt":"September 25, 2017"}},"i":0}}]}'>.mw-parser-output cite.citation{font-style:inherit;word-wrap:break-word}.mw-parser-output .citation q{quotes:"\"""\"""'""'"}.mw-parser-output .citation:target{background-color:rgba(0,127,255,0.133)}.mw-parser-output .id-lock-free.id-lock-free a{background:url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-limited.id-lock-limited a,.mw-parser-output .id-lock-registration.id-lock-registration a{background:url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-subscription.id-lock-subscription a{background:url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .cs1-ws-icon a{background:url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")right 0.1em center/12px no-repeat}body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-free a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-limited a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-registration a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-subscription a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .cs1-ws-icon a{background-size:contain;padding:0 1em 0 0}.mw-parser-output .cs1-code{color:inherit;background:inherit;border:none;padding:inherit}.mw-parser-output .cs1-hidden-error{display:none;color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-visible-error{color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-maint{display:none;color:#085;margin-left:0.3em}.mw-parser-output .cs1-kern-left{padding-left:0.2em}.mw-parser-output .cs1-kern-right{padding-right:0.2em}.mw-parser-output .citation .mw-selflink{font-weight:inherit}@media screen{.mw-parser-output .cs1-format{font-size:95%}html.skin-theme-clientpref-night .mw-parser-output .cs1-maint{color:#18911f}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .cs1-maint{color:#18911f}}</style><cite id="CITEREFP.D_LaxB._Wendroff1960" class="citation journal cs1" about="#mwt2">P.D Lax; B. Wendroff (1960). <a rel="mw:ExtLink nofollow" href="https://apps.dtic.mil/sti/pdfs/ADA385056.pdf" class="external text" id="mwTw">"Systems of conservation laws"</a> <span class="cs1-format" id="mwUA">(PDF)</span>. <i id="mwUQ">Commun. Pure Appl. Math</i>. <b id="mwUg">13</b> (2): <span class="nowrap" id="mwUw">217–</span>237. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mwVA">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1002%2Fcpa.3160130205" class="external text" id="mwVQ">10.1002/cpa.3160130205</a>. <a rel="mw:ExtLink nofollow" href="https://web.archive.org/web/20170925220837/http://www.dtic.mil/get-tr-doc/pdf?AD=ADA385056" class="external text" id="mwVg">Archived</a> from the original on September 25, 2017.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Commun.+Pure+Appl.+Math.&amp;rft.atitle=Systems+of+conservation+laws&amp;rft.volume=13&amp;rft.issue=2&amp;rft.pages=217-237&amp;rft.date=1960&amp;rft_id=info%3Adoi%2F10.1002%2Fcpa.3160130205&amp;rft.au=P.D+Lax&amp;rft.au=B.+Wendroff&amp;rft_id=https%3A%2F%2Fapps.dtic.mil%2Fsti%2Fpdfs%2FADA385056.pdf&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ALax%E2%80%93Wendroff+method" class="Z3988" about="#mwt2" id="mwVw"></span></span></li>
+<li about="#cite_note-2" id="cite_note-2" data-mw-footnote-number="2"><span class="mw-cite-backlink" id="mwWA"><a href="#cite_ref-2" rel="mw:referencedBy" id="mwWQ"><span class="mw-linkback-text" id="mwWg">↑</span></a></span> <span id="mw-reference-text-cite_note-2" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt11" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwWw" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite book ","href":"./Template:Cite_book"},"params":{"last":{"wt":"LeVeque"},"first":{"wt":"Randall J."},"title":{"wt":"Numerical Methods for Conservation Laws"},"location":{"wt":"Boston"},"publisher":{"wt":"Birkhäuser"},"year":{"wt":"1992"},"isbn":{"wt":"0-8176-2723-5"},"page":{"wt":"125"},"url":{"wt":"http://tevza.org/home/course/modelling-II_2016/books/Leveque%20-%20Numerical%20Methods%20for%20Conservation%20Laws.pdf#page=138"}},"i":0}}]}'/><cite id="CITEREFLeVeque1992" class="citation book cs1" about="#mwt11">LeVeque, Randall J. (1992). <a rel="mw:ExtLink nofollow" href="http://tevza.org/home/course/modelling-II_2016/books/Leveque%20-%20Numerical%20Methods%20for%20Conservation%20Laws.pdf#page=138" class="external text" id="mwXA"><i id="mwXQ">Numerical Methods for Conservation Laws</i></a> <span class="cs1-format" id="mwXg">(PDF)</span>. Boston: Birkhäuser. p.<span typeof="mw:Entity" id="mwXw"> </span>125. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect" id="mwYA">ISBN</a><span typeof="mw:Entity" id="mwYQ"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/0-8176-2723-5" title="Special:BookSources/0-8176-2723-5" id="mwYg"><bdi id="mwYw">0-8176-2723-5</bdi></a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Numerical+Methods+for+Conservation+Laws&amp;rft.place=Boston&amp;rft.pages=125&amp;rft.pub=Birkh%C3%A4user&amp;rft.date=1992&amp;rft.isbn=0-8176-2723-5&amp;rft.aulast=LeVeque&amp;rft.aufirst=Randall+J.&amp;rft_id=http%3A%2F%2Ftevza.org%2Fhome%2Fcourse%2Fmodelling-II_2016%2Fbooks%2FLeveque%2520-%2520Numerical%2520Methods%2520for%2520Conservation%2520Laws.pdf%23page%3D138&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ALax%E2%80%93Wendroff+method" class="Z3988" about="#mwt11" id="mwZA"></span></span></li>
+</ol></div></div>
+<ul id="mwZQ"><li id="mwZg">Michael J. Thompson, <i id="mwZw">An Introduction to Astrophysical Fluid Dynamics</i>, Imperial College Press, London, 2006.</li>
+<li id="mwaA"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt41" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwaQ" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"Cite book ","href":"./Template:Cite_book"},"params":{"last1":{"wt":"Press"},"first1":{"wt":"WH"},"last2":{"wt":"Teukolsky"},"first2":{"wt":"SA"},"last3":{"wt":"Vetterling"},"first3":{"wt":"WT"},"last4":{"wt":"Flannery"},"first4":{"wt":"BP"},"year":{"wt":"2007"},"title":{"wt":"Numerical Recipes: The Art of Scientific Computing"},"edition":{"wt":"3rd"},"publisher":{"wt":"Cambridge University Press"},"publication-place":{"wt":"New York"},"isbn":{"wt":"978-0-521-88068-8"},"chapter":{"wt":"Section 20.1. Flux Conservative Initial Value Problems"},"chapter-url":{"wt":"http://apps.nrbook.com/empanel/index.html#pg=1040"},"page":{"wt":"1040"}},"i":0}}]}'/><cite id="CITEREFPressTeukolskyVetterlingFlannery2007" class="citation book cs1" about="#mwt41">Press, WH; Teukolsky, SA; Vetterling, WT; Flannery, BP (2007). <a rel="mw:ExtLink nofollow" href="http://apps.nrbook.com/empanel/index.html#pg=1040" class="external text">"Section 20.1. Flux Conservative Initial Value Problems"</a>. <i>Numerical Recipes: The Art of Scientific Computing</i> (3rd<span typeof="mw:Entity"> </span>ed.). New York: Cambridge University Press. p.<span typeof="mw:Entity"> </span>1040. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect">ISBN</a><span typeof="mw:Entity"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/978-0-521-88068-8" title="Special:BookSources/978-0-521-88068-8"><bdi>978-0-521-88068-8</bdi></a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=bookitem&amp;rft.atitle=Section+20.1.+Flux+Conservative+Initial+Value+Problems&amp;rft.btitle=Numerical+Recipes%3A+The+Art+of+Scientific+Computing&amp;rft.place=New+York&amp;rft.pages=1040&amp;rft.edition=3rd&amp;rft.pub=Cambridge+University+Press&amp;rft.date=2007&amp;rft.isbn=978-0-521-88068-8&amp;rft.aulast=Press&amp;rft.aufirst=WH&amp;rft.au=Teukolsky%2C+SA&amp;rft.au=Vetterling%2C+WT&amp;rft.au=Flannery%2C+BP&amp;rft_id=http%3A%2F%2Fapps.nrbook.com%2Fempanel%2Findex.html%23pg%3D1040&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ALax%E2%80%93Wendroff+method" class="Z3988" about="#mwt41" id="mwag"></span></li></ul>
+
+<div class="navbox-styles" about="#mwt43" typeof="mw:Transclusion" id="mwaw" data-mw='{"parts":[{"template":{"target":{"wt":"Numerical PDE","href":"./Template:Numerical_PDE"},"params":{},"i":0}}]}'><span class="mw-empty-elt"><style data-mw-deduplicate="TemplateStyles:r1333133064" typeof="mw:Extension/templatestyles" about="#mwt44" data-mw='{"name":"templatestyles","attrs":{"src":"Hlist/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .hlist dl,.mw-parser-output .hlist ol,.mw-parser-output .hlist ul{margin:0;padding:0}.mw-parser-output .hlist dd,.mw-parser-output .hlist dt,.mw-parser-output .hlist li{margin:0;display:inline}.mw-parser-output .hlist.inline,.mw-parser-output .hlist.inline dl,.mw-parser-output .hlist.inline ol,.mw-parser-output .hlist.inline ul,.mw-parser-output .hlist dl dl,.mw-parser-output .hlist dl ol,.mw-parser-output .hlist dl ul,.mw-parser-output .hlist ol dl,.mw-parser-output .hlist ol ol,.mw-parser-output .hlist ol ul,.mw-parser-output .hlist ul dl,.mw-parser-output .hlist ul ol,.mw-parser-output .hlist ul ul{display:inline}.mw-parser-output .hlist .mw-empty-li{display:none}.mw-parser-output .hlist dt::after{content:": "}.mw-parser-output .hlist dd::after,.mw-parser-output .hlist li::after{content:"\a0 · ";font-weight:bold}.mw-parser-output .hlist dd:last-child::after,.mw-parser-output .hlist dt:last-child::after,.mw-parser-output .hlist li:last-child::after{content:none}.mw-parser-output .hlist dd dd:first-child::before,.mw-parser-output .hlist dd dt:first-child::before,.mw-parser-output .hlist dd li:first-child::before,.mw-parser-output .hlist dt dd:first-child::before,.mw-parser-output .hlist dt dt:first-child::before,.mw-parser-output .hlist dt li:first-child::before,.mw-parser-output .hlist li dd:first-child::before,.mw-parser-output .hlist li dt:first-child::before,.mw-parser-output .hlist li li:first-child::before{content:" (";font-weight:normal}.mw-parser-output .hlist dd dd:last-child::after,.mw-parser-output .hlist dd dt:last-child::after,.mw-parser-output .hlist dd li:last-child::after,.mw-parser-output .hlist dt dd:last-child::after,.mw-parser-output .hlist dt dt:last-child::after,.mw-parser-output .hlist dt li:last-child::after,.mw-parser-output .hlist li dd:last-child::after,.mw-parser-output .hlist li dt:last-child::after,.mw-parser-output .hlist li li:last-child::after{content:")";font-weight:normal}.mw-parser-output .hlist ol{counter-reset:listitem}.mw-parser-output .hlist ol>li{counter-increment:listitem}.mw-parser-output .hlist ol>li::before{content:" "counter(listitem)"\a0 "}.mw-parser-output .hlist dd ol>li:first-child::before,.mw-parser-output .hlist dt ol>li:first-child::before,.mw-parser-output .hlist li ol>li:first-child::before{content:" ("counter(listitem)"\a0 "}</style><style data-mw-deduplicate="TemplateStyles:r1364279517" typeof="mw:Extension/templatestyles" about="#mwt45" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Navbox/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .navbox{box-sizing:border-box;border:1px solid #a2a9b1;width:100%;clear:both;font-size:88%;text-align:center;padding:1px;margin:1em auto 0}.mw-parser-output .navbox .navbox{margin-top:0}.mw-parser-output .navbox+.navbox-styles+.navbox,.mw-parser-output .navbox+span.mw-empty-elt+.navbox-styles+.navbox{margin-top:-1px}.mw-parser-output .navbox-inner,.mw-parser-output .navbox-subgroup{width:100%}.mw-parser-output .navbox-group,.mw-parser-output .navbox-title,.mw-parser-output .navbox-abovebelow{padding:0.25em 1em;line-height:1.5em;text-align:center}.mw-parser-output .navbox-group{white-space:nowrap;text-align:right}.mw-parser-output .navbox,.mw-parser-output .navbox-subgroup{background-color:#fdfdfd;color:inherit}.mw-parser-output .navbox-list{line-height:1.5em;border-color:#fdfdfd}.mw-parser-output .navbox-list-with-group{text-align:left;border-left-width:2px;border-left-style:solid}.mw-parser-output tr+tr>.navbox-abovebelow,.mw-parser-output tr+tr>.navbox-group,.mw-parser-output tr+tr>.navbox-image,.mw-parser-output tr+tr>.navbox-list{border-top:2px solid #fdfdfd}.mw-parser-output .navbox-title{background-color:#ccf;color:inherit}.mw-parser-output .navbox-abovebelow,.mw-parser-output .navbox-group,.mw-parser-output .navbox-subgroup .navbox-title{background-color:#ddf;color:inherit}.mw-parser-output .navbox-subgroup .navbox-group,.mw-parser-output .navbox-subgroup .navbox-abovebelow{background-color:#e6e6ff;color:inherit}.mw-parser-output .navbox-even{background-color:#f7f7f7;color:inherit}.mw-parser-output .navbox-odd{background-color:transparent;color:inherit}.mw-parser-output .navbox .hlist td dl,.mw-parser-output .navbox .hlist td ol,.mw-parser-output .navbox .hlist td ul,.mw-parser-output .navbox td.hlist dl,.mw-parser-output .navbox td.hlist ol,.mw-parser-output .navbox td.hlist ul{padding:0.125em 0}.mw-parser-output .navbox .navbar{display:block;font-size:100%}.mw-parser-output .navbox-title .navbar{float:left;text-align:left;margin-right:0.5em}body.skin--responsive .mw-parser-output .navbox-image img{max-width:none!important}@media print{body.ns-0 .mw-parser-output .navbox{display:none!important}}</style></span></div><div role="navigation" class="navbox" aria-labelledby="Numerical_methods_for_partial_differential_equations4092" style="padding:3px" about="#mwt43" id="mwbA"><table class="nowraplinks mw-collapsible autocollapse navbox-inner" style="border-spacing:0;background:transparent;color:inherit"><tbody><tr><th scope="col" class="navbox-title" colspan="2"><span class="mw-empty-elt"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333133064" about="#mwt46" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Hlist/styles.css"},"body":{"extsrc":""}}'/><style data-mw-deduplicate="TemplateStyles:r1239400231" typeof="mw:Extension/templatestyles" about="#mwt47" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Navbar/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .navbar{display:inline;font-size:88%;font-weight:normal}.mw-parser-output .navbar-collapse{float:left;text-align:left}.mw-parser-output .navbar-boxtext{word-spacing:0}.mw-parser-output .navbar ul{display:inline-block;white-space:nowrap;line-height:inherit}.mw-parser-output .navbar-brackets::before{margin-right:-0.125em;content:"[ "}.mw-parser-output .navbar-brackets::after{margin-left:-0.125em;content:" ]"}.mw-parser-output .navbar li{word-spacing:-0.125em}.mw-parser-output .navbar a>span,.mw-parser-output .navbar a>abbr{text-decoration:inherit}.mw-parser-output .navbar-mini abbr{font-variant:small-caps;border-bottom:none;text-decoration:none;cursor:inherit}.mw-parser-output .navbar-ct-full{font-size:114%;margin:0 7em}.mw-parser-output .navbar-ct-mini{font-size:114%;margin:0 4em}html.skin-theme-clientpref-night .mw-parser-output .navbar li a abbr{color:var(--color-base)!important}@media(prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .navbar li a abbr{color:var(--color-base)!important}}@media print{.mw-parser-output .navbar{display:none!important}}</style></span><div class="navbar plainlinks hlist navbar-mini"><ul><li class="nv-view"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Template:Numerical_PDE" title="Template:Numerical PDE"><abbr title="View this template">v</abbr></a></li><li class="nv-talk"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Template_talk:Numerical_PDE" title="Template talk:Numerical PDE"><abbr title="Discuss this template">t</abbr></a></li><li class="nv-edit"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:EditPage/Template:Numerical_PDE" title="Special:EditPage/Template:Numerical PDE"><abbr title="Edit this template">e</abbr></a></li></ul></div><div id="Numerical_methods_for_partial_differential_equations4092" style="font-size:114%;margin:0 4em"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Numerical_methods_for_partial_differential_equations" title="Numerical methods for partial differential equations">Numerical methods for partial differential equations</a></div></th></tr><tr><th scope="row" class="navbox-group" style="width:1%"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Finite_difference_method" title="Finite difference method">Finite difference</a></th><td class="navbox-list-with-group navbox-list navbox-odd hlist" style="width:100%;padding:0"><div style="padding:0 0.25em"></div><table class="nowraplinks navbox-subgroup" style="border-spacing:0"><tbody><tr><th scope="row" class="navbox-group" style="width:1%;font-weight:normal;"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Parabolic_partial_differential_equation" title="Parabolic partial differential equation">Parabolic</a></th><td class="navbox-list-with-group navbox-list navbox-odd" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/FTCS_scheme" title="FTCS scheme">Forward-time central-space</a> (FTCS)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Crank–Nicolson_method" title="Crank–Nicolson method">Crank–Nicolson</a></li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="width:1%;font-weight:normal;"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hyperbolic_partial_differential_equation" title="Hyperbolic partial differential equation">Hyperbolic</a></th><td class="navbox-list-with-group navbox-list navbox-even" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lax–Friedrichs_method" title="Lax–Friedrichs method">Lax–Friedrichs</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lax–Wendroff_method" class="mw-selflink selflink">Lax–Wendroff</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/MacCormack_method" title="MacCormack method">MacCormack</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Upwind_scheme" title="Upwind scheme">Upwind</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/MPDATA" title="MPDATA">MPDATA</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Method_of_characteristics" title="Method of characteristics">Method of characteristics</a></li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="width:1%;font-weight:normal;">Others</th><td class="navbox-list-with-group navbox-list navbox-odd" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Alternating_direction_implicit_method" title="Alternating direction implicit method" class="mw-redirect">Alternating direction-implicit</a> (ADI)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Finite-difference_frequency-domain_method" title="Finite-difference frequency-domain method">Finite-difference frequency-domain</a> (FDFD)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Finite-difference_time-domain_method" title="Finite-difference time-domain method">Finite-difference time-domain</a> (FDTD)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Pseudospectral_time-domain_method" title="Pseudospectral time-domain method">Pseudospectral time-domain</a> (PSTD)</li></ul>
+</div></td></tr></tbody></table><div></div></td></tr><tr><th scope="row" class="navbox-group" style="width:1%"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Finite_volume_method" title="Finite volume method">Finite volume</a></th><td class="navbox-list-with-group navbox-list navbox-even hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Godunov's_scheme" title="Godunov's scheme">Godunov</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/High-resolution_scheme" title="High-resolution scheme">High-resolution</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/MUSCL_scheme" title="MUSCL scheme">Monotonic upstream-centered</a> (MUSCL)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/AUSM" title="AUSM" class="mw-redirect">Advection upstream-splitting</a> (AUSM)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Riemann_solver" title="Riemann solver">Riemann solver</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ENO_methods" title="ENO methods">Essentially non-oscillatory</a> (ENO)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/WENO_methods" title="WENO methods">Weighted essentially non-oscillatory</a> (WENO)</li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="width:1%"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Finite_element_method" title="Finite element method">Finite element</a></th><td class="navbox-list-with-group navbox-list navbox-odd hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hp-FEM" title="Hp-FEM">hp-FEM</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Extended_finite_element_method" title="Extended finite element method">Extended</a> (XFEM)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Discontinuous_Galerkin_method" title="Discontinuous Galerkin method">Discontinuous Galerkin</a> (DG)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Spectral_element_method" title="Spectral element method">Spectral element</a> (SEM)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Mortar_methods" title="Mortar methods">Mortar</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Gradient_discretisation_method" title="Gradient discretisation method">Gradient discretisation</a> (GDM)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Loubignac_iteration" title="Loubignac iteration">Loubignac iteration</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Smoothed_finite_element_method" title="Smoothed finite element method">Smoothed</a> (S-FEM)</li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="width:1%"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Meshfree_methods" title="Meshfree methods">Meshless/Meshfree</a></th><td class="navbox-list-with-group navbox-list navbox-even hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Smoothed-particle_hydrodynamics" title="Smoothed-particle hydrodynamics">Smoothed-particle hydrodynamics</a> (SPH)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Peridynamics" title="Peridynamics">Peridynamics</a> (PD)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Moving_particle_semi-implicit_method" title="Moving particle semi-implicit method">Moving particle semi-implicit method</a> (MPS)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Material_point_method" title="Material point method">Material point method</a> (MPM)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Particle-in-cell" title="Particle-in-cell">Particle-in-cell</a> (PIC)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Physics-informed_neural_networks" title="Physics-informed neural networks">Physics-informed neural networks</a> (PINN)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Neural_operators" title="Neural operators">Fourier neural operator</a> (FNO)</li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="width:1%"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Domain_decomposition_methods" title="Domain decomposition methods">Domain decomposition</a></th><td class="navbox-list-with-group navbox-list navbox-odd hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Schur_complement_method" title="Schur complement method">Schur complement</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Fictitious_domain_method" title="Fictitious domain method">Fictitious domain</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Schwarz_alternating_method" title="Schwarz alternating method">Schwarz alternating</a>
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Additive_Schwarz_method" title="Additive Schwarz method">additive</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Abstract_additive_Schwarz_method" title="Abstract additive Schwarz method">abstract additive</a></li></ul></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Neumann–Dirichlet_method" title="Neumann–Dirichlet method">Neumann–Dirichlet</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Neumann–Neumann_methods" title="Neumann–Neumann methods">Neumann–Neumann</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Poincaré–Steklov_operator" title="Poincaré–Steklov operator">Poincaré–Steklov operator</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Balancing_domain_decomposition_method" title="Balancing domain decomposition method">Balancing</a> (BDD)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/BDDC" title="BDDC">Balancing by constraints</a> (BDDC)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/FETI" title="FETI">Tearing and interconnect</a> (FETI)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/FETI-DP" title="FETI-DP">FETI-DP</a></li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="width:1%">Others</th><td class="navbox-list-with-group navbox-list navbox-even hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Spectral_method" title="Spectral method">Spectral</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Pseudo-spectral_method" title="Pseudo-spectral method">Pseudospectral</a> (DVR)</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Method_of_lines" title="Method of lines">Method of lines</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Multigrid_method" title="Multigrid method">Multigrid</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Collocation_method" title="Collocation method">Collocation</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Level-set_method" title="Level-set method">Level-set</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Boundary_element_method" title="Boundary element method">Boundary element</a>
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Method_of_moments_(electromagnetics)" title="Method of moments (electromagnetics)">Method of moments</a></li></ul></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Immersed_boundary_method" title="Immersed boundary method">Immersed boundary</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Analytic_element_method" title="Analytic element method">Analytic element</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Isogeometric_analysis" title="Isogeometric analysis">Isogeometric analysis</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Infinite_difference_method" title="Infinite difference method">Infinite difference method</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Infinite_element_method" title="Infinite element method">Infinite element method</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Galerkin_method" title="Galerkin method">Galerkin method</a>
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Petrov–Galerkin_method" title="Petrov–Galerkin method">Petrov–Galerkin method</a></li></ul></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Validated_numerics" title="Validated numerics">Validated numerics</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Computer-assisted_proof" title="Computer-assisted proof">Computer-assisted proof</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Integrable_algorithm" title="Integrable algorithm">Integrable algorithm</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Method_of_fundamental_solutions" title="Method of fundamental solutions">Method of fundamental solutions</a></li></ul>
+</div></td></tr><tr><th scope="row" class="navbox-group" style="width:1%">Related</th><td class="navbox-list-with-group navbox-list navbox-odd hlist" style="width:100%;padding:0"><div style="padding:0 0.25em">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations" title="Numerical methods for ordinary differential equations">Numerical methods for ordinary differential equations</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Numerical_integration" title="Numerical integration">Numerical integration</a></li></ul>
+</div></td></tr></tbody></table></div>
+
+<span about="#mwt48" typeof="mw:Transclusion" id="mwbQ" data-mw='{"parts":[{"template":{"target":{"wt":"DEFAULTSORT:Lax-Wendroff Method","function":"defaultsort"},"params":{},"i":0}}]}'></span>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Numerical_differential_equations" id="mwbg"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Computational_fluid_dynamics" id="mwbw"/></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐web.codfw.main‐b664f4696‐lz2zb
+Cached time: 20260902181247
+Cache expiry: 2592000
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: false
+Complications: [vary‐revision‐sha1, show‐toc, use‐parsoid]
+CPU time usage: 0.493 seconds
+Real time usage: 0.999 seconds
+Preprocessor visited node count: 913/1000000
+Revision size: 5423/2097152 bytes
+Post‐expand include size: 32351/2097152 bytes
+Template argument size: 1399/2097152 bytes
+Highest expansion depth: 8/100
+Expensive parser function count: 2/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 17876/5000000 bytes
+Lua time usage: 0.078/10.000 seconds
+Lua memory usage: 4294337/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%  762.306      1 -total
+  7.13%   54.381      1 Template:Short_description
+  5.74%   43.722      1 Template:Cite_journal
+  3.97%   30.230      2 Template:Pagetype
+  2.28%   17.343     12 Template:Main_other
+  2.18%   16.600      1 Template:Numerical_PDE
+  2.13%   16.204      2 Template:Navbox
+  1.91%   14.596      1 Template:SDcat
+  1.32%   10.094      1 Template:Main
+  1.21%    9.190      2 Template:Cite_book
+-->
+
+<!-- Render ID e6890a5c-a6f9-11f1-be8d-93ccf0c43593 -->
+
+<!-- Saved in parser cache with key enwiki:parsoid-pcache:9504881:|#|:idhash:useParsoid=1 and timestamp 20260902181247 and revision id 1292089740. Rendering was triggered because: page_view
+ -->
+
+<!-- Parsoid 0.24.0.0-alpha21 -->
+</div><!--
+Post‐processing cache key enwiki:postproc‐parsoid‐pcache:9504881:|#|:idhash:enableSectionEditLinks=0!injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1!visibleLinks=wtsingle, generated at 20260904070528
+-->
+</div>
+<div class="footbanner">内容来源：英文 Wikipedia《Lax–Wendroff method》（CC BY-SA 4.0）· 镜像生成日期 2026-09-04 · <a href="../index.html">返回课程网页</a></div>
+</div>
+</body>
+</html>

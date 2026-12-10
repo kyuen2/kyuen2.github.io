@@ -1,0 +1,32 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="21.277ex" height="3.343ex" style="vertical-align: -0.838ex;" viewBox="0 -1078.4 9160.8 1439.2" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" aria-labelledby="MathJax-SVG-1-Title">
+<title id="MathJax-SVG-1-Title">{\displaystyle \nabla \cdot \left(\nabla \mathbf {f} \right)^{\mathsf {T}}=\nabla (\nabla \cdot \mathbf {f} )}</title>
+<defs aria-hidden="true">
+<path stroke-width="1" id="E1-MJMAIN-2207" d="M46 676Q46 679 51 683H781Q786 679 786 676Q786 674 617 326T444 -26Q439 -33 416 -33T388 -26Q385 -22 216 326T46 676ZM697 596Q697 597 445 597T193 596Q195 591 319 336T445 80L697 596Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-22C5" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path>
+<path stroke-width="1" id="E1-MJMAINB-66" d="M308 0Q290 3 172 3Q58 3 49 0H40V62H109V382H42V444H109V503L110 562L112 572Q127 625 178 658T316 699Q318 699 330 699T348 700Q381 698 404 687T436 658T449 629T452 606Q452 576 432 557T383 537Q355 537 335 555T314 605Q314 635 328 649H325Q311 649 293 644T253 618T227 560Q226 555 226 498V444H340V382H232V62H318V0H308Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path>
+<path stroke-width="1" id="E1-MJSS-54" d="M36 608V688H644V608H518L392 609V0H288V609L162 608H36Z"></path>
+<path stroke-width="1" id="E1-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path>
+</defs>
+<g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)" aria-hidden="true">
+ <use xlink:href="#E1-MJMAIN-2207" x="0" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-22C5" x="1055" y="0"></use>
+<g transform="translate(1556,0)">
+ <use xlink:href="#E1-MJMAIN-28" x="0" y="0"></use>
+<g transform="translate(389,0)">
+ <use xlink:href="#E1-MJMAIN-2207" x="0" y="0"></use>
+ <use xlink:href="#E1-MJMAINB-66" x="833" y="0"></use>
+</g>
+ <use xlink:href="#E1-MJMAIN-29" x="1676" y="0"></use>
+ <use transform="scale(0.707)" xlink:href="#E1-MJSS-54" x="2921" y="675"></use>
+</g>
+ <use xlink:href="#E1-MJMAIN-3D" x="4482" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-2207" x="5538" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-28" x="6371" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-2207" x="6761" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-22C5" x="7817" y="0"></use>
+ <use xlink:href="#E1-MJMAINB-66" x="8317" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-29" x="8771" y="0"></use>
+</g>
+</svg>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){try{if(localStorage.getItem('ai-cfd-lang')!=='zh-Hant'){location.replace('index.zh-cn.html'+location.hash)}}catch(e){}})();</script>
+<title>AI 驅動的計算流體力學 · 南京大學 2026 秋</title>
+<meta name="description" content="南京大學 2026–2027 學年第一學期（秋季）研究生課程《AI 驅動的計算流體力學》課程網頁：六大核心流體力學問題，經典數值方法 + AI 方法逐題對比。">
+<link rel="canonical" href="https://kyuen2.github.io/ai-cfd-course/">
+<link rel="alternate" hreflang="zh-Hant" href="https://kyuen2.github.io/ai-cfd-course/">
+<link rel="alternate" hreflang="zh-Hans" href="https://kyuen2.github.io/ai-cfd-course/index.zh-cn.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css">
+<style>
+:root{
+  --navy:#3A0073; --blue:#4D0099; --red:#9A1F1F;
+  --ink:#22303f; --gray:#666666; --rule:#8D8D8D;
+  --classic:#D9E5F1; --ai:#DDEEDC; --holiday:#F4CCCC; --summary:#FCE5CD; --row:#F4F4F4;
+  --bg:#f6f8fb; --card:#ffffff; --maxw:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"LXGW WenKai","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{scroll-margin-top:84px}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(140deg,#3A0073 0%,#4D0099 55%,#6A24C4 100%);
+  color:#fff;padding:72px 0 60px;text-align:center;
+}
+.hero h1{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:800;margin:0 0 .35rem;letter-spacing:.06em}
+.hero .meta{margin-top:1.1rem;font-size:.98rem;color:#eee6f8}
+.hero .instructor{margin-top:1.5rem;font-size:.95rem;color:#dcd0f0}
+.hero .instructor a{color:#fff;font-weight:700;border-bottom:1px dotted rgba(255,255,255,.6)}
+.hero .instructor a:hover{text-decoration:none}
+
+/* ---------- Nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid #e2e8f2;box-shadow:0 1px 8px rgba(58,0,115,.06);
+}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:52px}
+nav ul{display:flex;gap:4px;list-style:none;overflow-x:auto}
+nav a.navlink{color:#3a4a5c;font-size:.88rem;padding:6px 12px;border-radius:6px;white-space:nowrap}
+nav a.navlink:hover{background:#f0eaf8;color:var(--navy);text-decoration:none}
+.lang-switch{display:flex;align-items:center;border:1px solid #d5deec;border-radius:999px;overflow:hidden;flex:none;background:#fff;margin-left:8px}
+.lang-switch .opt{font-size:.82rem;padding:5px 13px;color:#3a4a5c;white-space:nowrap;letter-spacing:.02em}
+.lang-switch a.opt{text-decoration:none}
+.lang-switch a.opt:hover{background:#f0eaf8}
+.lang-switch .opt.active{background:var(--navy);color:#fff;font-weight:700}
+
+/* ---------- Sections ---------- */
+.section{padding:56px 0 8px}
+.sec-head h2{
+  color:var(--navy);font-size:1.55rem;font-weight:800;letter-spacing:.03em;
+  border-bottom:2px solid var(--navy);padding-bottom:.45rem;
+}
+.sec-body{margin-top:1.6rem}
+
+/* ---------- Prose ---------- */
+.prose p{margin:.85rem 0;color:#33404f}
+.prose strong{color:var(--navy)}
+
+/* ---------- Reminders ---------- */
+.remind{list-style:none;display:grid;gap:12px}
+.remind li{background:var(--card);border:1px solid #e3e9f2;border-left:4px solid var(--navy);border-radius:10px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 1px 4px rgba(58,0,115,.05);font-size:.93rem;color:#33404f}
+.remind .n{flex:none;background:var(--navy);color:#fff;font-weight:800;min-width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.8rem;margin-top:.25rem}
+
+/* ---------- Six problems ---------- */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.prob-card{background:var(--card);border:1px solid #e3e9f2;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(58,0,115,.06)}
+.prob-card .head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #edf1f7}
+.prob-card .num{
+  background:linear-gradient(140deg,#3A0073,#6A24C4);color:#fff;font-weight:800;width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;flex:none;
+}
+.prob-card .name{font-weight:800;color:var(--navy);font-size:1.02rem;line-height:1.35}
+.prob-card .weeks{margin-left:auto;flex:none;font-size:.78rem;color:var(--blue);font-weight:700;background:#f0eaf8;border-radius:999px;padding:3px 10px}
+.prob-card .row{padding:12px 18px;display:flex;gap:12px;align-items:flex-start}
+.prob-card .row + .row{border-top:1px dashed #e8edf4}
+.tag{flex:none;font-size:.75rem;font-weight:800;border-radius:5px;padding:2px 9px;margin-top:.2rem;letter-spacing:.05em}
+.tag.classic{background:var(--classic);color:#1f4d7d}
+.tag.ai{background:var(--ai);color:#26602b}
+.prob-card .row p{font-size:.88rem;color:#3a4756}
+
+/* ---------- Schedule table ---------- */
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid #e3e9f2;border-radius:12px;box-shadow:0 2px 8px rgba(58,0,115,.06)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.9rem;min-width:720px}
+th{background:var(--navy);color:#fff;padding:11px 12px;text-align:left;font-weight:700;letter-spacing:.05em;font-size:.85rem}
+td{padding:10px 12px;border-bottom:1px solid #eef1f6;vertical-align:top;overflow-wrap:break-word}
+tr:nth-child(even) td{background:var(--row)}
+tr:last-child td{border-bottom:none}
+td.wk{font-weight:800;color:var(--navy);white-space:nowrap}
+td.date{color:var(--gray);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* calendar column proportions: 週 6 / 日期 15 / 類型 10 / 主題 40 / 講義 8 / 代碼 21 */
+th:nth-child(1){width:6%}
+th:nth-child(2){width:15%}
+th:nth-child(3){width:10%}
+th:nth-child(4){width:40%}
+th:nth-child(5){width:8%}
+th:nth-child(6){width:21%}
+.type{display:inline-block;font-size:.78rem;font-weight:800;border-radius:5px;padding:2px 10px;white-space:nowrap}
+.type.classic{background:var(--classic);color:#1f4d7d}
+.type.ai{background:var(--ai);color:#26602b}
+.type.holiday{background:var(--holiday);color:#8c2626}
+.type.summary{background:var(--summary);color:#8a5a14}
+.sched-note{margin-top:14px;font-size:.85rem;color:var(--gray);font-style:italic}
+
+/* ---------- Assessment ---------- */
+.assess{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.assess-card{background:var(--card);border:1px solid #e3e9f2;border-radius:12px;padding:22px;box-shadow:0 2px 8px rgba(58,0,115,.06);text-align:center}
+.assess-card .pct{font-size:2.2rem;font-weight:800;color:var(--navy);line-height:1.1}
+.assess-card .pct small{font-size:1.1rem;color:var(--blue)}
+.assess-card .t{font-weight:800;margin-top:.3rem}
+.assess-card p{font-size:.86rem;color:#3a4756;margin-top:.6rem}
+
+/* ---------- References ---------- */
+.ref-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.ref-box{background:var(--card);border:1px solid #e3e9f2;border-radius:12px;padding:20px 22px;box-shadow:0 2px 8px rgba(58,0,115,.06)}
+.ref-box h3{color:var(--blue);font-size:1rem;margin-bottom:.6rem}
+.ref-cat{margin:14px 0 2px;font-size:.82rem;font-weight:800;color:var(--blue);letter-spacing:.04em}
+.ref-box ul{list-style:none}
+.ref-box li{font-size:.88rem;color:#3a4756;padding:.42rem 0;border-bottom:1px dashed #e8edf4}
+.ref-box li:last-child{border-bottom:none}
+/* ---------- Footer ---------- */
+footer{margin-top:64px;background:var(--navy);color:#dbe6f4;padding:36px 0;text-align:center;font-size:.9rem}
+footer a{color:#fff}
+footer .muted{color:#9db8d8;font-size:.82rem;margin-top:.5rem}
+
+@media (max-width:640px){
+  .hero{padding:52px 0 44px}
+  .section{padding:44px 0 4px}
+}
+
+    td a[href*="notebooks"]{color:#5b2d8e;font-weight:600;text-decoration:none;border-bottom:1px dotted #b8a0d8}
+    td a[href*="notebooks"]:hover{color:#3A0073;border-bottom-color:#3A0073}
+    td a[href$=".pdf"]{color:#8B4C8B;font-weight:600;text-decoration:none;border-bottom:1px solid #c9a0dc}
+    td a[href$=".pdf"]:hover{color:#6B21A8}
+    td a[download]{font-size:.85rem;color:#718096}
+    </style>
+</head>
+<body>
+
+<!-- ================= Hero ================= -->
+<header class="hero">
+  <div class="container">
+    <h1>AI 驅動的計算流體力學</h1>
+    <div class="meta">南京大學 2026–2027 學年第一學期（秋季）· 研究生課程</div>
+    <div class="instructor">授課教師：<a href="https://deepspace.nju.edu.cn/info/1111/3012.htm" target="_blank" rel="noopener">袁嘉豪 Ka Ho Yuen</a> · <a class="email" href="#" data-u="kyuen" data-d="nju.edu.cn">kyuen [at] nju.edu.cn</a></div>
+  </div>
+</header>
+
+<!-- ================= Nav ================= -->
+<nav>
+  <div class="container">
+    <ul>
+      <li><a class="navlink" href="#intro">簡介</a></li>
+      <li><a class="navlink" href="#prepare">課前準備</a></li>
+      <li><a class="navlink" href="#problems">六大問題</a></li>
+      <li><a class="navlink" href="#schedule">日曆</a></li>
+      <li><a class="navlink" href="#assessment">考核</a></li>
+      <li><a class="navlink" href="#refs">文獻</a></li>
+    </ul>
+    <div class="lang-switch" aria-label="切換簡體／繁體中文">
+      <span class="opt active">繁體</span>
+      <a class="opt" href="index.zh-cn.html" data-lang="zh-CN">简体</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ================= 課程簡介 ================= -->
+<section id="intro" class="section">
+  <div class="sec-head">
+    <h2>一、課程簡介</h2>
+  </div>
+  <div class="sec-body prose">
+    <p>以<strong>經典數值方法</strong>與<strong>人工智能方法</strong>的對比為主線，圍繞<strong>六個核心流體問題</strong>展開：標量輸運、不可壓流動與邊界層、星體形成、湍流、磁流體、顆粒兩相流。每個問題一至兩週，前半講授經典數值方法，後半引入對應的人工智能方法，使學生在同一物理問題上比較兩種範式優劣。</p>
+    <p>方法涵蓋物理信息神經網絡、神經算子與擴散模型，應用於空間、地球科學及天體物理。</p>
+    <p>課程提供<strong>代碼框架與統一計算環境</strong>，學生通過對比實驗掌握兩類方法的原理與適用邊界，具備運用智能方法開展流體研究的能力。</p>
+  </div>
+</section>
+
+<!-- ================= 課前準備 ================= -->
+<section id="prepare" class="section">
+  <div class="sec-head">
+    <h2>二、課前準備</h2>
+  </div>
+  <div class="sec-body">
+    <ol class="remind">
+      <li><span class="n">1</span><div>註冊 AI token 後，請在課程群中跟授課教師確認，將獲得大約等價 DeepSeek V4 Flash / GLM 5.3 Flash 的 <strong>80M tokens/週</strong> token 額度。</div></li>
+      <li><span class="n">2</span><div>請提前安裝 <strong>dsh</strong>（DeepSeek Harness，<a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">github.com/deepseek-ai/deepseek-harness</a>）：Windows 電腦請提前準備好 WSL2，並在 WSL2 上安裝；Linux / macOS 直接安裝即可。</div></li>
+      <li><span class="n">3</span><div>請提前安裝 <strong>JupyterLab</strong>（<a href="https://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html" target="_blank" rel="noopener">安裝指南</a>）：所有課業均以 Jupyter notebook 形式提交。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 六大核心問題 ================= -->
+<section id="problems" class="section">
+  <div class="sec-head">
+    <h2>三、六大核心問題</h2>
+  </div>
+  <div class="sec-body grid-2">
+
+    <div class="prob-card">
+      <div class="head">
+        <div class="num">1</div>
+        <div class="name">標量輸運</div>
+        <div class="weeks">第 8–9 週</div>
+      </div>
+      <div class="row"><span class="tag classic">經典</span>
+        <p><a href="wiki/advection.html" target="_blank" rel="noopener">線性平流方程</a> + <a href="wiki/burgers-equation.html" target="_blank" rel="noopener">Burgers 方程</a>；<a href="wiki/finite-difference-method.html" target="_blank" rel="noopener">有限差分</a>（<a href="wiki/upwind-scheme.html" target="_blank" rel="noopener">upwind</a>、<a href="wiki/lax-friedrichs-method.html" target="_blank" rel="noopener">Lax–Friedrichs</a>、<a href="wiki/lax-wendroff-method.html" target="_blank" rel="noopener">Lax–Wendroff</a>）；<a href="wiki/von-neumann-stability-analysis.html" target="_blank" rel="noopener">Von Neumann 穩定性</a>；<a href="wiki/numerical-diffusion.html" target="_blank" rel="noopener">數值耗散</a>。</p>
+      </div>
+      <div class="row"><span class="tag ai">AI</span>
+        <p>PINN 解 Burgers 方程（<a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank" rel="noopener">Raissi 2019</a> 經典基準）；理解 PINN 的收斂與邊界條件處理。</p>
+      </div>
+    </div>
+
+    <div class="prob-card">
+      <div class="head">
+        <div class="num">2</div>
+        <div class="name">不可壓流動與邊界層</div>
+        <div class="weeks">第 10–11 週</div>
+      </div>
+      <div class="row"><span class="tag classic">經典</span>
+        <p><a href="wiki/navier-stokes-equations.html" target="_blank" rel="noopener">Navier–Stokes 方程</a>；<a href="wiki/projection-method.html" target="_blank" rel="noopener">投影法</a>（Chorin）；<a href="wiki/poisson-equation.html" target="_blank" rel="noopener">壓力 Poisson 求解</a>；<a href="wiki/boundary-layer.html" target="_blank" rel="noopener">邊界層</a>。</p>
+      </div>
+      <div class="row"><span class="tag ai">AI</span>
+        <p>神經算子 <a href="https://arxiv.org/abs/2010.08895" target="_blank" rel="noopener">FNO</a> / <a href="https://arxiv.org/abs/1910.03193" target="_blank" rel="noopener">DeepONet</a> 求解 Navier–Stokes；跨網格、跨分辨率泛化。</p>
+      </div>
+    </div>
+
+    <div class="prob-card">
+      <div class="head">
+        <div class="num">3</div>
+        <div class="name">星體形成</div>
+        <div class="weeks">第 12–13 週</div>
+      </div>
+      <div class="row"><span class="tag classic">經典</span>
+        <p><a href="wiki/poisson-equation.html" target="_blank" rel="noopener">自引力 Poisson 方程</a>；引力坍縮與金斯分辨率判據（<a href="https://doi.org/10.1086/310975" target="_blank" rel="noopener">Truelove 1997</a>；<a href="https://arxiv.org/abs/astro-ph/9806330" target="_blank" rel="noopener">Klein et al. 1998</a>）；<a href="wiki/adaptive-mesh-refinement.html" target="_blank" rel="noopener">自適應網格加密（AMR）</a>（<a href="https://doi.org/10.1016/0021-9991(84)90073-1" target="_blank" rel="noopener">Berger & Oliger 1984</a>；<a href="https://doi.org/10.1016/0021-9991(89)90035-1" target="_blank" rel="noopener">Berger & Colella 1989</a>）。</p>
+      </div>
+      <div class="row"><span class="tag ai">AI</span>
+        <p><a href="notebooks/gravity_superresolution/index.html">二維自引力流場超分辨率</a>：插值、卷積網絡與物理約束；從粗網格序列重建細場和中間時刻。</p>
+      </div>
+    </div>
+
+    <div class="prob-card">
+      <div class="head">
+        <div class="num">4</div>
+        <div class="name">湍流</div>
+        <div class="weeks">第 14 週</div>
+      </div>
+      <div class="row"><span class="tag classic">經典</span>
+        <p>湍流基礎（<a href="wiki/kolmogorov-microscales.html" target="_blank" rel="noopener">Kolmogorov 能譜</a>、<a href="wiki/energy-cascade.html" target="_blank" rel="noopener">能量級聯</a>、<a href="wiki/reynolds-stress.html" target="_blank" rel="noopener">Reynolds 應力</a>）；<a href="wiki/reynolds-averaged-navier-stokes.html" target="_blank" rel="noopener">RANS</a> 入門；<a href="wiki/direct-numerical-simulation.html" target="_blank" rel="noopener">DNS</a> 作為參考。</p>
+      </div>
+      <div class="row"><span class="tag ai">AI</span>
+        <p><a href="notebooks/gencfd_turbulence/index.html">GenCFD 條件擴散算例</a>：二維與三維週期流場生成（<a href="https://doi.org/10.1038/s41467-026-76390-x" target="_blank" rel="noopener">GenCFD</a>）；超分辨率重建粗糙 DNS 數據（<a href="https://arxiv.org/abs/2406.20047" target="_blank" rel="noopener">Fan 2024</a>）。</p>
+      </div>
+    </div>
+
+    <div class="prob-card">
+      <div class="head">
+        <div class="num">5</div>
+        <div class="name">磁流體</div>
+        <div class="weeks">第 15–16 週</div>
+      </div>
+      <div class="row"><span class="tag classic">經典</span>
+        <p><a href="wiki/magnetohydrodynamics.html" target="_blank" rel="noopener">MHD 方程組</a>；<a href="wiki/alfven-wave.html" target="_blank" rel="noopener">Alfvén 波</a>；<a href="wiki/magnetic-reconnection.html" target="_blank" rel="noopener">磁重聯</a>與<a href="wiki/plasmoid-instability.html" target="_blank" rel="noopener">等離子體團不穩定性</a>（<a href="https://doi.org/10.1063/1.2783986" target="_blank" rel="noopener">Loureiro 2007</a>）；<a href="notebooks/mhd_athena/index.html">Athena++ 磁流體數值實驗</a>（湍流、磁重聯與 Orszag Tang 渦旋）。</p>
+      </div>
+      <div class="row"><span class="tag ai">AI</span>
+        <p>可微分求解器（<a href="https://github.com/tumaer/JAXFLUIDS" target="_blank" rel="noopener">JAX-Fluids</a>、<a href="https://github.com/tum-pbs/PhiFlow" target="_blank" rel="noopener">PhiFlow</a>）＋流體基礎模型（<a href="https://arxiv.org/abs/2405.19101" target="_blank" rel="noopener">Poseidon</a>、<a href="https://doi.org/10.1038/s41586-025-09005-y" target="_blank" rel="noopener">Aurora</a>、<a href="https://arxiv.org/abs/2212.12794" target="_blank" rel="noopener">GraphCast</a>）。</p>
+      </div>
+    </div>
+
+    <div class="prob-card">
+      <div class="head">
+        <div class="num">6</div>
+        <div class="name">顆粒兩相流</div>
+        <div class="weeks">第 17–18 週</div>
+      </div>
+      <div class="row"><span class="tag classic">經典</span>
+        <p><a href="wiki/multiphase-flow.html" target="_blank" rel="noopener">Euler–Lagrange 方法</a>；<a href="wiki/smoothed-particle-hydrodynamics.html" target="_blank" rel="noopener">SPH</a> 簡介；<a href="wiki/granular-flow.html" target="_blank" rel="noopener">顆粒流</a>、<a href="wiki/sediment-transport.html" target="_blank" rel="noopener">泥沙輸運</a>。</p>
+      </div>
+      <div class="row"><span class="tag ai">AI</span>
+        <p><a href="https://arxiv.org/abs/2002.09405" target="_blank" rel="noopener">GNN 粒子模擬器</a>（Sanchez-Gonzalez 2020）；拉格朗日流體力學基準測試（<a href="https://arxiv.org/abs/2309.16342" target="_blank" rel="noopener">LagrangeBench</a>）。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 教學日曆 ================= -->
+<section id="schedule" class="section">
+  <div class="sec-head">
+    <h2>四、教學日曆（第 8–19 週）</h2>
+  </div>
+  <div class="sec-body">
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>週</th><th>日期（2026）</th><th>類型</th><th>主題</th><th>講義</th><th>代碼</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="wk">8</td><td class="date">10/14 週三</td><td><span class="type classic">經典</span></td><td>問題 1·標量輸運（含課程導論與<a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">環境搭建</a>）：<a href="wiki/advection.html" target="_blank" rel="noopener">線性平流方程</a> + <a href="wiki/burgers-equation.html" target="_blank" rel="noopener">Burgers 方程</a>；<a href="wiki/finite-difference-method.html" target="_blank" rel="noopener">有限差分</a>；<a href="wiki/von-neumann-stability-analysis.html" target="_blank" rel="noopener">Von Neumann 穩定性</a></td><td><a href="notebooks/lecture1_classical_burgers.pdf" target="_blank">PDF</a></td><td>—</td></tr>
+        <tr><td class="wk">9</td><td class="date">10/21 週三</td><td><span class="type ai">AI</span></td><td>問題 1·標量輸運：PINN 解 <a href="wiki/burgers-equation.html" target="_blank" rel="noopener">Burgers 方程</a>（<a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank" rel="noopener">Raissi 2019</a>）</td><td><a href="notebooks/lecture2_PINN.pdf" target="_blank">PDF</a></td><td><a href="notebooks/pinn_1d_julia.html" target="_blank">pinn_1d</a> <a href="notebooks/pinn_1d_julia.ipynb" download>.ipynb</a> · <a href="notebooks/pinn_3d_julia.html" target="_blank">pinn_3d</a> <a href="notebooks/pinn_3d_julia.ipynb" download>.ipynb</a></td></tr>
+        <tr><td class="wk">10</td><td class="date">10/28 週三</td><td><span class="type classic">經典</span></td><td>問題 2·不可壓流動與邊界層：<a href="wiki/navier-stokes-equations.html" target="_blank" rel="noopener">Navier–Stokes 方程</a>、<a href="wiki/projection-method.html" target="_blank" rel="noopener">投影法</a>、<a href="wiki/poisson-equation.html" target="_blank" rel="noopener">壓力 Poisson 求解</a>、<a href="wiki/boundary-layer.html" target="_blank" rel="noopener">邊界層</a></td><td><a href="notebooks/lecture3_fv_incompressible.pdf" target="_blank">PDF</a></td><td><a href="https://github.com/PrincetonUniversity/athena" target="_blank" rel="noopener">Athena++</a> <a href="https://github.com/PrincetonUniversity/athena/archive/refs/heads/main.zip">.zip</a></td></tr>
+        <tr><td class="wk">11</td><td class="date">11/04 週三</td><td><span class="type ai">AI</span></td><td>問題 2·不可壓流動與邊界層：神經算子 <a href="https://arxiv.org/abs/2010.08895" target="_blank" rel="noopener">FNO</a> / <a href="https://arxiv.org/abs/1910.03193" target="_blank" rel="noopener">DeepONet</a></td><td><a href="notebooks/lec4.pdf" target="_blank">PDF</a></td><td><a href="notebooks/neural_operator_examples/html/index.html" target="_blank">DeepONet/FNO/PINO</a> <a href="notebooks/athena_neural_operator_code_html.tar.gz" download>.tar.gz</a> · <a href="notebooks/athena_neural_operator_training_data.tar.gz" download>數據 .tar.gz</a> · <a href="MRI/" target="_blank" rel="noopener">MRI</a></td></tr>
+        <tr><td class="wk">12</td><td class="date">11/11 週三</td><td><span class="type classic">經典</span></td><td>問題 3·星體形成：<a href="wiki/adaptive-mesh-refinement.html" target="_blank" rel="noopener">AMR</a></td><td><a href="notebooks/lec5.pdf" target="_blank">PDF</a></td><td><a href="https://github.com/parthenon-hpc-lab/athenapk" target="_blank" rel="noopener">AthenaPK</a> <a href="notebooks/athenapk-main.zip" download>.zip</a></td></tr>
+        <tr><td class="wk">13</td><td class="date">11/18 週三</td><td><span class="type ai">AI</span></td><td>問題 3·星體形成：超分辨率（<a href="https://arxiv.org/abs/2406.20047" target="_blank" rel="noopener">Fan 2024</a>）</td><td><a href="notebooks/lec6.pdf" target="_blank">PDF</a></td><td><a href="notebooks/gravity_superresolution/index.html">HTML 圖解與結果</a> · <a href="notebooks/gravity_superresolution/lec6_physics_informed_gravity_sr.ipynb" download>完整 Notebook</a> · <a href="notebooks/gravity_superresolution/gravity_sr_2d.py" download>Python</a> · <a href="notebooks/gravity_superresolution/gravity_sr_2d_code.zip" download>代碼包</a></td></tr>
+        <tr><td class="wk">14</td><td class="date">11/25 週三</td><td><span class="type classic">經典</span> <span class="type ai">AI</span></td><td>問題 4·湍流：<a href="wiki/kolmogorov-microscales.html" target="_blank" rel="noopener">Kolmogorov 能譜</a>、<a href="wiki/energy-cascade.html" target="_blank" rel="noopener">能量級聯</a>、<a href="wiki/reynolds-averaged-navier-stokes.html" target="_blank" rel="noopener">RANS</a> 入門；擴散模型生成湍流場（<a href="https://doi.org/10.1038/s41467-026-76390-x" target="_blank" rel="noopener">GenCFD</a>）</td><td><a href="notebooks/lec7.pdf" target="_blank">PDF</a></td><td><a href="notebooks/gencfd_turbulence/index.html">HTML 分步實現</a> · <a href="notebooks/gencfd_turbulence/gencfd_2d_run.py" download>2D Python</a> · <a href="notebooks/gencfd_turbulence/gencfd_3d_run.py" download>3D Python</a> · <a href="notebooks/gencfd_turbulence/lec7_gencfd_code.zip" download>代碼包</a></td></tr>
+        <tr><td class="wk">15</td><td class="date">12/02 週三</td><td><span class="type classic">經典</span></td><td>問題 5·磁流體：<a href="wiki/magnetohydrodynamics.html" target="_blank" rel="noopener">MHD 方程組</a>、<a href="wiki/alfven-wave.html" target="_blank" rel="noopener">Alfvén 波</a>、<a href="wiki/magnetic-reconnection.html" target="_blank" rel="noopener">磁重聯</a>、<a href="wiki/plasmoid-instability.html" target="_blank" rel="noopener">等離子體團不穩定性</a>（<a href="https://doi.org/10.1063/1.2783986" target="_blank" rel="noopener">Loureiro 2007</a>）</td><td><a href="notebooks/lec8.pdf" target="_blank">PDF</a></td><td><a href="notebooks/mhd_athena/index.html">HTML 實驗與動圖</a> · <a href="notebooks/mhd_athena/mhd_turb.cpp" download>湍流 C++</a> · <a href="notebooks/mhd_athena/harris_reconnection.cpp" download>重聯 C++</a> · <a href="notebooks/mhd_athena/lec8_mhd_athena_code.zip" download>代碼包</a></td></tr>
+        <tr><td class="wk">16</td><td class="date">12/09 週三</td><td><span class="type ai">AI</span></td><td>問題 5·磁流體：可微分求解器（<a href="https://github.com/tumaer/JAXFLUIDS" target="_blank" rel="noopener">JAX-Fluids</a>、<a href="https://github.com/tum-pbs/PhiFlow" target="_blank" rel="noopener">PhiFlow</a>）＋流體基礎模型（<a href="https://arxiv.org/abs/2405.19101" target="_blank" rel="noopener">Poseidon</a>、<a href="https://doi.org/10.1038/s41586-025-09005-y" target="_blank" rel="noopener">Aurora</a>、<a href="https://arxiv.org/abs/2212.12794" target="_blank" rel="noopener">GraphCast</a>）</td><td>—</td><td><a href="notebooks/transformer/index.html">Transformer 編程算例</a></td></tr>
+        <tr><td class="wk">17</td><td class="date">12/16 週三</td><td><span class="type classic">經典</span></td><td>問題 6·顆粒兩相流：<a href="wiki/multiphase-flow.html" target="_blank" rel="noopener">Euler–Lagrange 方法</a>、<a href="wiki/smoothed-particle-hydrodynamics.html" target="_blank" rel="noopener">SPH</a> 簡介、<a href="wiki/granular-flow.html" target="_blank" rel="noopener">顆粒流</a>、<a href="wiki/sediment-transport.html" target="_blank" rel="noopener">泥沙輸運</a></td><td>—</td><td>—</td></tr>
+        <tr><td class="wk">18</td><td class="date">12/23 週三</td><td><span class="type ai">AI</span></td><td>問題 6·顆粒兩相流（AI）：守恆型學習核 SPH 樣例（<a href="https://doi.org/10.1103/PhysRevFluids.8.054602" target="_blank" rel="noopener">Woodward 2023</a> 的可壓縮激波改編，非 GNS 復現）；背景閱讀：GNN 粒子模擬器（<a href="https://arxiv.org/abs/2002.09405" target="_blank" rel="noopener">Sanchez-Gonzalez 2020</a>）與拉格朗日流體力學基準測試（<a href="https://arxiv.org/abs/2309.16342" target="_blank" rel="noopener">LagrangeBench</a>）</td><td>—</td><td>—</td></tr>
+        <tr><td class="wk">19</td><td class="date">12/30 週三</td><td><span class="type summary">綜合</span></td><td>研討與項目：課程項目匯報與課程總結</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 考核方式 ================= -->
+<section id="assessment" class="section">
+  <div class="sec-head">
+    <h2>五、考核方式</h2>
+  </div>
+  <div class="sec-body assess">
+    <div class="assess-card">
+      <div class="pct">40<small>%</small></div>
+      <div class="t">隨堂對比實驗</div>
+      <p>隨堂對比實驗（40%）。</p>
+    </div>
+    <div class="assess-card">
+      <div class="pct">15<small>%</small></div>
+      <div class="t">課堂參與</div>
+      <p>包括每週第三節實操課的現場進度與課堂研討中的發言表現。</p>
+    </div>
+    <div class="assess-card">
+      <div class="pct">45<small>%</small></div>
+      <div class="t">期末研究型項目</div>
+      <p>結合自己的研究方向選定一個流體問題，用經典與 AI 兩種方法分別求解並比較優劣；期末提交可複現代碼與研究報告，並進行口頭匯報。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 參考文獻 ================= -->
+<section id="refs" class="section">
+  <div class="sec-head">
+    <h2>六、參考文獻</h2>
+  </div>
+  <div class="sec-body ref-cols">
+    <div class="ref-box">
+      <h3>經典方法</h3>
+      <ul>
+        <li>張德良（2024）：《計算流體力學教程》（中國科學院研究生院教材），高等教育出版社。（<a href="https://mall.hep.com.cn/goods-44945.html" target="_blank" rel="noopener">官方購書</a>）</li>
+        <li>Süli, E. &amp; Mayers, D. F. (2003). <a href="https://doi.org/10.1017/cbo9780511801181" target="_blank" rel="noopener">An Introduction to Numerical Analysis</a>. Cambridge University Press.</li>
+        <li>Bodenheimer, P., Laughlin, G., Rozyczka, M. &amp; Yorke, H. W. (2007). <a href="https://doi.org/10.1201/9781420011869" target="_blank" rel="noopener">Numerical Methods in Astrophysics: An Introduction</a>. CRC Press.</li>
+        <li>Toro, E. F. (2009). <a href="https://doi.org/10.1007/b79761" target="_blank" rel="noopener">Riemann Solvers and Numerical Methods for Fluid Dynamics: A Practical Introduction</a>（3rd ed.）. Springer.</li>
+        <li>Evans, C. R. &amp; Hawley, J. F. (1988). <a href="https://doi.org/10.1086/166684" target="_blank" rel="noopener">Simulation of magnetohydrodynamic flows: A constrained transport method</a>. ApJ 332, 659–677.</li>
+        <li>Loureiro, N. F., Schekochihin, A. A. &amp; Cowley, S. C. (2007). <a href="https://doi.org/10.1063/1.2783986" target="_blank" rel="noopener">Instability of current sheets and formation of plasmoid chains</a>. Phys. Plasmas 14, 100703.（<a href="https://doi.org/10.1063/1.2783986" target="_blank" rel="noopener">DOI:10.1063/1.2783986</a>；<a href="https://arxiv.org/abs/astro-ph/0703631" target="_blank" rel="noopener">arXiv:astro-ph/0703631</a>）</li>
+        <li>Stone, J. M., Tomida, K., White, C. J. &amp; Felker, K. G. (2020). <a href="https://doi.org/10.3847/1538-4365/ab929b" target="_blank" rel="noopener">The Athena++ Adaptive Mesh Refinement Framework: Design and Magnetohydrodynamic Solvers</a>. ApJS 249, 4.</li>
+        <li>Berger, M. J. &amp; Oliger, J. (1984). <a href="https://doi.org/10.1016/0021-9991(84)90073-1" target="_blank" rel="noopener">Adaptive Mesh Refinement for Hyperbolic Partial Differential Equations</a>. J. Comput. Phys. 53, 484–512.</li>
+        <li>Berger, M. J. &amp; Colella, D. A. (1989). <a href="https://doi.org/10.1016/0021-9991(89)90035-1" target="_blank" rel="noopener">Local Adaptive Mesh Refinement for Shock Hydrodynamics</a>. J. Comput. Phys. 82, 64–84.</li>
+        <li>Truelove, J. K., Klein, R. I., McKee, C. F., Holliman II, J. H., Howell, L. H. &amp; Greenough, J. A. (1997). <a href="https://doi.org/10.1086/310975" target="_blank" rel="noopener">The Jeans Condition: A New Constraint on Spatial Resolution in Simulations of Isothermal Self-gravitational Hydrodynamics</a>. ApJ 489, L179–L183.</li>
+        <li>Klein, R. I., Fisher, R. T., McKee, C. F. &amp; Truelove, J. K. (1998). Gravitational Collapse and Fragmentation in Molecular Clouds with Adaptive Mesh Refinement.（<a href="https://arxiv.org/abs/astro-ph/9806330" target="_blank" rel="noopener">arXiv:astro-ph/9806330</a>）</li>
+        <li>Balsara, D. — <a href="https://www3.nd.edu/~dbalsara/Numerical-PDE-Course/" target="_blank" rel="noopener">Numerical PDE Techniques 講義</a>（Univ. of Notre Dame）.</li>
+      </ul>
+      <div class="ref-cat">論文資源</div>
+      <ul>
+        <li><a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> — 物理、數學與計算機科學預印本平臺。</li>
+        <li><a href="https://alphaxiv.org" target="_blank" rel="noopener">alphaXiv</a> — arXiv 論文在線討論與解讀。</li>
+        <li><a href="https://ui.adsabs.harvard.edu" target="_blank" rel="noopener">NASA ADS</a> — 天文與天體物理文獻檢索庫。</li>
+        <li><a href="https://proceedings.neurips.cc" target="_blank" rel="noopener">NeurIPS Proceedings</a> — 神經信息處理系統大會論文集。</li>
+        <li><a href="https://proceedings.mlr.press" target="_blank" rel="noopener">PMLR</a> — ICML 等機器學習會議論文集。</li>
+        <li><a href="https://openreview.net" target="_blank" rel="noopener">OpenReview</a> — ICLR 論文發表與公開評審。</li>
+        <li><a href="https://www.eigensteve.com/copy-of-publications" target="_blank" rel="noopener">Steve Brunton 出版物頁</a> — AI×動力學×流體力學論文與書目。</li>
+        <li><a href="https://www.youtube.com/@eigensteve" target="_blank" rel="noopener">Steve Brunton 頻道</a> — 數據驅動科學與機器學習教學視頻。</li>
+      </ul>
+    </div>
+    <div class="ref-box">
+      <h3>AI 方法</h3>
+      <div class="ref-cat">綜述</div>
+      <ul>
+        <li>Brunton, S. L., Noack, B. R. &amp; Koumoutsakos, P. (2020). Machine Learning for Fluid Mechanics. <em>Annu. Rev. Fluid Mech.</em> 52, 477–508.（<a href="https://doi.org/10.1146/annurev-fluid-010719-060214" target="_blank" rel="noopener">DOI:10.1146/annurev-fluid-010719-060214</a>）</li>
+      </ul>
+      <div class="ref-cat">物理信息神經網絡（PINN）</div>
+      <ul>
+        <li>Raissi, M., Perdikaris, P. &amp; Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. J. Comput. Phys. 378, 686–707.（<a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank" rel="noopener">DOI:10.1016/j.jcp.2018.10.045</a>）</li>
+        <li>Karniadakis, G. E., Kevrekidis, I. G., Lu, L., Perdikaris, P. &amp; Wang, S. (2021). Physics-informed machine learning. Nat. Rev. Phys. 3, 422–440.（<a href="https://doi.org/10.1038/s42254-021-00314-5" target="_blank" rel="noopener">DOI:10.1038/s42254-021-00314-5</a>）</li>
+        <li>Krishnapriyan, A., Gholami, A., Zhe, S., Kirby, R. M. &amp; Mahoney, M. W. (2021). Characterizing possible failure modes in physics-informed neural networks. NeurIPS.（<a href="https://arxiv.org/abs/2109.01050" target="_blank" rel="noopener">arXiv:2109.01050</a>）</li>
+      </ul>
+      <div class="ref-cat">神經算子</div>
+      <ul>
+        <li>Li, Z. et al. (2021). Fourier Neural Operator for Parametric Partial Differential Equations. ICLR.（<a href="https://arxiv.org/abs/2010.08895" target="_blank" rel="noopener">arXiv:2010.08895</a>）</li>
+        <li>Lu, L., Jin, P. &amp; Karniadakis, G. E. (2021). DeepONet: Learning nonlinear operators for identifying differential equations based on the universal approximation theorem of operators. Nat. Mach. Intell. 3, 218–229.（<a href="https://arxiv.org/abs/1910.03193" target="_blank" rel="noopener">arXiv:1910.03193</a>）</li>
+      </ul>
+      <div class="ref-cat">流體基礎模型</div>
+      <ul>
+        <li>Lam, R. et al. (2023). Learning skillful medium-range global weather forecasting（GraphCast）. Science 382, 1416–1421.（<a href="https://arxiv.org/abs/2212.12794" target="_blank" rel="noopener">arXiv:2212.12794</a>）</li>
+        <li>Bodnar, C. et al. (2025). A foundation model for the Earth system. <em>Nature</em> 641, 1180–1187.（<a href="https://doi.org/10.1038/s41586-025-09005-y" target="_blank" rel="noopener">DOI:10.1038/s41586-025-09005-y</a>）</li>
+        <li>Subramanian, S. et al. (2023). Towards Foundation Models for Scientific Machine Learning: Characterizing Scaling and Transfer Behavior. NeurIPS.（<a href="https://arxiv.org/abs/2306.00258" target="_blank" rel="noopener">arXiv:2306.00258</a>）</li>
+        <li>Herde, M. et al. (2024). Poseidon: Efficient Foundation Models for PDEs.（<a href="https://arxiv.org/abs/2405.19101" target="_blank" rel="noopener">arXiv:2405.19101</a>）</li>
+      </ul>
+      <div class="ref-cat">生成式模型</div>
+      <ul>
+        <li>Molinaro, R. et al. (2024). Generative AI for fast and accurate statistical computation of fluids.（<a href="https://arxiv.org/abs/2409.18359" target="_blank" rel="noopener">arXiv:2409.18359</a>）</li>
+        <li>Fan, X., Akhare, D. &amp; Wang, J.-X. (2024). Neural differentiable modeling with diffusion-based super-resolution for two-dimensional spatiotemporal turbulence.（<a href="https://arxiv.org/abs/2406.20047" target="_blank" rel="noopener">arXiv:2406.20047</a>）</li>
+      </ul>
+      <ul>
+        <li>Woodward et al. (2023). <em>Physical Review Fluids</em> 8, 054602.（<a href="https://doi.org/10.1103/PhysRevFluids.8.054602" target="_blank" rel="noopener">DOI:10.1103/PhysRevFluids.8.054602</a>；<a href="https://arxiv.org/abs/2110.13311" target="_blank" rel="noopener">arXiv:2110.13311</a>）弱可壓縮／正壓湍流中的 SPH 結構內學習；P6 為可壓縮激波改編，非原文實驗復現。</li>
+      </ul>
+      <div class="ref-cat">GNN 模擬與基準（P6 背景閱讀）</div>
+      <ul>
+        <li>Pfaff, T., Fortunato, M., Sanchez-Gonzalez, A. &amp; Battaglia, P. W. (2021). Learning mesh-based simulation with graph networks. ICLR.（<a href="https://arxiv.org/abs/2010.03409" target="_blank" rel="noopener">arXiv:2010.03409</a>）</li>
+        <li>Sanchez-Gonzalez, A. et al. (2020). Learning to Simulate Complex Physics with Graph Networks. ICML.（<a href="https://arxiv.org/abs/2002.09405" target="_blank" rel="noopener">arXiv:2002.09405</a>）</li>
+        <li>Toshev, A. P. et al. (2023). LagrangeBench: A Lagrangian fluid mechanics benchmarking suite. NeurIPS Datasets &amp; Benchmarks.（<a href="https://arxiv.org/abs/2309.16342" target="_blank" rel="noopener">arXiv:2309.16342</a>）</li>
+      </ul>
+      <div class="ref-cat">最新進展</div>
+      <ul>
+        <li>Jiang, J. (2026). A structure-preserving graph neural solver for parametric hyperbolic conservation laws.（<a href="https://arxiv.org/abs/2604.15617" target="_blank" rel="noopener">arXiv:2604.15617</a>）</li>
+        <li>Canesse, A. et al. (2025). A tutorial on neural network-based solvers for hyperbolic conservation laws. NeuS (PMLR 288).（<a href="https://proceedings.mlr.press/v288/canesse25a.html" target="_blank" rel="noopener">PMLR:v288/canesse25a</a>）</li>
+        <li>Bezgin, D. A., Buhendwa, A. &amp; Adams, N. A. (2025). JAX-Fluids 2.0: Towards HPC for differentiable CFD of compressible two-phase flows. <em>Comput. Phys. Commun.</em> 308, 109433.（<a href="https://doi.org/10.1016/j.cpc.2024.109433" target="_blank" rel="noopener">DOI:10.1016/j.cpc.2024.109433</a>）</li>
+        <li>Ohana, R. et al. (2024). The Well: a Large-Scale Collection of Diverse Physics Simulations for Machine Learning.（<a href="https://arxiv.org/abs/2412.00568" target="_blank" rel="noopener">arXiv:2412.00568</a>）</li>
+        <li>Pathak, J. et al. (2024). Kilometer-scale convection-allowing model emulation using generative diffusion modeling (StormCast).（<a href="https://arxiv.org/abs/2408.10958" target="_blank" rel="noopener">arXiv:2408.10958</a>）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= Footer ================= -->
+<footer>
+  <div class="container">
+    <div>授課教師：<a href="https://deepspace.nju.edu.cn/info/1111/3012.htm" target="_blank" rel="noopener">袁嘉豪 Ka Ho Yuen</a> · 南京大學</div>
+    <div class="muted">最後修改：<span id="lastmod">2026-12-10</span> · 本頁由 GLM-5.3 與 DeepSeek Harness（dsh）協助編寫與維護</div>
+    <div><a class="email" href="#" data-u="kyuen" data-d="nju.edu.cn">kyuen [at] nju.edu.cn</a></div>
+    <div class="muted">© 2026 南京大學</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='ai-cfd-lang';
+  var cur=document.documentElement.lang;
+  var pref=null;try{pref=localStorage.getItem(KEY)}catch(e){}
+  var links=document.querySelectorAll('.lang-switch a[data-lang]');
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click',function(e){
+      try{localStorage.setItem(KEY,e.currentTarget.getAttribute('data-lang'))}catch(e2){}
+    });
+  }
+  if((pref==='zh-Hant'||pref==='zh-CN')&&pref!==cur){
+    var target=(pref==='zh-Hant')?'index.html':'index.zh-cn.html';
+    var here=location.pathname.split('/').pop()||'index.html';
+    if(here!==target){location.replace(target+location.hash);}
+  }
+  var ems=document.querySelectorAll('a.email');
+  for(var j=0;j<ems.length;j++){
+    ems[j].setAttribute('href','mailto:'+ems[j].getAttribute('data-u')+'@'+ems[j].getAttribute('data-d'));
+  }
+})();
+</script>
+
+</body>
+</html>

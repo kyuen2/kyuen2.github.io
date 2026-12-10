@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roe solver · Wikipedia 镜像 · AI 驱动的计算流体力学</title>
+<style>
+:root{--navy:#3A0073;--blue:#4D0099}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#22303f;font:16px/1.8 "LXGW WenKai","Noto Sans SC","Microsoft YaHei",Georgia,serif}
+a{color:var(--blue)}
+.topbar{background:var(--navy);color:#fff;font-size:.85rem;padding:8px 16px;text-align:center}
+.topbar a{color:#d9c8f0}
+.wrap{max-width:920px;margin:0 auto;padding:22px 22px 40px}
+.banner{background:#fff8e1;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:.9rem;color:#5c4a1e;margin-bottom:22px;line-height:1.7}
+.banner .en{color:#8a7a4a;font-style:italic;font-size:.85em}
+.content{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:28px 34px;box-shadow:0 2px 8px rgba(58,0,115,.06);overflow-wrap:break-word}
+.content h1{font-size:1.7rem;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:.4rem;margin-bottom:1rem}
+.content h2{font-size:1.3rem;color:var(--navy);margin-top:1.6rem;border-bottom:1px solid #dde;padding-bottom:.2rem}
+.content h3{font-size:1.1rem;color:#33475e;margin-top:1.3rem}
+.content p{margin:.8rem 0}
+.content img{max-width:100%;height:auto}
+.content table{border-collapse:collapse;margin:1rem 0;max-width:100%}
+.content table td,.content table th{border:1px solid #cdd5e0;padding:6px 10px;vertical-align:top}
+.content .infobox{float:right;clear:right;margin:0 0 16px 18px;border:1px solid #cdd5e0;background:#f8f9fa;font-size:.85rem;max-width:320px}
+.content .infobox img{max-width:240px;height:auto}
+.content .thumb{float:right;clear:right;margin:6px 0 12px 18px;background:#f8f9fa;border:1px solid #cdd5e0;padding:4px}
+.content .thumb img{display:block;max-width:280px}
+.content .thumbcaption,.content .gallerytext{font-size:.8rem;color:#666;padding:3px 2px}
+.content .hatnote,.content .rellink,.content .dablink{font-style:italic;color:#666;font-size:.92em}
+.content .toc,.content #toc{background:#f8f9fa;border:1px solid #d8dde5;border-radius:8px;padding:10px 18px;display:table;font-size:.9rem}
+.content blockquote{border-left:3px solid #dde;padding-left:12px;color:#444;margin:.8rem 0}
+.content sup.reference{font-size:.72rem}
+.content .navbox{font-size:.82rem}
+.footbanner{margin-top:24px;font-size:.82rem;color:#666;text-align:center;line-height:1.7}
+@media (max-width:640px){.wrap{padding:12px}.content{padding:18px 16px}.content .infobox,.content .thumb{float:none;margin:12px auto;display:table}}
+</style>
+</head>
+<body>
+<div class="topbar">AI 驱动的计算流体力学 · 课程资料镜像&nbsp;&nbsp;<a href="../index.html">课程首页</a> · <a href="https://en.wikipedia.org/wiki/Roe%20solver" target="_blank" rel="noopener">Wikipedia 原始條目</a></div>
+<div class="wrap">
+<div class="banner" lang="zh-CN">
+<strong>本页内容取自英文 Wikipedia《Roe solver》条目</strong>（快照日期 2026-09-04），原作者为 Wikipedia 贡献者，
+内容以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授权分享，
+作者名单见<a href="https://en.wikipedia.org/w/index.php?title=Roe%20solver&action=history" target="_blank" rel="noopener">条目修订历史</a>。本镜像页仅供本课程教学使用，同样以 CC BY-SA 4.0 提供。
+如需引用，请遵循授权条款并优先核对<a href="https://en.wikipedia.org/wiki/Roe%20solver" target="_blank" rel="noopener">原始条目</a>的最新版本。<br>
+<span class="en">Content mirrored from English Wikipedia (“Roe solver”), © its contributors, licensed under CC BY-SA 4.0. See the original article and its history for authorship.</span>
+</div>
+<div class="content" id="mw-content-text">
+<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha19" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><p id="mwAg">The <b id="mwAw">Roe approximate Riemann solver</b>, devised by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Philip_L._Roe" title="Philip L. Roe" id="mwBA">Phil Roe</a>, is an approximate <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Riemann_solver" title="Riemann solver" id="mwBQ">Riemann solver</a> based on the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Godunov_scheme" title="Godunov scheme" class="mw-redirect" id="mwBg">Godunov scheme</a> and involves finding an estimate for the intercell numerical flux or Godunov flux <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt1" id="mwBw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"F_{i + \\frac{1}{2}}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle F_{i+{\frac {1}{2}}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>F</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>+</mo>
+            <mrow class="MJX-TeXAtom-ORD">
+              <mfrac>
+                <mn>1</mn>
+                <mn>2</mn>
+              </mfrac>
+            </mrow>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle F_{i+{\frac {1}{2}}}}</annotation>
+  </semantics>
+</math></span><img src="img/0d8417d6ea0a139d.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.171ex; width:5.076ex; height:4.009ex;" alt="{\displaystyle F_{i+{\frac {1}{2}}}}"/></span> at the interface between two computational cells <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt2" id="mwCA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"U_{i}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle U_{i}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>U</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle U_{i}}</annotation>
+  </semantics>
+</math></span><img src="img/3525ab97ddde2b2a.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:2.387ex; height:2.509ex;" alt="{\displaystyle U_{i}}"/></span> and <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt3" id="mwCQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"U_{i+1}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle U_{i+1}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>U</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msub>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle U_{i+1}}</annotation>
+  </semantics>
+</math></span><img src="img/866a6f17294c2ea4.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:4.488ex; height:2.509ex;" alt="{\displaystyle U_{i+1}}"/></span>, on some discretised space-time computational domain.</p>
+
+<meta property="mw:PageProp/toc" id="mwCg" data-mw='{"autoGenerated":true}'/></section><section data-mw-section-id="1" id="mwCw" aria-labelledby="Roe_scheme"><div class="mw-heading mw-heading2"><h2 id="Roe_scheme">Roe scheme</h2></div>
+<section data-mw-section-id="2" id="mwDA" aria-labelledby="Quasi-linear_hyperbolic_system"><div class="mw-heading mw-heading3"><h3 id="Quasi-linear_hyperbolic_system">Quasi-linear hyperbolic system</h3></div>
+
+<p id="mwDQ">A non-linear system of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hyperbolic_partial_differential_equations" title="Hyperbolic partial differential equations" class="mw-redirect" id="mwDg">hyperbolic partial differential equations</a> representing a set of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Conservation_laws" title="Conservation laws" class="mw-redirect" id="mwDw">conservation laws</a> in one spatial dimension 
+can be written in the form</p>
+<dl id="mwEA"><dd id="mwEQ"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt4" id="mwEg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n\\frac{\\partial \\boldsymbol{U}}{\\partial t} + \\frac{\\partial \\boldsymbol{F}(\\boldsymbol{U})}{\\partial x} = 0.\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\frac {\partial {\boldsymbol {U}}}{\partial t}}+{\frac {\partial {\boldsymbol {F}}({\boldsymbol {U}})}{\partial x}}=0.}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi mathvariant="bold-italic">U</mi>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi mathvariant="bold-italic">F</mi>
+              </mrow>
+              <mo stretchy="false">(</mo>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi mathvariant="bold-italic">U</mi>
+              </mrow>
+              <mo stretchy="false">)</mo>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mn>0.</mn>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial {\boldsymbol {U}}}{\partial t}}+{\frac {\partial {\boldsymbol {F}}({\boldsymbol {U}})}{\partial x}}=0.}</annotation>
+  </semantics>
+</math></span><img src="img/c3bba4304ce598c4.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:19.822ex; height:5.843ex;" alt="{\displaystyle {\frac {\partial {\boldsymbol {U}}}{\partial t}}+{\frac {\partial {\boldsymbol {F}}({\boldsymbol {U}})}{\partial x}}=0.}"/></span></dd></dl>
+<p id="mwEw">Applying the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Chain_rule" title="Chain rule" id="mwFA">chain rule</a> to the second term we get the quasi-linear hyperbolic system</p>
+<dl id="mwFQ"><dd id="mwFg"><span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt5" id="mwFw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n\\frac{\\partial \\boldsymbol{U}}{\\partial t} + A(\\boldsymbol{U})\\frac{\\partial \\boldsymbol{U}}{\\partial x} = 0,\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\frac {\partial {\boldsymbol {U}}}{\partial t}}+A({\boldsymbol {U}}){\frac {\partial {\boldsymbol {U}}}{\partial x}}=0,}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi mathvariant="bold-italic">U</mi>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>t</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>+</mo>
+        <mi>A</mi>
+        <mo stretchy="false">(</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold-italic">U</mi>
+        </mrow>
+        <mo stretchy="false">)</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mfrac>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mrow class="MJX-TeXAtom-ORD">
+                <mi mathvariant="bold-italic">U</mi>
+              </mrow>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">∂<!-- ∂ --></mi>
+              <mi>x</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+        <mo>=</mo>
+        <mn>0</mn>
+        <mo>,</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\frac {\partial {\boldsymbol {U}}}{\partial t}}+A({\boldsymbol {U}}){\frac {\partial {\boldsymbol {U}}}{\partial x}}=0,}</annotation>
+  </semantics>
+</math></span><img src="img/789fe69ac879aafa.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -2.005ex; width:21.723ex; height:5.509ex;" alt="{\displaystyle {\frac {\partial {\boldsymbol {U}}}{\partial t}}+A({\boldsymbol {U}}){\frac {\partial {\boldsymbol {U}}}{\partial x}}=0,}"/></span></dd></dl>
+<p id="mwGA">where <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt6" id="mwGQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"A"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle A}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>A</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle A}</annotation>
+  </semantics>
+</math></span><img src="img/6a16ca02cbc4d4ab.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.743ex; height:2.176ex;" alt="{\displaystyle A}"/></span> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Jacobian_matrix" title="Jacobian matrix" class="mw-redirect" id="mwGg">Jacobian matrix</a> of the flux vector <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt7" id="mwGw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\boldsymbol{F}(\\boldsymbol{U})"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\boldsymbol {F}}({\boldsymbol {U}})}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold-italic">F</mi>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold-italic">U</mi>
+        </mrow>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\boldsymbol {F}}({\boldsymbol {U}})}</annotation>
+  </semantics>
+</math></span><img src="img/069b2aadd17d033e.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:5.728ex; height:2.843ex;" alt="{\displaystyle {\boldsymbol {F}}({\boldsymbol {U}})}"/></span>.</p>
+
+</section><section data-mw-section-id="3" id="mwHA" aria-labelledby="Roe_matrix"><div class="mw-heading mw-heading3"><h3 id="Roe_matrix">Roe matrix</h3></div>
+<p id="mwHQ">The Roe method consists of finding a matrix <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt8" id="mwHg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\tilde{A}(\\boldsymbol{U}_i,\\boldsymbol{U}_{i+1})"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\tilde {A}}({\boldsymbol {U}}_{i},{\boldsymbol {U}}_{i+1})}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mover>
+              <mi>A</mi>
+              <mo stretchy="false">~<!-- ~ --></mo>
+            </mover>
+          </mrow>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold-italic">U</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+        <mo>,</mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold-italic">U</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msub>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\tilde {A}}({\boldsymbol {U}}_{i},{\boldsymbol {U}}_{i+1})}</annotation>
+  </semantics>
+</math></span><img src="img/a2ce1f6aebb94406.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:12.037ex; height:3.176ex;" alt="{\displaystyle {\tilde {A}}({\boldsymbol {U}}_{i},{\boldsymbol {U}}_{i+1})}"/></span> that is assumed constant between two cells. The <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Riemann_problem" title="Riemann problem" id="mwHw">Riemann problem</a> can then be solved as a truly linear hyperbolic system at each cell interface. The Roe matrix must obey the following conditions:</p>
+<ul id="mwIA"><li id="mwIQ"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Diagonalizable" title="Diagonalizable" class="mw-redirect" id="mwIg">Diagonalizable</a> with real eigenvalues: ensures that the new linear system is truly hyperbolic.</li>
+<li id="mwIw">Consistency with the exact jacobian: when <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt9" id="mwJA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\boldsymbol{U}_i,\\boldsymbol{U}_{i+1} \\rightarrow \\boldsymbol{U}"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\boldsymbol {U}}_{i},{\boldsymbol {U}}_{i+1}\rightarrow {\boldsymbol {U}}}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold-italic">U</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+        <mo>,</mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold-italic">U</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msub>
+        <mo stretchy="false">→<!-- → --></mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold-italic">U</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\boldsymbol {U}}_{i},{\boldsymbol {U}}_{i+1}\rightarrow {\boldsymbol {U}}}</annotation>
+  </semantics>
+</math></span><img src="img/cdaaac1b4dc570b0.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:14.104ex; height:2.509ex;" alt="{\displaystyle {\boldsymbol {U}}_{i},{\boldsymbol {U}}_{i+1}\rightarrow {\boldsymbol {U}}}"/></span> we demand that <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt10" id="mwJQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\tilde{A}(\\boldsymbol{U}_i,\\boldsymbol{U}_{i+1}) = A(\\boldsymbol{U})"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\tilde {A}}({\boldsymbol {U}}_{i},{\boldsymbol {U}}_{i+1})=A({\boldsymbol {U}})}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mover>
+              <mi>A</mi>
+              <mo stretchy="false">~<!-- ~ --></mo>
+            </mover>
+          </mrow>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold-italic">U</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+        <mo>,</mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold-italic">U</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msub>
+        <mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <mi>A</mi>
+        <mo stretchy="false">(</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mi mathvariant="bold-italic">U</mi>
+        </mrow>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\tilde {A}}({\boldsymbol {U}}_{i},{\boldsymbol {U}}_{i+1})=A({\boldsymbol {U}})}</annotation>
+  </semantics>
+</math></span><img src="img/e19db6ffe3f3d6ee.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:20.726ex; height:3.176ex;" alt="{\displaystyle {\tilde {A}}({\boldsymbol {U}}_{i},{\boldsymbol {U}}_{i+1})=A({\boldsymbol {U}})}"/></span></li>
+<li id="mwJg">Conserving: <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt11" id="mwJw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\n\\boldsymbol{F}_{i+1}-\\boldsymbol{F}_{i} = \\tilde{A}(\\boldsymbol{U}_{i+1}-\\boldsymbol{U}_{i})\n"}}'><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle {\boldsymbol {F}}_{i+1}-{\boldsymbol {F}}_{i}={\tilde {A}}({\boldsymbol {U}}_{i+1}-{\boldsymbol {U}}_{i})}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold-italic">F</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msub>
+        <mo>−<!-- − --></mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold-italic">F</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <mrow class="MJX-TeXAtom-ORD">
+          <mrow class="MJX-TeXAtom-ORD">
+            <mover>
+              <mi>A</mi>
+              <mo stretchy="false">~<!-- ~ --></mo>
+            </mover>
+          </mrow>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold-italic">U</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mo>+</mo>
+            <mn>1</mn>
+          </mrow>
+        </msub>
+        <mo>−<!-- − --></mo>
+        <msub>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi mathvariant="bold-italic">U</mi>
+          </mrow>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+          </mrow>
+        </msub>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle {\boldsymbol {F}}_{i+1}-{\boldsymbol {F}}_{i}={\tilde {A}}({\boldsymbol {U}}_{i+1}-{\boldsymbol {U}}_{i})}</annotation>
+  </semantics>
+</math></span><img src="img/9cb975e69eaddbf3.svg" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:26.685ex; height:3.176ex;" alt="{\displaystyle {\boldsymbol {F}}_{i+1}-{\boldsymbol {F}}_{i}={\tilde {A}}({\boldsymbol {U}}_{i+1}-{\boldsymbol {U}}_{i})}"/></span></li></ul>
+<p id="mwKA"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Philip_L._Roe" title="Philip L. Roe" id="mwKQ">Phil Roe</a> introduced a method of parameter vectors to find such a matrix for some systems of conservation laws.<sup about="#mwt14" class="mw-ref reference" id="cite_ref-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-1"}}'><a href="#cite_note-1" id="mwKg"><span class="mw-reflink-text" id="mwKw"><span class="cite-bracket" id="mwLA">[</span>1<span class="cite-bracket" id="mwLQ">]</span></span></a></sup></p>
+
+</section><section data-mw-section-id="4" id="mwLg" aria-labelledby="Intercell_flux"><div class="mw-heading mw-heading3"><h3 id="Intercell_flux">Intercell flux</h3></div>
+<p id="mwLw">Once the Roe matrix corresponding to the interface between two cells is found, the intercell flux is given by solving the quasi-linear system as a truly linear system.</p>
+
+</section></section><section data-mw-section-id="5" id="mwMA" aria-labelledby="See_also"><div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul id="mwMQ"><li id="mwMg"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Riemann_solver" title="Riemann solver" id="mwMw">Riemann solver</a></li></ul>
+
+</section><section data-mw-section-id="6" id="mwNA" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<span class="mw-empty-elt" about="#mwt15" typeof="mw:Transclusion" id="mwNQ" data-mw='{"parts":[{"template":{"target":{"wt":"reflist","href":"./Template:Reflist"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1327269900" typeof="mw:Extension/templatestyles" about="#mwt16" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt15" id="mwNg">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt17" id="mwNw" data-mw='{"name":"references","attrs":{"group":"","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" id="mwOA"><li about="#cite_note-1" id="cite_note-1" data-mw-footnote-number="1"><span class="mw-cite-backlink" id="mwOQ"><a href="#cite_ref-1" rel="mw:referencedBy" id="mwOg"><span class="mw-linkback-text" id="mwOw">↑</span></a></span> <span id="mw-reference-text-cite_note-1" class="mw-reference-text reference-text"><style data-mw-deduplicate="TemplateStyles:r1333433106" typeof="mw:Extension/templatestyles mw:Transclusion" about="#mwt12" id="mwPA" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite journal","href":"./Template:Cite_journal"},"params":{"author":{"wt":"P. L. Roe"},"title":{"wt":"Approximate Riemann solvers, parameter vectors and difference schemes"},"journal":{"wt":"Journal of Computational Physics"},"volume":{"wt":"43"},"issue":{"wt":"2"},"pages":{"wt":"357–372"},"year":{"wt":"1981"},"doi":{"wt":"10.1016/0021-9991(81)90128-5"},"bibcode":{"wt":"1981JCoPh..43..357R"}},"i":0}}]}'>.mw-parser-output cite.citation{font-style:inherit;word-wrap:break-word}.mw-parser-output .citation q{quotes:"\"""\"""'""'"}.mw-parser-output .citation:target{background-color:rgba(0,127,255,0.133)}.mw-parser-output .id-lock-free.id-lock-free a{background:url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-limited.id-lock-limited a,.mw-parser-output .id-lock-registration.id-lock-registration a{background:url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-subscription.id-lock-subscription a{background:url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .cs1-ws-icon a{background:url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")right 0.1em center/12px no-repeat}body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-free a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-limited a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-registration a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-subscription a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .cs1-ws-icon a{background-size:contain;padding:0 1em 0 0}.mw-parser-output .cs1-code{color:inherit;background:inherit;border:none;padding:inherit}.mw-parser-output .cs1-hidden-error{display:none;color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-visible-error{color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-maint{display:none;color:#085;margin-left:0.3em}.mw-parser-output .cs1-kern-left{padding-left:0.2em}.mw-parser-output .cs1-kern-right{padding-right:0.2em}.mw-parser-output .citation .mw-selflink{font-weight:inherit}@media screen{.mw-parser-output .cs1-format{font-size:95%}html.skin-theme-clientpref-night .mw-parser-output .cs1-maint{color:#18911f}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .cs1-maint{color:#18911f}}</style><cite id="CITEREFP._L._Roe1981" class="citation journal cs1" about="#mwt12">P. L. Roe (1981). "Approximate Riemann solvers, parameter vectors and difference schemes". <i id="mwPQ">Journal of Computational Physics</i>. <b id="mwPg">43</b> (2): <span class="nowrap" id="mwPw">357–</span>372. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bibcode_(identifier)" title="Bibcode (identifier)" class="mw-redirect" id="mwQA">Bibcode</a>:<a rel="mw:ExtLink nofollow" href="https://ui.adsabs.harvard.edu/abs/1981JCoPh..43..357R" class="external text" id="mwQQ">1981JCoPh..43..357R</a>. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mwQg">doi</a>:<a rel="mw:ExtLink nofollow" href="https://doi.org/10.1016%2F0021-9991%2881%2990128-5" class="external text" id="mwQw">10.1016/0021-9991(81)90128-5</a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Journal+of+Computational+Physics&amp;rft.atitle=Approximate+Riemann+solvers%2C+parameter+vectors+and+difference+schemes&amp;rft.volume=43&amp;rft.issue=2&amp;rft.pages=357-372&amp;rft.date=1981&amp;rft_id=info%3Adoi%2F10.1016%2F0021-9991%2881%2990128-5&amp;rft_id=info%3Abibcode%2F1981JCoPh..43..357R&amp;rft.au=P.+L.+Roe&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ARoe+solver" class="Z3988" about="#mwt12" id="mwRA"></span></span></li>
+</ol></div></div>
+
+</section><section data-mw-section-id="7" id="mwRQ" aria-labelledby="Further_reading"><div class="mw-heading mw-heading2"><h2 id="Further_reading">Further reading</h2></div>
+<ul id="mwRg"><li id="mwRw">Toro, E. F. (1999), <i id="mwSA">Riemann Solvers and Numerical Methods for Fluid Dynamics</i>, Springer-Verlag.</li></ul>
+
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Numerical_differential_equations" id="mwSQ"/>
+<link rel="mw:PageProp/Category" href="https://en.wikipedia.org/wiki/Category:Conservation_equations" id="mwSg"/></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐web.codfw.main‐58654d55b8‐kxl2l
+Cached time: 20260826113948
+Cache expiry: 2592000
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: false
+Complications: [vary‐revision‐sha1, show‐toc, use‐parsoid]
+CPU time usage: 0.185 seconds
+Real time usage: 0.520 seconds
+Preprocessor visited node count: 141/1000000
+Revision size: 2700/2097152 bytes
+Post‐expand include size: 2317/2097152 bytes
+Template argument size: 74/2097152 bytes
+Highest expansion depth: 8/100
+Expensive parser function count: 1/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 4021/5000000 bytes
+Lua time usage: 0.032/10.000 seconds
+Lua memory usage: 2876814/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%   98.893      1 -total
+ 53.29%   52.697      1 Template:Cite_journal
+  5.48%    5.416      1 Template:Reflist
+  1.18%    1.167      1 Template:Main_other
+-->
+
+<!-- Render ID d776ea66-a142-11f1-8ae0-71578ed79ff1 -->
+
+<!-- Saved in parser cache with key enwiki:parsoid-pcache:16065426:|#|:idhash:useParsoid=1 and timestamp 20260826113948 and revision id 1260319706. Rendering was triggered because: page_view
+ -->
+
+<!-- Parsoid 0.24.0.0-alpha19 -->
+</div><!--
+Post‐processing cache key enwiki:postproc‐parsoid‐pcache:16065426:|#|:idhash:enableSectionEditLinks=0!injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1!visibleLinks=wtsingle, generated at 20260904070746
+-->
+</div>
+<div class="footbanner">内容来源：英文 Wikipedia《Roe solver》（CC BY-SA 4.0）· 镜像生成日期 2026-09-04 · <a href="../index.html">返回课程网页</a></div>
+</div>
+</body>
+</html>
