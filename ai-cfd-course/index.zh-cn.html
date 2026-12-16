@@ -182,7 +182,7 @@ footer .muted{color:#9db8d8;font-size:.82rem;margin-top:.5rem}
     <h2>一、课程简介</h2>
   </div>
   <div class="sec-body prose">
-    <p>以<strong>经典数值方法</strong>与<strong>人工智能方法</strong>的对比为主线，围绕<strong>六个核心流体问题</strong>展开：标量输运、不可压流动与边界层、星体形成、湍流、磁流体、颗粒两相流。每个问题一至两周，前半讲授经典数值方法，后半引入对应的人工智能方法，使学生在同一物理问题上比较两种范式优劣。</p>
+    <p>以<strong>经典数值方法</strong>与<strong>人工智能方法</strong>的对比为主线，围绕<strong>六个核心流体问题</strong>展开：标量输运、不可压流动与边界层、星体形成、湍流、磁流体、粒子模拟。每个问题一至两周，前半讲授经典数值方法，后半引入对应的人工智能方法，使学生在同一物理问题上比较两种范式优劣。</p>
     <p>方法涵盖物理信息神经网络、神经算子与扩散模型，应用于空间、地球科学及天体物理。</p>
     <p>课程提供<strong>代码框架与统一计算环境</strong>，学生通过对比实验掌握两类方法的原理与适用边界，具备运用智能方法开展流体研究的能力。</p>
   </div>
@@ -282,11 +282,11 @@ footer .muted{color:#9db8d8;font-size:.82rem;margin-top:.5rem}
     <div class="prob-card">
       <div class="head">
         <div class="num">6</div>
-        <div class="name">颗粒两相流</div>
+        <div class="name">粒子模拟</div>
         <div class="weeks">第 17–18 周</div>
       </div>
       <div class="row"><span class="tag classic">经典</span>
-        <p><a href="wiki/multiphase-flow.html" target="_blank" rel="noopener">Euler–Lagrange 方法</a>；<a href="wiki/smoothed-particle-hydrodynamics.html" target="_blank" rel="noopener">SPH</a> 简介；<a href="wiki/granular-flow.html" target="_blank" rel="noopener">颗粒流</a>、<a href="wiki/sediment-transport.html" target="_blank" rel="noopener">泥沙输运</a>。</p>
+        <p><a href="notebooks/lec10.pdf" target="_blank" rel="noopener">带电粒子输运与等离子体 PIC 模拟</a>：试验粒子法、福克–普朗克输运、混合 PIC 与全动理学 PIC。</p>
       </div>
       <div class="row"><span class="tag ai">AI</span>
         <p><a href="https://arxiv.org/abs/2002.09405" target="_blank" rel="noopener">GNN 粒子模拟器</a>（Sanchez-Gonzalez 2020）；拉格朗日流体力学基准测试（<a href="https://arxiv.org/abs/2309.16342" target="_blank" rel="noopener">LagrangeBench</a>）。</p>
@@ -317,7 +317,7 @@ footer .muted{color:#9db8d8;font-size:.82rem;margin-top:.5rem}
         <tr><td class="wk">14</td><td class="date">11/25 周三</td><td><span class="type classic">经典</span> <span class="type ai">AI</span></td><td>问题 4·湍流：<a href="wiki/kolmogorov-microscales.html" target="_blank" rel="noopener">Kolmogorov 能谱</a>、<a href="wiki/energy-cascade.html" target="_blank" rel="noopener">能量级联</a>、<a href="wiki/reynolds-averaged-navier-stokes.html" target="_blank" rel="noopener">RANS</a> 入门；扩散模型生成湍流场（<a href="https://doi.org/10.1038/s41467-026-76390-x" target="_blank" rel="noopener">GenCFD</a>）</td><td><a href="notebooks/lec7.pdf" target="_blank">PDF</a></td><td><a href="notebooks/gencfd_turbulence/index.html">HTML 分步实现</a> · <a href="notebooks/gencfd_turbulence/gencfd_2d_run.py" download>2D Python</a> · <a href="notebooks/gencfd_turbulence/gencfd_3d_run.py" download>3D Python</a> · <a href="notebooks/gencfd_turbulence/lec7_gencfd_code.zip" download>代码包</a></td></tr>
         <tr><td class="wk">15</td><td class="date">12/02 周三</td><td><span class="type classic">经典</span></td><td>问题 5·磁流体：<a href="wiki/magnetohydrodynamics.html" target="_blank" rel="noopener">MHD 方程组</a>、<a href="wiki/alfven-wave.html" target="_blank" rel="noopener">Alfvén 波</a>、<a href="wiki/magnetic-reconnection.html" target="_blank" rel="noopener">磁重联</a>、<a href="wiki/plasmoid-instability.html" target="_blank" rel="noopener">等离子体团不稳定性</a>（<a href="https://doi.org/10.1063/1.2783986" target="_blank" rel="noopener">Loureiro 2007</a>）</td><td><a href="notebooks/lec8.pdf" target="_blank">PDF</a></td><td><a href="notebooks/mhd_athena/index.html">HTML 实验与动图</a> · <a href="notebooks/mhd_athena/mhd_turb.cpp" download>湍流 C++</a> · <a href="notebooks/mhd_athena/harris_reconnection.cpp" download>重联 C++</a> · <a href="notebooks/mhd_athena/lec8_mhd_athena_code.zip" download>代码包</a></td></tr>
         <tr><td class="wk">16</td><td class="date">12/09 周三</td><td><span class="type ai">AI</span></td><td>问题 5·磁流体：Transformer 与注意力机制</td><td><a href="notebooks/lec9.pdf" target="_blank" rel="noopener">PDF</a></td><td><a href="notebooks/transformer/index.html">Transformer 编程算例</a></td></tr>
-        <tr><td class="wk">17</td><td class="date">12/16 周三</td><td><span class="type classic">经典</span></td><td>问题 6·颗粒两相流：<a href="wiki/multiphase-flow.html" target="_blank" rel="noopener">Euler–Lagrange 方法</a>、<a href="wiki/smoothed-particle-hydrodynamics.html" target="_blank" rel="noopener">SPH</a> 简介、<a href="wiki/granular-flow.html" target="_blank" rel="noopener">颗粒流</a>、<a href="wiki/sediment-transport.html" target="_blank" rel="noopener">泥沙输运</a></td><td>—</td><td><a href="notebooks/particle_pic/index.html">带电粒子输运与 PIC 编程算例</a></td></tr>
+        <tr><td class="wk">17</td><td class="date">12/16 周三</td><td><span class="type classic">经典</span></td><td>带电粒子输运与等离子体 PIC 模拟</td><td><a href="notebooks/lec10.pdf" target="_blank" rel="noopener">PDF</a></td><td><a href="notebooks/particle_pic/index.html">带电粒子输运与 PIC 编程算例</a></td></tr>
         <tr><td class="wk">18</td><td class="date">12/23 周三</td><td><span class="type ai">AI</span></td><td>问题 6·颗粒两相流（AI）：守恒型学习核 SPH 样例（<a href="https://doi.org/10.1103/PhysRevFluids.8.054602" target="_blank" rel="noopener">Woodward 2023</a> 的可压缩激波改编，非 GNS 复现）；背景阅读：GNN 粒子模拟器（<a href="https://arxiv.org/abs/2002.09405" target="_blank" rel="noopener">Sanchez-Gonzalez 2020</a>）与拉格朗日流体力学基准测试（<a href="https://arxiv.org/abs/2309.16342" target="_blank" rel="noopener">LagrangeBench</a>）</td><td>—</td><td>—</td></tr>
         <tr><td class="wk">19</td><td class="date">12/30 周三</td><td><span class="type summary">综合</span></td><td>研讨与项目：课程项目汇报与课程总结</td><td>—</td><td>—</td></tr>
       </tbody>
